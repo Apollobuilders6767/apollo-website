@@ -59,14 +59,26 @@ function outputFile(urlPath) {
 
 async function launchBrowser() {
   const puppeteer = require("puppeteer");
-  const candidates = ["/usr/local/bin/google-chrome", "/usr/bin/google-chrome"];
-  const executablePath =
-    candidates.find((candidate) => fs.existsSync(candidate)) ||
-    puppeteer.executablePath();
+  const { execFileSync } = require("child_process");
+  let executablePath = puppeteer.executablePath();
+  if (!fs.existsSync(executablePath)) {
+    const cli = path.join(__dirname, "..", "node_modules", "puppeteer", "lib", "cjs", "puppeteer", "node", "cli.js");
+    execFileSync(process.execPath, [cli, "browsers", "install", "chrome"], {
+      stdio: "inherit",
+    });
+    executablePath = puppeteer.executablePath();
+  }
+  if (!process.env.VERCEL) {
+    const system = ["/usr/local/bin/google-chrome", "/usr/bin/google-chrome"].find((candidate) =>
+      fs.existsSync(candidate)
+    );
+    if (system) executablePath = system;
+  }
+  console.log("chrome", executablePath);
   return puppeteer.launch({
     headless: true,
     executablePath,
-    args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
+    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
   });
 }
 
@@ -120,7 +132,7 @@ async function main() {
   const failures = [];
 
   try {
-    const concurrency = 2;
+    const concurrency = process.env.VERCEL ? 1 : 2;
     for (let i = 0; i < paths.length; i += concurrency) {
       const batch = paths.slice(i, i + concurrency);
       await Promise.all(
