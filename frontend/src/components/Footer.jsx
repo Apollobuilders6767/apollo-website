@@ -166,7 +166,13 @@ export default function Footer() {
               </li>
 
               <li className="text-[color:var(--paper)]/85 pt-2">
-                Melbourne&rsquo;s South &amp; South-Eastern suburbs, VIC
+                {brand.streetAddress}
+                <br />
+                {brand.locality} {brand.regionCode} {brand.postalCode}
+              </li>
+
+              <li className="text-[color:var(--paper)]/85">
+                Serving Melbourne&rsquo;s South &amp; South-Eastern suburbs
               </li>
 
               <li className="text-[color:var(--paper)]/85">

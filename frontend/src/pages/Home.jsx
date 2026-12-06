@@ -25,7 +25,7 @@ import {
   testimonials,
   trustPoints,
 } from "@/lib/data";
-import SEO, { localBusiness, faqSchema, reviewSchema } from "@/components/SEO";
+import SEO, { localBusiness, faqSchema } from "@/components/SEO";
 import QuoteForm from "@/components/QuoteForm";
 import OptimizedImage from "@/components/OptimizedImage";
 
@@ -493,6 +493,11 @@ function Testimonials() {
               <div className="grid grid-cols-12 gap-6 md:gap-8">
                 <div className="col-span-12 md:col-span-3 tracking-eyebrow text-[color:var(--gold-dark)]">
                   {t.name}
+                  {t.source ? (
+                    <span className="mt-2 block text-[11px] font-semibold normal-case tracking-[0.14em]">
+                      {t.source}
+                    </span>
+                  ) : null}
                 </div>
 
                 <p className="col-span-12 md:col-span-9 font-display text-[color:var(--ink-black)] text-[22px] md:text-[28px] leading-[1.35] tracking-[-0.015em]">
@@ -502,6 +507,16 @@ function Testimonials() {
             </Reveal>
           ))}
         </ul>
+        <p className="mt-10">
+          <a
+            href={brand.googleReviewsUrl}
+            className="link-under text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--gold-dark)]"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Read our Google reviews
+          </a>
+        </p>
       </div>
     </section>
   );
@@ -639,7 +654,6 @@ export default function Home() {
     "@graph": [
       localBusiness(),
       faqSchema(faqs),
-      ...reviewSchema(testimonials),
     ],
   };
 

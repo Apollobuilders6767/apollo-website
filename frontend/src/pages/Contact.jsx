@@ -375,9 +375,22 @@ export default function Contact() {
                   />
 
                   <span className="text-[color:var(--paper)]/95 text-lg">
-                    Melbourne&rsquo;s South &amp; South-Eastern suburbs, VIC
+                    {brand.streetAddress}, {brand.locality} {brand.regionCode} {brand.postalCode}
+                    <span className="mt-2 block text-[15px] text-[color:var(--paper)]/75">
+                      Serving Melbourne&rsquo;s South &amp; South-Eastern suburbs
+                    </span>
                   </span>
                 </div>
+                <p className="mt-4">
+                  <a
+                    href={brand.googleReviewsUrl}
+                    className="link-under text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--gold)]"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Read our Google reviews
+                  </a>
+                </p>
               </li>
             </ul>
 

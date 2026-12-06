@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { brand } from "@/lib/data";
 
 /**
  * Per-page SEO — unique title, meta description, canonical, OG,
@@ -164,13 +165,13 @@ export const localBusiness = () => ({
 
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Melbourne",
-    addressRegion: "VIC",
+    streetAddress: brand.streetAddress,
+    addressLocality: brand.locality,
+    addressRegion: brand.regionCode,
+    postalCode: brand.postalCode,
     addressCountry: "AU",
   },
 
-  // TODO(owner): add streetAddress and postalCode once the public
-  // business address is confirmed. Do not invent a street address.
   areaServed: [
     {
       "@type": "City",
@@ -251,19 +252,6 @@ export const faqSchema = (faqs) => ({
     },
   })),
 });
-
-// Existing homeowner quotes only. No star rating is published, so none is added.
-export const reviewSchema = (items) =>
-  items.map((t) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: t.name },
-    reviewBody: t.quote,
-    itemReviewed: {
-      "@type": "GeneralContractor",
-      "@id": "https://www.apollobuilders.com.au/#business",
-      name: "Apollo Builders",
-    },
-  }));
 
 export const breadcrumbSchema = (crumbs) => ({
   "@context": "https://schema.org",

@@ -17,6 +17,20 @@
 
 
         <meta charset="utf-8" />
+        <script>
+          (function () {
+            if (location.pathname.indexOf("/kitchen-renovations") !== 0) return;
+            var link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "image";
+            link.type = "image/webp";
+            link.href = "/images/apollo/endevour-hills-after-3-640.webp";
+            link.setAttribute("imagesrcset", "/images/apollo/endevour-hills-after-3-640.webp 640w, /images/apollo/endevour-hills-after-3-960.webp 960w, /images/apollo/endevour-hills-after-3.webp 1173w");
+            link.setAttribute("imagesizes", "(max-width: 1023px) 100vw, 60vw");
+            link.setAttribute("fetchpriority", "high");
+            document.head.appendChild(link);
+          })();
+        </script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0A192F" />
 
@@ -71,8 +85,10 @@
             ],
             "address": {
               "@type": "PostalAddress",
-              "addressLocality": "Melbourne",
+              "streetAddress": "Ste 3/325B Clayton Rd",
+              "addressLocality": "Clayton",
               "addressRegion": "VIC",
+              "postalCode": "3168",
               "addressCountry": "AU"
             },
             "areaServed": "Melbourne South-East"

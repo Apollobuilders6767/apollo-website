@@ -1,13 +1,10 @@
 
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal, MaskLines } from "@/components/Reveal";
 import OptimizedImage from "@/components/OptimizedImage";
 
-// Replace this path with your kitchen hero image.
-const HERO_IMAGE = "/images/apollo/kitchen-renovation-hero.png";
-
 export default function KitchenHero({ data }) {
+  const hero = data.hero;
   return (
     <section className="relative isolate w-full overflow-hidden bg-[#F3EBDD]">
       {/* Desktop background image — right side */}
@@ -16,10 +13,11 @@ export default function KitchenHero({ data }) {
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[60%] lg:block"
       >
         <OptimizedImage
-          src={HERO_IMAGE}
+          src={hero}
           alt=""
           className="h-full w-full object-cover object-center"
-          fetchPriority="high"
+          sizes="60vw"
+          loading="lazy"
           decoding="async"
         />
       </div>
@@ -38,7 +36,6 @@ export default function KitchenHero({ data }) {
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 py-14 md:px-10 md:py-16 lg:px-14 lg:py-20">
         <div className="max-w-[750px]">
           {/* Gold diamond eyebrow */}
-          <Reveal>
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -49,20 +46,30 @@ export default function KitchenHero({ data }) {
                 Melbourne Kitchen Renovations
               </span>
             </div>
-          </Reveal>
 
-          {/* Main SEO heading */}
+          {/* Main SEO heading. Painted immediately so it is not held behind an entrance animation. */}
           <h1 className="mt-5 max-w-[720px] font-display text-[42px] leading-[1.04] tracking-[-0.035em] text-[#172A3A] sm:text-[52px] md:text-[64px] lg:text-[70px] xl:text-[76px]">
-            <MaskLines lines={[data.h1]} />
+            {data.h1}
           </h1>
 
-          <Reveal delay={0.05}>
             {/* Featured introduction */}
             <div className="mt-7 max-w-[650px] rounded-r-xl border-l-[3px] border-[#C5A05B] bg-[#EAE0CF]/65 px-5 py-4">
               <p className="text-[16px] font-medium leading-[1.75] text-[#263747] md:text-[17px]">
                 {data.tagline}
               </p>
             </div>
+
+      {/* Photo sits high on phones so it can paint before the longer copy. */}
+      <div className="relative mt-8 h-[240px] w-full overflow-hidden sm:h-[320px] lg:hidden">
+        <OptimizedImage
+          src={hero}
+          alt="Kitchen renovation by Apollo Builders in Melbourne's south-east"
+          className="h-full w-full object-cover object-center"
+          sizes="100vw"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </div>
 
             {/* Kitchen renovation content */}
             <div className="mt-6 max-w-[650px] space-y-4">
@@ -105,30 +112,9 @@ export default function KitchenHero({ data }) {
                 />
               </Link>
             </div>
-          </Reveal>
         </div>
       </div>
 
-      {/* Mobile / tablet image */}
-      <div className="relative h-[280px] w-full overflow-hidden sm:h-[380px] lg:hidden">
-        <OptimizedImage
-          src={HERO_IMAGE}
-          alt="Modern kitchen renovation in Melbourne by Apollo Builders"
-          className="h-full w-full object-cover object-center"
-          fetchPriority="high"
-          decoding="async"
-        />
-
-        {/* Cream fade at the top */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-20"
-          style={{
-            background:
-              "linear-gradient(180deg, #F3EBDD 0%, rgba(243,235,221,0) 100%)",
-          }}
-        />
-      </div>
     </section>
   );
 }
