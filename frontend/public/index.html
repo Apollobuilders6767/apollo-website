@@ -40,8 +40,8 @@
              hardened further by asking Emergent Support to set frame-ancestors at the edge). -->
         <meta http-equiv="Content-Security-Policy" content="
           default-src 'self';
-          script-src 'self' 'unsafe-inline' blob: https://assets.emergent.sh https://ap.emergent.sh https://*.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://www.facebook.com;
-          script-src-elem 'self' 'unsafe-inline' blob: https://assets.emergent.sh https://ap.emergent.sh https://*.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://www.facebook.com;
+          script-src 'self' 'unsafe-inline' blob: https://ap.emergent.sh https://*.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://www.facebook.com;
+          script-src-elem 'self' 'unsafe-inline' blob: https://ap.emergent.sh https://*.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://www.facebook.com;
           style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com;
           font-src 'self' https://fonts.gstatic.com data:;
           img-src 'self' https: data: blob:;
@@ -108,7 +108,6 @@
 
         <!-- Title & meta injected per-page via react-helmet-async (see /src/components/SEO.jsx) -->
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script defer src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
