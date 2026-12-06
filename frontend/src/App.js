@@ -20,33 +20,61 @@ import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
 
 // Home stays in the first bundle. Every other route loads when it is opened.
-const About = lazy(() => import("@/pages/About"));
-const Services = lazy(() => import("@/pages/Services"));
-const ServicePage = lazy(() => import("@/pages/ServicePage"));
-const Contact = lazy(() => import("@/pages/Contact"));
-const Suburb = lazy(() => import("@/pages/Suburb"));
-const Resource = lazy(() => import("@/pages/Resource"));
-const ResourceIndex = lazy(() =>
-  import("@/pages/Resource").then((m) => ({ default: m.ResourceIndex }))
+// Suspense sits inside the lazy page, not around the whole app, so the
+// prerendered homepage can hydrate without React's server suspense markers.
+function lazyPage(importer) {
+  const Page = lazy(importer);
+  return function SuspendedPage(props) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[color:var(--paper)]" />}>
+        <Page {...props} />
+      </Suspense>
+    );
+  };
+}
+
+const About = lazyPage(() => import("@/pages/About"));
+const Services = lazyPage(() => import("@/pages/Services"));
+const ServicePage = lazyPage(() => import("@/pages/ServicePage"));
+const Contact = lazyPage(() => import("@/pages/Contact"));
+const Suburb = lazyPage(() => import("@/pages/Suburb"));
+const BlogPost = lazyPage(() => import("@/pages/Blog"));
+const BlogIndex = lazyPage(() =>
+  import("@/pages/Blog").then((m) => ({ default: m.BlogIndex }))
 );
-const Projects = lazy(() => import("@/pages/Projects"));
-const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
-const KitchenLanding = lazy(() => import("@/pages/KitchenLanding"));
-const RenovationQuote = lazy(() => import("@/pages/RenovationQuote"));
-const Consult = lazy(() => import("@/pages/Consult"));
-const BurntByBuilders = lazy(() => import("@/pages/BurntByBuilders"));
-const ThankYou = lazy(() => import("@/pages/ThankYou"));
-const Legal = lazy(() => import("@/pages/Legal"));
-const BuildersClayton = lazy(() => import("@/pages/BuildersClayton"));
-const MelbourneHomeBuilders = lazy(() => import("@/pages/MelbourneHomeBuilders"));
-const HomeRenovationsMelbourne = lazy(() => import("@/pages/Home Renovations page"));
-const HouseExtensionsMelbourne = lazy(() => import("./pages/HouseExtensionsPage"));
-const CustomHomeBuildersMelbourne = lazy(() => import("@/pages/CustomHomeBuildersMelbourne"));
-const NewHomeBuildersMelbourne = lazy(() => import("@/pages/NewHomeBuildersPage"));
-const BathroomRenovationsPage = lazy(() => import("@/pages/BathroomRenovationsPage"));
-const KitchenRenovationsPage = lazy(() => import("@/pages/KitchenRenovationsPage"));
-const KnockDownRebuildMelbourne = lazy(() => import("@/pages/KnockDownRebuildMelbourne"));
-const DesignBuildMelbourne = lazy(() => import("@/pages/DesignBuildMelbourne"));
+const SecondStoreyPage = lazyPage(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.SecondStoreyPage }))
+);
+const OutdoorLivingPage = lazyPage(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.OutdoorLivingPage }))
+);
+const BuildingProcessPage = lazyPage(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.BuildingProcessPage }))
+);
+const FaqPage = lazyPage(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.FaqPage }))
+);
+const SuburbsIndex = lazyPage(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.SuburbsIndex }))
+);
+const Projects = lazyPage(() => import("@/pages/Projects"));
+const ProjectDetail = lazyPage(() => import("@/pages/ProjectDetail"));
+const KitchenLanding = lazyPage(() => import("@/pages/KitchenLanding"));
+const RenovationQuote = lazyPage(() => import("@/pages/RenovationQuote"));
+const Consult = lazyPage(() => import("@/pages/Consult"));
+const BurntByBuilders = lazyPage(() => import("@/pages/BurntByBuilders"));
+const ThankYou = lazyPage(() => import("@/pages/ThankYou"));
+const Legal = lazyPage(() => import("@/pages/Legal"));
+const BuildersClayton = lazyPage(() => import("@/pages/BuildersClayton"));
+const MelbourneHomeBuilders = lazyPage(() => import("@/pages/MelbourneHomeBuilders"));
+const HomeRenovationsMelbourne = lazyPage(() => import("@/pages/Home Renovations page"));
+const HouseExtensionsMelbourne = lazyPage(() => import("./pages/HouseExtensionsPage"));
+const CustomHomeBuildersMelbourne = lazyPage(() => import("@/pages/CustomHomeBuildersMelbourne"));
+const NewHomeBuildersMelbourne = lazyPage(() => import("@/pages/NewHomeBuildersPage"));
+const BathroomRenovationsPage = lazyPage(() => import("@/pages/BathroomRenovationsPage"));
+const KitchenRenovationsPage = lazyPage(() => import("@/pages/KitchenRenovationsPage"));
+const KnockDownRebuildMelbourne = lazyPage(() => import("@/pages/KnockDownRebuildMelbourne"));
+const DesignBuildMelbourne = lazyPage(() => import("@/pages/DesignBuildMelbourne"));
 
 import TrailingSlashRedirect from "@/components/TrailingSlashRedirect";
 import Analytics from "@/components/Analytics";
@@ -61,6 +89,8 @@ function ScrollTop() {
       top: 0,
       behavior: "instant",
     });
+    const hero = document.getElementById("static-hero");
+    if (hero && pathname !== "/") hero.remove();
   }, [pathname]);
 
   return null;
@@ -106,6 +136,11 @@ function ServiceSlugRedirect() {
   return <Navigate to={`/${slug}/`} replace />;
 }
 
+function ResourceToBlog() {
+  const { slug } = useParams();
+  return <Navigate to={`/blog/${slug}/`} replace />;
+}
+
 function App() {
   return (
     <div className="App grain pb-14 lg:pb-0">
@@ -123,7 +158,6 @@ function App() {
 
             <Nav />
 
-            <Suspense fallback={<div className="min-h-screen bg-[color:var(--paper)]" />}>
             <main id="main">
               <Routes>
                 {/* Main canonical pages */}
@@ -139,7 +173,7 @@ function App() {
 
                 <Route
                   path="/home-renovations"
-                  element={<ServicePage />}
+                  element={<Navigate to="/home-renovations-melbourne/" replace />}
                 />
 
               <Route
@@ -255,18 +289,53 @@ function App() {
 
                 {/* SEO / resource pages */}
                 <Route
+                  path="/suburbs"
+                  element={<SuburbsIndex />}
+                />
+
+                <Route
                   path="/suburbs/:slug"
                   element={<Suburb />}
                 />
 
                 <Route
+                  path="/blog"
+                  element={<BlogIndex />}
+                />
+
+                <Route
+                  path="/blog/:slug"
+                  element={<BlogPost />}
+                />
+
+                <Route
+                  path="/faq"
+                  element={<FaqPage />}
+                />
+
+                <Route
+                  path="/second-storey-extensions-melbourne"
+                  element={<SecondStoreyPage />}
+                />
+
+                <Route
+                  path="/outdoor-living-melbourne"
+                  element={<OutdoorLivingPage />}
+                />
+
+                <Route
+                  path="/our-building-process"
+                  element={<BuildingProcessPage />}
+                />
+
+                <Route
                   path="/resources"
-                  element={<ResourceIndex />}
+                  element={<Navigate to="/blog/" replace />}
                 />
 
                 <Route
                   path="/resources/:slug"
-                  element={<Resource />}
+                  element={<ResourceToBlog />}
                 />
 
                 {/* Location SEO landing page */}
@@ -325,7 +394,6 @@ function App() {
               </Routes>
             </main>
             <Footer />
-            </Suspense>
             <StickyCallBar />
 
             <Toaster

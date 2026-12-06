@@ -99,6 +99,20 @@ export default function Services() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 pb-8">
+        <h2 className="font-display text-[28px] md:text-[40px] leading-[1.05] text-[color:var(--ink-black)]">
+          More ways we can help
+        </h2>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
+          <li><Link to="/second-storey-extensions-melbourne/" className="link-under text-[color:var(--ink-black)]">Second-storey extensions</Link></li>
+          <li><Link to="/outdoor-living-melbourne/" className="link-under text-[color:var(--ink-black)]">Decks, alfresco and pergolas</Link></li>
+          <li><Link to="/our-building-process/" className="link-under text-[color:var(--ink-black)]">Our building process</Link></li>
+          <li><Link to="/suburbs/" className="link-under text-[color:var(--ink-black)]">Suburbs we work in</Link></li>
+          <li><Link to="/blog/" className="link-under text-[color:var(--ink-black)]">Homeowner guides</Link></li>
+          <li><Link to="/faq/" className="link-under text-[color:var(--ink-black)]">FAQs</Link></li>
+        </ul>
+      </section>
+
       <section className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-24 md:py-32">
         <Reveal className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <h2 className="font-display text-[32px] md:text-5xl tracking-[-0.02em] text-[color:var(--ink-black)] max-w-2xl leading-[1.05]">

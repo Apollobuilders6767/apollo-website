@@ -69,7 +69,7 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
         </h2>
         <form onSubmit={submit} noValidate className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-8" data-testid={`quote-form-fields-${formName}`}>
           <AttributionFields />
-          <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+          <div aria-hidden="true" className="absolute -left-[9999px]">
             <input tabIndex={-1} autoComplete="off" name="website" value={form.website} onChange={onChange} />
           </div>
           <label className="block pt-4">
@@ -104,14 +104,14 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
           ) : null}
           <div className="md:col-span-2 pt-6">
             <button type="submit" disabled={busy} className="btn-navy disabled:opacity-60">
-              {busy ? "Sending…" : "Request a quote"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              {busy ? "Sending…" : "Request a quote "}<ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <p className="mt-4 text-[14px] text-[color:var(--ink-soft)]">
-              Or call{" "}
+              {`Or call `}
               <a href={`tel:${brand.phoneRaw}`} className="link-under font-semibold text-[color:var(--ink-black)]">
                 {brand.phone}
               </a>
-              . We reply to quote requests at {brand.email}.
+              {`. We reply to quote requests at ${brand.email}.`}
             </p>
           </div>
         </form>

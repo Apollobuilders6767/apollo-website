@@ -106,6 +106,7 @@ export default function BurntByBuilders() {
         title="Burnt By Builders? Stop Managing Your Builder — Apollo Builders Melbourne"
         description="Fixed-price renovations with one point of contact, zero budget surprises and clear milestones. Stop chasing trades — Apollo Builders handles everything."
         path="/burnt-by-builders/"
+        robots="noindex, follow"
         jsonLd={{
           "@context": "https://schema.org",
           "@graph": [

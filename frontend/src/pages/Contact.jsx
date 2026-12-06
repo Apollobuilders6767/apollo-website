@@ -100,7 +100,7 @@ export default function Contact() {
 
       {/* Editorial hero */}
       <section className="relative pt-16 md:pt-28 pb-24 md:pb-32 overflow-hidden">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0" aria-hidden="true">
           <OptimizedImage
             src="/images/apollo/Drouin-New-Build.jpg"
             alt=""
@@ -353,10 +353,10 @@ export default function Contact() {
                   ABN {brand.abn}
                 </p>
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
-                  Domestic builder — Unlimited {brand.domesticRegistration}
+                  BPC (formerly VBA) domestic builder — Unlimited {brand.domesticRegistration}
                 </p>
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
-                  Commercial builder — Limited {brand.commercialRegistration}
+                  BPC (formerly VBA) commercial builder — Limited {brand.commercialRegistration}
                 </p>
                 <p className="mt-3 text-[14px] text-[color:var(--paper)]/70">
                   {brand.legalName}, trading as Apollo Builders. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.

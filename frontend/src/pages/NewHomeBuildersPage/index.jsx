@@ -3,6 +3,7 @@ import SEO, {
   breadcrumbSchema,
   localBusiness,
   faqSchema,
+  serviceSchema,
 } from "@/components/SEO";
 
 import NewHomeBuildersHero from "./NewHomeBuildersHero";
@@ -47,6 +48,10 @@ export default function NewHomeBuildersMelbourne() {
         },
       ]),
       localBusiness(),
+      serviceSchema({
+        title: "New home building",
+        body: "New homes built from the ground up for Melbourne households.",
+      }),
       faqSchema(faqs),
     ],
   };

@@ -1,4 +1,5 @@
 import { Link, useParams, Navigate } from "react-router-dom";
+import NotFound from "@/pages/NotFound";
 import {
   ArrowUpRight,
   MapPin,
@@ -35,7 +36,7 @@ export default function ProjectDetail() {
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
-    return <Navigate to="/our-projects/" replace />;
+    return <NotFound />;
   }
 
   const others = projects.filter((p) => p.slug !== slug).slice(0, 3);
@@ -436,7 +437,7 @@ export default function ProjectDetail() {
                   {relatedServiceObjects.map((svc) => (
                     <li key={svc.slug}>
                       <Link
-                        to={`/${svc.slug}/`}
+                        to={svc.slug === "home-renovations" ? "/home-renovations-melbourne/" : `/${svc.slug}/`}
                         data-testid={`project-service-link-${svc.slug}`}
                         className="group flex items-center justify-between border-b border-[color:var(--hair)] py-4 text-[color:var(--ink-black)] hover:text-[color:var(--gold-dark)] transition-colors"
                       >
@@ -466,6 +467,27 @@ export default function ProjectDetail() {
                     Builders Clayton
                   </Link>
                 </li>
+                {project.suburb === "Bentleigh East" && (
+                  <li>
+                    <Link to="/suburbs/bentleigh-east/" className="link-under text-[color:var(--ink-black)]">
+                      Builders in Bentleigh East
+                    </Link>
+                  </li>
+                )}
+                {project.suburb === "Berwick" && (
+                  <li>
+                    <Link to="/suburbs/berwick/" className="link-under text-[color:var(--ink-black)]">
+                      Builders in Berwick
+                    </Link>
+                  </li>
+                )}
+                {project.suburb === "Clyde" && (
+                  <li>
+                    <Link to="/suburbs/clyde/" className="link-under text-[color:var(--ink-black)]">
+                      Builders in Clyde
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Link to="/suburbs/brighton/" className="link-under text-[color:var(--ink-black)]">
                     Brighton
@@ -479,6 +501,26 @@ export default function ProjectDetail() {
                 <li>
                   <Link to="/suburbs/glen-waverley/" className="link-under text-[color:var(--ink-black)]">
                     Glen Waverley
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/suburbs/" className="link-under text-[color:var(--ink-black)]">
+                    All suburbs
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/blog/" className="link-under text-[color:var(--ink-black)]">
+                    Homeowner guides
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={project.type === "New Home Build" || project.type === "Two-Storey New Build" ? "/blog/victorian-domestic-building-contract/" : "/blog/kdr-or-renovate-melbourne/"}
+                    className="link-under text-[color:var(--ink-black)]"
+                  >
+                    {project.type === "New Home Build" || project.type === "Two-Storey New Build"
+                      ? "What a domestic building contract covers"
+                      : "Renovate or rebuild"}
                   </Link>
                 </li>
                 <li>

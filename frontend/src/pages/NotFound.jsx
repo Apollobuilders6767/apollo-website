@@ -31,7 +31,7 @@ export default function NotFound() {
   const quickLinks = [
     { label: "Homepage", to: "/" },
     { label: "New Home Builds", to: "/new-home-builds/" },
-    { label: "Home Renovations", to: "/home-renovations/" },
+    { label: "Home Renovations", to: "/home-renovations-melbourne/" },
     { label: "Kitchen Renovations", to: "/kitchen-renovations/" },
     { label: "Bathroom Renovations", to: "/bathroom-renovations/" },
     { label: "Our Projects", to: "/our-projects/" },

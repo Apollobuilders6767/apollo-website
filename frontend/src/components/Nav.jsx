@@ -9,6 +9,7 @@ const links = [
   { to: "/about-us/", label: "About" },
   { to: "/services/", label: "Services" },
   { to: "/our-projects/", label: "Projects" },
+  { to: "/blog/", label: "Guides" },
   { to: "/contact-us/", label: "Contact" },
 ];
 
@@ -48,7 +49,7 @@ export default function Nav() {
                   alt="Apollo Builders"
                   className="h-16 md:h-20 w-auto"
                   sizes="80px"
-                  priority
+                  loading="eager"
                 />
                 <span className="hidden lg:inline font-display text-[19px] md:text-[20px] tracking-tight text-[color:var(--paper)]">
                   Apollo Builders

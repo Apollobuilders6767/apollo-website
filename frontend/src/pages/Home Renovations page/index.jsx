@@ -13,6 +13,7 @@ import SEO, {
   breadcrumbSchema,
   localBusiness,
   faqSchema,
+  serviceSchema,
 } from "@/components/SEO";
 
 export default function HomeRenovationsMelbourne() {
@@ -58,6 +59,10 @@ export default function HomeRenovationsMelbourne() {
         },
       ]),
       localBusiness(),
+      serviceSchema({
+        title: "Home renovations",
+        body: "Complete home renovations for Melbourne houses, including kitchens, bathrooms, living areas and whole-home work.",
+      }),
       faqSchema(faqs),
     ],
   };
@@ -168,6 +173,35 @@ export default function HomeRenovationsMelbourne() {
 
       {/* Section 07: Related Building Services */}
       <RelatedBuildingServices />
+
+      <section className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-20 md:py-28">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="md:col-span-4">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Staying put</div>
+            <h2 className="font-display text-[30px] md:text-[42px] leading-[1.05] tracking-[-0.02em] text-[color:var(--ink-black)] mt-4">
+              Renovating instead of moving.
+            </h2>
+          </div>
+          <div className="md:col-span-8 text-[color:var(--ink)] text-[16px] md:text-[18px] leading-[1.7]">
+            <p>
+              For many Melbourne households, a renovation is the practical way to get a home that fits, without leaving the suburb, the school or the street. A full renovation can open a tired plan, replace a kitchen and bathroom, and add the outdoor room the house never had.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {[
+                "Stay in the suburb you already chose",
+                "Replan living areas instead of adapting to a new house",
+                "Replace dated kitchens, bathrooms and the connection to the garden",
+                "One builder coordinating design, permits, trades and handover",
+              ].map((item) => (
+                <li key={item} className="flex gap-3"><span className="text-[color:var(--gold)]">—</span>{item}</li>
+              ))}
+            </ul>
+            <p className="mt-6">
+              Where the existing house cannot take the brief — very low ceilings, a plan that would need most of the structure rebuilt, or a block that suits a new home — a knockdown rebuild is the other path. Apollo Builders does both, and the first conversation is about which one the property actually supports.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Section 08: Frequently Asked Questions */}
       <HomeRenovationsFAQ faqs={faqs} />

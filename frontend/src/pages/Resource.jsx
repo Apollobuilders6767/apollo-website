@@ -1,4 +1,5 @@
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import NotFound from "@/pages/NotFound";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, MaskLines } from "@/components/Reveal";
 import SEO, { breadcrumbSchema } from "@/components/SEO";
@@ -56,7 +57,7 @@ export function ResourceIndex() {
 export default function Resource() {
   const { slug } = useParams();
   const a = resourceArticles[slug];
-  if (!a) return <Navigate to="/resources/" replace />;
+  if (!a) return <NotFound />;
 
   const path = `/resources/${slug}`;
   const jsonLd = {

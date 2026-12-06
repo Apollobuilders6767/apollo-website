@@ -609,7 +609,7 @@ export default function BuildersClayton() {
           intro="If you love your location but your home no longer meets your needs, a renovation can completely transform the way you live — without the stamp duty, agent fees and school-zone disruption of moving."
           body="Apollo Builders delivers comprehensive home renovations that improve functionality, comfort and long-term property value. From structural alterations and load-bearing wall removals through to complete internal transformations, we help Clayton homeowners modernise their homes while preserving the features they love. Most of our Clayton work involves opening up compartmentalised 1970s and 1980s floor plans into single connected living zones, upgrading tired kitchens and bathrooms, and lifting overall energy performance with better insulation, glazing and lighting."
           features={renovationServices}
-          href="/home-renovations/"
+          href="/home-renovations-melbourne/"
           cta="Explore home renovations"
           testId="renovations"
         />
@@ -625,7 +625,7 @@ export default function BuildersClayton() {
             intro="Growing families often need additional space without the expense and disruption of moving out of the neighbourhood, schools and community they've built."
             body="Apollo Builders designs and constructs seamless home extensions that integrate naturally with your existing property. Every extension is carefully planned to improve internal flow, increase living space and maximise natural light — while maintaining the home's overall aesthetic and staying compliant with City of Monash planning requirements. Whether you need a rear addition to enlarge the family living area, a second storey to add bedrooms without touching the yard, or a self-contained studio for guests or a home business, we scope the extension against your long-term needs, not just the immediate brief."
             features={extensionTypes}
-            href="/home-renovations/"
+            href="/home-renovations-melbourne/"
             cta="Talk to us about your extension"
             testId="extensions"
           />

@@ -33,6 +33,30 @@ const seoServiceLinks = [
     label: "Design & Build Melbourne",
     to: "/design-build-melbourne/",
   },
+  {
+    label: "Second-storey extensions",
+    to: "/second-storey-extensions-melbourne/",
+  },
+  {
+    label: "Outdoor living",
+    to: "/outdoor-living-melbourne/",
+  },
+  {
+    label: "Our building process",
+    to: "/our-building-process/",
+  },
+  {
+    label: "Suburbs",
+    to: "/suburbs/",
+  },
+  {
+    label: "Blog",
+    to: "/blog/",
+  },
+  {
+    label: "FAQs",
+    to: "/faq/",
+  },
 ];
 
 export default function Footer() {
@@ -80,7 +104,7 @@ export default function Footer() {
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link
-                    to={`/${s.slug}/`}
+                    to={s.slug === "home-renovations" ? "/home-renovations-melbourne/" : `/${s.slug}/`}
                     className="link-under inline-flex items-center gap-2"
                   >
                     {s.title}
@@ -180,11 +204,11 @@ export default function Footer() {
               </li>
 
               <li className="text-[color:var(--paper)]/85">
-                Domestic builder — Unlimited {brand.domesticRegistration}
+                BPC (formerly VBA) domestic builder — Unlimited {brand.domesticRegistration}
               </li>
 
               <li className="text-[color:var(--paper)]/85">
-                Commercial builder — Limited {brand.commercialRegistration}
+                BPC (formerly VBA) commercial builder — Limited {brand.commercialRegistration}
               </li>
             </ul>
 

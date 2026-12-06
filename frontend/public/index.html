@@ -7,19 +7,62 @@
              Do not inject the container again from React. SPA route
              changes push a dataLayer page_view from Analytics.jsx. -->
         <script>
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-TR8L5JXX');
+        window.addEventListener("load", function () {
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-TR8L5JXX');
+        });
         </script>
         <!-- End Google Tag Manager -->
 
 
         <meta charset="utf-8" />
+        <style>
+          #static-hero {
+            position: absolute;
+            z-index: 0;
+            left: 0;
+            width: 100%;
+            top: 87px;
+            height: 62vh;
+            min-height: 420px;
+            max-height: 640px;
+            display: block;
+            background: #0A0F1A;
+            pointer-events: none;
+          }
+          #static-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+          @media (min-width: 640px) {
+            #static-hero { height: 58vh; }
+          }
+          @media (min-width: 768px) {
+            #static-hero { top: 101px; height: 60vh; }
+          }
+          @media (min-width: 1024px) {
+            #static-hero { height: 62vh; }
+          }
+        </style>
         <script>
           (function () {
-            if (location.pathname.indexOf("/kitchen-renovations") !== 0) return;
+          if (location.pathname === "/" || location.pathname === "") {
+            var hero = document.createElement("link");
+            hero.rel = "preload";
+            hero.as = "image";
+            hero.type = "image/webp";
+            hero.href = "/images/apollo/Berwick-New-Build-5-e1762576152191-960.webp";
+            hero.setAttribute("imagesrcset", "/images/apollo/Berwick-New-Build-5-e1762576152191-640.webp 640w, /images/apollo/Berwick-New-Build-5-e1762576152191-960.webp 960w, /images/apollo/Berwick-New-Build-5-e1762576152191.webp 1013w");
+            hero.setAttribute("imagesizes", "100vw");
+            hero.setAttribute("fetchpriority", "high");
+            document.head.appendChild(hero);
+          }
+          if (location.pathname.indexOf("/kitchen-renovations") !== 0) return;
             var link = document.createElement("link");
             link.rel = "preload";
             link.as = "image";
@@ -42,6 +85,7 @@
           default-src 'self';
           script-src 'self' 'unsafe-inline' blob: https://ap.emergent.sh https://*.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://www.facebook.com;
           script-src-elem 'self' 'unsafe-inline' blob: https://ap.emergent.sh https://*.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://static.cloudflareinsights.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://www.facebook.com;
+          style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
           style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com;
           font-src 'self' https://fonts.gstatic.com data:;
           img-src 'self' https: data: blob:;
@@ -80,8 +124,8 @@
             "taxID": "82 168 095 832",
             "identifier": [
               { "@type": "PropertyValue", "name": "Australian Business Number", "value": "82 168 095 832", "propertyID": "ABN" },
-              { "@type": "PropertyValue", "name": "VBA company registration — Domestic Builder Unlimited", "value": "CDB-U 101676", "propertyID": "VBA" },
-              { "@type": "PropertyValue", "name": "VBA company registration — Commercial Builder Limited", "value": "CCB-L 100443", "propertyID": "VBA" }
+              { "@type": "PropertyValue", "name": "BPC (formerly VBA) company registration — Domestic Builder Unlimited", "value": "CDB-U 101676", "propertyID": "BPC" },
+              { "@type": "PropertyValue", "name": "BPC (formerly VBA) company registration — Commercial Builder Limited", "value": "CCB-L 100443", "propertyID": "BPC" }
             ],
             "address": {
               "@type": "PostalAddress",
@@ -128,6 +172,10 @@
         <!-- End Google Tag Manager (noscript) -->
 
         <noscript>You need to enable JavaScript to run this app.</noscript>
+        <picture id="static-hero">
+          <source type="image/webp" srcset="/images/apollo/Berwick-New-Build-5-e1762576152191-640.webp 640w, /images/apollo/Berwick-New-Build-5-e1762576152191-960.webp 960w, /images/apollo/Berwick-New-Build-5-e1762576152191.webp 1013w" sizes="100vw">
+          <img alt="Berwick two-storey new home build by Apollo Builders — Melbourne South-East" width="1013" height="670" sizes="100vw" fetchpriority="high" decoding="async" src="/images/apollo/Berwick-New-Build-5-e1762576152191.jpg">
+        </picture>
         <div id="root"></div>
         <script>
             window.addEventListener("load", function () {

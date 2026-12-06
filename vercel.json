@@ -11,6 +11,36 @@
   },
   "redirects": [
     {
+      "source": "/home-renovations",
+      "destination": "/home-renovations-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/home-renovations/",
+      "destination": "/home-renovations-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/:slug",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/:slug/",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/our-projects/endevour-hills-renovation",
       "destination": "/our-projects/endeavour-hills-renovation/",
       "permanent": true
@@ -56,8 +86,38 @@
       "permanent": true
     },
     {
-      "source": "/resources/:slug",
-      "destination": "/resources/:slug/",
+      "source": "/blog",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/suburbs",
+      "destination": "/suburbs/",
+      "permanent": true
+    },
+    {
+      "source": "/second-storey-extensions-melbourne",
+      "destination": "/second-storey-extensions-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/outdoor-living-melbourne",
+      "destination": "/outdoor-living-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/our-building-process",
+      "destination": "/our-building-process/",
       "permanent": true
     },
     {
@@ -73,11 +133,6 @@
     {
       "source": "/new-home-builds",
       "destination": "/new-home-builds/",
-      "permanent": true
-    },
-    {
-      "source": "/home-renovations",
-      "destination": "/home-renovations/",
       "permanent": true
     },
     {
@@ -128,11 +183,6 @@
     {
       "source": "/thanks",
       "destination": "/thanks/",
-      "permanent": true
-    },
-    {
-      "source": "/resources",
-      "destination": "/resources/",
       "permanent": true
     },
     {
@@ -206,7 +256,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=86400"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },

@@ -13,6 +13,7 @@ export default function SEO({
   image = "/images/apollo/drouin-new-build-3.jpg",
   jsonLd = null,
   noindex = false,
+  robots,
   ogTitle,
   ogDescription,
   canonicalPath,
@@ -43,11 +44,13 @@ export default function SEO({
 
       <meta name="description" content={description} />
 
-      {noindex && (
-        <meta name="robots" content="noindex,nofollow" />
+      {(robots || noindex) && (
+        <meta name="robots" content={robots || "noindex,nofollow"} />
       )}
 
       <link rel="canonical" href={canonical} />
+      <link rel="alternate" hrefLang="en-AU" href={canonical} />
+      <link rel="alternate" hrefLang="x-default" href={canonical} />
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
@@ -117,15 +120,15 @@ export const localBusiness = () => ({
     },
     {
       "@type": "PropertyValue",
-      name: "VBA company registration — Domestic Builder Unlimited",
+      name: "BPC (formerly VBA) company registration — Domestic Builder Unlimited",
       value: "CDB-U 101676",
-      propertyID: "VBA",
+      propertyID: "BPC",
     },
     {
       "@type": "PropertyValue",
-      name: "VBA company registration — Commercial Builder Limited",
+      name: "BPC (formerly VBA) company registration — Commercial Builder Limited",
       value: "CCB-L 100443",
-      propertyID: "VBA",
+      propertyID: "BPC",
     },
   ],
   hasCredential: [
@@ -135,7 +138,7 @@ export const localBusiness = () => ({
       identifier: "CDB-U 101676",
       recognizedBy: {
         "@type": "Organization",
-        name: "Victorian Building Authority",
+        name: "Building and Plumbing Commission (formerly Victorian Building Authority)",
       },
     },
     {
@@ -144,7 +147,7 @@ export const localBusiness = () => ({
       identifier: "CCB-L 100443",
       recognizedBy: {
         "@type": "Organization",
-        name: "Victorian Building Authority",
+        name: "Building and Plumbing Commission (formerly Victorian Building Authority)",
       },
     },
   ],
@@ -158,7 +161,7 @@ export const localBusiness = () => ({
       identifier: "DB-U 101278",
       recognizedBy: {
         "@type": "Organization",
-        name: "Victorian Building Authority",
+        name: "Building and Plumbing Commission (formerly Victorian Building Authority)",
       },
     },
   },

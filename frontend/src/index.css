@@ -18,7 +18,7 @@
     --gold: #C5892D;           /* Apollo signature amber */
     --gold-soft: #B08544;
     /* Darkened one step from #8F6817 so gold text on --paper clears 4.5:1 (was 4.47:1). */
-    --gold-dark: #8E6716;
+    --gold-dark: #7A5A12;
     --accent-blue: #046BD2;
 
     /* shadcn tokens */
