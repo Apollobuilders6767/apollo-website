@@ -1,18 +1,25 @@
+import { Link } from "react-router-dom";
 import { Phone } from "lucide-react";
 import { brand } from "@/lib/data";
 
 // The header phone link is hidden below the lg breakpoint. This bar keeps
-// click-to-call available on phones. The tel: href is tracked as phone_click.
+// click-to-call and the quote request one tap away on phones.
 export default function StickyCallBar() {
   return (
-    <div className="lg:hidden fixed inset-x-0 bottom-0 z-50 border-t border-[color:var(--paper)]/15 bg-[color:var(--ink-black)]">
+    <div className="lg:hidden fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-[color:var(--paper)]/15">
       <a
         href={`tel:${brand.phoneRaw}`}
-        className="flex items-center justify-center gap-2 min-h-[52px] text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)]"
+        className="flex items-center justify-center gap-2 min-h-[52px] bg-[color:var(--ink-black)] px-3 text-[11px] tracking-[0.14em] uppercase font-semibold text-[color:var(--paper)]"
       >
-        <Phone className="h-4 w-4" strokeWidth={1.5} />
-        Call {brand.phone}
+        <Phone className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+        {brand.phone}
       </a>
+      <Link
+        to="/contact-us/"
+        className="flex items-center justify-center min-h-[52px] bg-[color:var(--gold)] px-3 text-[11px] tracking-[0.16em] uppercase font-semibold text-[color:var(--ink-black)]"
+      >
+        Free quote
+      </Link>
     </div>
   );
 }

@@ -37,6 +37,7 @@ export default function SEO({
 
   return (
     <Helmet>
+      <html lang="en-AU" />
       <title>{title}</title>
 
       <meta name="description" content={description} />
@@ -49,10 +50,12 @@ export default function SEO({
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
+      <meta property="og:locale" content="en_AU" />
       <meta property="og:site_name" content="Apollo Builders" />
       <meta property="og:title" content={socialTitle} />
       <meta property="og:description" content={socialDescription} />
       <meta property="og:image" content={absoluteImage} />
+      <meta property="og:image:alt" content={socialTitle} />
       <meta property="og:url" content={canonical} />
 
       {/* Twitter */}
@@ -102,6 +105,9 @@ export const localBusiness = () => ({
   email: "info@apollobuilders.com.au",
 
   priceRange: "$$$",
+  currenciesAccepted: "AUD",
+  // TODO(owner): add identifier / hasCredential when the VBA builder
+  // registration number and ABN are confirmed. Do not invent them.
 
   address: {
     "@type": "PostalAddress",
@@ -110,7 +116,23 @@ export const localBusiness = () => ({
     addressCountry: "AU",
   },
 
+  // TODO(owner): add streetAddress and postalCode once the public
+  // business address is confirmed. Do not invent a street address.
   areaServed: [
+    {
+      "@type": "City",
+      name: "Melbourne",
+      containedInPlace: {
+        "@type": "State",
+        name: "Victoria",
+        containedInPlace: { "@type": "Country", name: "Australia" },
+      },
+    },
+    {
+      "@type": "State",
+      name: "Victoria",
+      containedInPlace: { "@type": "Country", name: "Australia" },
+    },
     "Brighton",
     "Mentone",
     "Cheltenham",

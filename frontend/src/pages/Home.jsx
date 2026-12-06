@@ -18,6 +18,7 @@ import {
 import ServicesInteractive from "@/components/ServicesInteractive";
 import BlueprintProcess from "@/components/BlueprintProcess";
 import {
+  brand,
   projects,
   whyUs,
   faqs,
@@ -160,7 +161,7 @@ function Hero() {
               ease,
               delay: 1.15,
             }}
-            className="flex items-center gap-6 md:gap-8"
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-8"
           >
             <Link
               to="/contact-us/"
@@ -173,6 +174,13 @@ function Hero() {
                 strokeWidth={1.5}
               />
             </Link>
+
+            <a
+              href={`tel:${brand.phoneRaw}`}
+              className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors lg:hidden"
+            >
+              Call {brand.phone}
+            </a>
 
             <a
               href="#projects"
@@ -301,6 +309,13 @@ function Projects() {
             >
               Recent Apollo Builders projects.
             </h2>
+            <Link
+              to="/our-projects/"
+              className="mt-6 inline-flex items-center gap-2 text-[12px] tracking-[0.22em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
+            >
+              View all projects
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </Link>
           </Reveal>
         </div>
 
@@ -323,13 +338,17 @@ function Projects() {
                       : ""
                   }`}
                 >
-                  <div className="frame aspect-[16/10]">
+                  <Link
+                    to={`/our-projects/${p.slug}/`}
+                    className="frame aspect-[16/10] block"
+                    aria-label={`View the ${p.name} project`}
+                  >
                     <OptimizedImage
                       src={p.image}
                       alt={p.imageAlt}
                       loading="lazy"
                     />
-                  </div>
+                  </Link>
                 </Reveal>
 
                 <Reveal
@@ -352,7 +371,12 @@ function Projects() {
                   </div>
 
                   <h3 className="font-display text-[28px] md:text-[34px] leading-[1.1] tracking-[-0.02em] text-[color:var(--ink-black)] mt-5">
-                    {p.name}
+                    <Link
+                      to={`/our-projects/${p.slug}/`}
+                      className="link-under"
+                    >
+                      {p.name}
+                    </Link>
                   </h3>
 
                   <p className="text-[color:var(--ink-soft)] mt-5 leading-[1.7] max-w-md">
@@ -362,6 +386,13 @@ function Projects() {
                   <div className="mt-8 text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink)]/70">
                     {p.type}
                   </div>
+                  <Link
+                    to={`/our-projects/${p.slug}/`}
+                    className="mt-5 inline-flex items-center gap-2 text-[12px] tracking-[0.22em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
+                  >
+                    View project
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </Link>
                 </Reveal>
               </article>
             );
@@ -572,18 +603,26 @@ function CTA() {
           className="md:col-span-4"
           delay={0.06}
         >
-          <Link
-            to="/contact-us/"
-            data-testid="final-cta-btn"
-            className="btn-gold"
-          >
-            Get a Free Quote
+          <div className="flex flex-col items-start gap-5">
+            <Link
+              to="/contact-us/"
+              data-testid="final-cta-btn"
+              className="btn-gold"
+            >
+              Get a Free Quote
 
-            <ArrowUpRight
-              className="h-4 w-4"
-              strokeWidth={1.5}
-            />
-          </Link>
+              <ArrowUpRight
+                className="h-4 w-4"
+                strokeWidth={1.5}
+              />
+            </Link>
+            <a
+              href={`tel:${brand.phoneRaw}`}
+              className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
+            >
+              Or call {brand.phone}
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -605,8 +644,8 @@ export default function Home() {
   return (
     <div data-testid="home-page">
       <SEO
-        title="Apollo Builders — Renovations & Custom Homes, Melbourne South-East"
-        description="Apollo Builders delivers new home builds, home renovations, kitchen and bathroom renovations across Melbourne's South-East. Fully insured with fixed price quotes."
+        title="Apollo Builders | Renovations & Custom Homes, Melbourne VIC"
+        description="Apollo Builders delivers home renovations, extensions, kitchens, bathrooms and custom new homes across Melbourne's south-east, Victoria. Fixed-price quotes. Call 0422 339 622."
         path="/"
         jsonLd={jsonLd}
       />

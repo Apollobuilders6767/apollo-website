@@ -17,7 +17,6 @@ const KITCHEN_IMAGES = {
   "kitchen-services": "/images/kitchen-modern-marble.png",
   "specialisation-0": "/images/kitchen-walnut-gold.png",
   "specialisation-1": "/images/kitchen-bright-modern.png",
-  "fully-managed": "/images/kitchen-fully-managed.png",
 };
 
 /* -----------------------------------------

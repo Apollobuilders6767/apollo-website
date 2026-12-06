@@ -207,6 +207,17 @@ export default function Contact() {
                     className="field-flush-dark"
                     placeholder={f.placeholder}
                     required={f.required}
+                    aria-required={f.required ? "true" : undefined}
+                    autoComplete={
+                      f.name === "name"
+                        ? "name"
+                        : f.name === "phone"
+                          ? "tel"
+                          : f.name === "email"
+                            ? "email"
+                            : "address-level2"
+                    }
+                    inputMode={f.name === "phone" ? "tel" : undefined}
                   />
                 </label>
               ))}

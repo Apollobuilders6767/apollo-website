@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowUpRight } from "lucide-react";
 import AttributionFields from "@/components/AttributionFields";
-import { projectTypes } from "@/lib/data";
+import { brand, projectTypes } from "@/lib/data";
 import { submitEnquiry } from "@/lib/enquiries";
 
 // Short quote form. Email is not collected; the enquiry API accepts that
@@ -68,19 +68,19 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
           </div>
           <label className="block pt-4">
             <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Name *</span>
-            <input name="name" value={form.name} onChange={onChange} className="field-flush" autoComplete="name" />
+            <input name="name" value={form.name} onChange={onChange} className="field-flush" autoComplete="name" required aria-required="true" />
           </label>
           <label className="block pt-4">
             <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Phone *</span>
-            <input name="phone" type="tel" value={form.phone} onChange={onChange} className="field-flush" autoComplete="tel" />
+            <input name="phone" type="tel" value={form.phone} onChange={onChange} className="field-flush" autoComplete="tel" required aria-required="true" inputMode="tel" />
           </label>
           <label className="block pt-4">
             <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Suburb *</span>
-            <input name="suburb" value={form.suburb} onChange={onChange} className="field-flush" autoComplete="address-level2" />
+            <input name="suburb" value={form.suburb} onChange={onChange} className="field-flush" autoComplete="address-level2" required aria-required="true" />
           </label>
           <label className="block pt-4">
             <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Project type *</span>
-            <select name="project_type" value={form.project_type} onChange={onChange} className="field-flush appearance-none bg-transparent">
+            <select name="project_type" value={form.project_type} onChange={onChange} className="field-flush appearance-none bg-transparent" required aria-required="true">
               <option value="">— Select —</option>
               {projectTypes.map((type) => (
                 <option key={type} value={type}>{type}</option>
@@ -95,6 +95,13 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
             <button type="submit" disabled={busy} className="btn-navy disabled:opacity-60">
               {busy ? "Sending…" : "Request a quote"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
+            <p className="mt-4 text-[14px] text-[color:var(--ink-soft)]">
+              Or call{" "}
+              <a href={`tel:${brand.phoneRaw}`} className="link-under font-semibold text-[color:var(--ink-black)]">
+                {brand.phone}
+              </a>
+              . We reply to quote requests at {brand.email}.
+            </p>
           </div>
         </form>
       </div>

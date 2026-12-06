@@ -8,6 +8,10 @@ export const brand = {
   email: "info@apollobuilders.com.au",
   region: "Melbourne's South & South-East",
   logo: "/images/apollo/apollo-builders-logo.png",
+  // TODO(owner): public street address, ABN, and VBA builder registration
+  // number are not in the site content. Add them here when confirmed so the
+  // footer and LocalBusiness schema can show them. Do not invent them.
+  // TODO(owner): Instagram and Facebook profile URLs, if the business has them.
 };
 
 // Trust points — exact wording from the current live site

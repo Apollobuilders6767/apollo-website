@@ -90,7 +90,6 @@ export default function MelbourneHomeBuilders() {
         title="Melbourne Home Builders | Custom & New Homes | Apollo Builders"
         description="Looking for Melbourne home builders? Apollo Builders delivers custom homes, new builds, renovations, extensions and knockdown rebuilds across Melbourne's South-East."
         path={canonical}
-        canonicalPath="/"
         jsonLd={jsonLd}
       />
 

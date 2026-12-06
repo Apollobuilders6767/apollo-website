@@ -129,7 +129,7 @@ export default function ServicesInteractive({ order }) {
             }}
             className="md:col-span-4 text-[color:var(--paper)]/75 max-w-sm md:pb-3"
           >
-            Hover a service to explore the work.
+            Choose a service to explore the work.
           </motion.p>
         </div>
       </div>
@@ -146,14 +146,15 @@ export default function ServicesInteractive({ order }) {
               const isActive = active === index;
 
               return (
-                <button
+                <div
                   key={`${service.slug}-${index}`}
                   data-testid={`service-tile-${service.slug}`}
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
                   role="tab"
+                  tabIndex={0}
                   aria-selected={isActive}
-                  className="relative overflow-hidden group text-left transition-[flex] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] ring-inset"
+                  className="relative overflow-hidden group text-left cursor-pointer transition-[flex] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] ring-inset"
                   style={{
                     flex: isActive
                       ? "6 1 0%"
@@ -245,7 +246,7 @@ export default function ServicesInteractive({ order }) {
                       )}
                     </AnimatePresence>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
