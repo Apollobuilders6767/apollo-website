@@ -57,32 +57,32 @@ function outputFile(urlPath) {
   return path.join(buildDir, ...parts, "index.html");
 }
 
+async function launchWith(puppeteer, executablePath, extraArgs) {
+  console.log("chrome", executablePath);
+  return puppeteer.launch({
+    headless: true,
+    executablePath,
+    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu", ...(extraArgs || [])],
+  });
+}
+
 async function launchBrowser() {
   if (process.env.VERCEL) {
-    const chromium = require("@sparticuz/chromium");
-    const puppeteer = require("puppeteer-core");
-    chromium.setGraphicsMode = false;
-    const executablePath = await chromium.executablePath();
-    console.log("chrome", executablePath);
-    return puppeteer.launch({
-      args: [...chromium.args, "--disable-dev-shm-usage"],
-      defaultViewport: { width: 1280, height: 800 },
-      executablePath,
-      headless: true,
-    });
+    try {
+      const chromium = require("@sparticuz/chromium");
+      const puppeteer = require("puppeteer-core");
+      chromium.setGraphicsMode = false;
+      return await launchWith(puppeteer, await chromium.executablePath(), chromium.args);
+    } catch (error) {
+      console.error("serverless chrome failed:", error && error.message ? error.message : error);
+    }
   }
 
   const puppeteer = require("puppeteer");
   const system = ["/usr/local/bin/google-chrome", "/usr/bin/google-chrome"].find((candidate) =>
     fs.existsSync(candidate)
   );
-  const executablePath = system || puppeteer.executablePath();
-  console.log("chrome", executablePath);
-  return puppeteer.launch({
-    headless: true,
-    executablePath,
-    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
-  });
+  return launchWith(puppeteer, system || puppeteer.executablePath());
 }
 
 async function capture(page, origin, urlPath, { requireCanonical = true } = {}) {
