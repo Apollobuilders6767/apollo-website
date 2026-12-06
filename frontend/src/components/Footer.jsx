@@ -168,6 +168,14 @@ export default function Footer() {
               <li className="text-[color:var(--paper)]/85 pt-2">
                 Melbourne&rsquo;s South &amp; South-Eastern suburbs, VIC
               </li>
+
+              <li className="text-[color:var(--paper)]/85">
+                ABN {brand.abn}
+              </li>
+
+              <li className="text-[color:var(--paper)]/85">
+                VBA domestic builder {brand.builderRegistration}
+              </li>
             </ul>
 
             {/* Areas */}
@@ -290,7 +298,7 @@ export default function Footer() {
           </ul>
 
           <div>
-            Fully Insured · Fixed Price Quotes · Melbourne, VIC
+            ABN {brand.abn} · VBA {brand.builderRegistration} · Melbourne, VIC
           </div>
         </div>
       </div>

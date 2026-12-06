@@ -25,7 +25,7 @@ import {
   testimonials,
   trustPoints,
 } from "@/lib/data";
-import SEO, { localBusiness, faqSchema } from "@/components/SEO";
+import SEO, { localBusiness, faqSchema, reviewSchema } from "@/components/SEO";
 import QuoteForm from "@/components/QuoteForm";
 import OptimizedImage from "@/components/OptimizedImage";
 
@@ -89,6 +89,7 @@ function Hero() {
           src="/images/apollo/Berwick-New-Build-5-e1762576152191.jpg"
           alt="Berwick two-storey new home build by Apollo Builders — Melbourne South-East"
           className="w-full h-full object-cover"
+          sizes="100vw"
           fetchPriority="high"
         />
       </motion.div>
@@ -638,6 +639,7 @@ export default function Home() {
     "@graph": [
       localBusiness(),
       faqSchema(faqs),
+      ...reviewSchema(testimonials),
     ],
   };
 

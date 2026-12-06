@@ -62,6 +62,11 @@
             "url": "https://www.apollobuilders.com.au/",
             "telephone": "+61422339622",
             "email": "info@apollobuilders.com.au",
+            "taxID": "82 168 095 832",
+            "identifier": [
+              { "@type": "PropertyValue", "name": "Australian Business Number", "value": "82 168 095 832", "propertyID": "ABN" },
+              { "@type": "PropertyValue", "name": "VBA domestic builder registration", "value": "DB-U 101278", "propertyID": "VBA" }
+            ],
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Melbourne",
@@ -78,14 +83,23 @@
         <link
           href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&display=swap"
           rel="stylesheet"
+          media="print"
+          onload="this.media='all'"
           crossorigin="anonymous"
         />
+        <noscript>
+          <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+            crossorigin="anonymous"
+          />
+        </noscript>
 
         <!-- Structured data injected per-page via react-helmet-async (see /src/components/SEO.jsx) -->
 
         <!-- Title & meta injected per-page via react-helmet-async (see /src/components/SEO.jsx) -->
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+        <script defer src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -108,6 +122,7 @@
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
         <script>
+            window.addEventListener("load", function () {
             !(function (t, e) {
                 var o, n, p, r;
                 e.__SV ||
@@ -176,6 +191,7 @@
                     recordCrossOriginIframes: true,
                     capturePerformance: false,
                 },
+            });
             });
         </script>
     </body>

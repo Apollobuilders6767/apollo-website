@@ -86,6 +86,12 @@ export default function Analytics() {
         window.dataLayer.push({ event: "phone_click", link_url: href });
       } else if (lower.startsWith("mailto:")) {
         window.dataLayer.push({ event: "email_click", link_url: href });
+      } else if (
+        lower.includes("/contact-us") ||
+        lower.includes("/renovation-quote") ||
+        lower.includes("/consult")
+      ) {
+        window.dataLayer.push({ event: "quote_click", link_url: href });
       }
     }
     document.addEventListener("click", onClick, true);

@@ -106,8 +106,30 @@ export const localBusiness = () => ({
 
   priceRange: "$$$",
   currenciesAccepted: "AUD",
-  // TODO(owner): add identifier / hasCredential when the VBA builder
-  // registration number and ABN are confirmed. Do not invent them.
+  taxID: "82 168 095 832",
+  identifier: [
+    {
+      "@type": "PropertyValue",
+      name: "Australian Business Number",
+      value: "82 168 095 832",
+      propertyID: "ABN",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "VBA domestic builder registration",
+      value: "DB-U 101278",
+      propertyID: "VBA",
+    },
+  ],
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "Domestic builder licence",
+    identifier: "DB-U 101278",
+    recognizedBy: {
+      "@type": "Organization",
+      name: "Victorian Building Authority",
+    },
+  },
 
   address: {
     "@type": "PostalAddress",
@@ -199,6 +221,19 @@ export const faqSchema = (faqs) => ({
   })),
 });
 
+// Existing homeowner quotes only. No star rating is published, so none is added.
+export const reviewSchema = (items) =>
+  items.map((t) => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: t.name },
+    reviewBody: t.quote,
+    itemReviewed: {
+      "@type": "GeneralContractor",
+      "@id": "https://www.apollobuilders.com.au/#business",
+      name: "Apollo Builders",
+    },
+  }));
+
 export const breadcrumbSchema = (crumbs) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -207,6 +242,8 @@ export const breadcrumbSchema = (crumbs) => ({
     "@type": "ListItem",
     position: i + 1,
     name: c.name,
-    item: `https://www.apollobuilders.com.au${c.path}`,
+    item: `https://www.apollobuilders.com.au${
+      c.path === "/" || c.path.endsWith("/") ? c.path : `${c.path}/`
+    }`,
   })),
 });

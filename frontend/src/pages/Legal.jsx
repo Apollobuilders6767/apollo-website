@@ -1,6 +1,7 @@
-import { Link, Navigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, MaskLines } from "@/components/Reveal";
+import NotFound from "@/pages/NotFound";
 import { legalPages } from "@/lib/legalContent";
 import SEO, { breadcrumbSchema } from "@/components/SEO";
 
@@ -12,7 +13,7 @@ export default function Legal() {
   const { pathname } = useLocation();
   const slug = pathname.replace(/^\/+|\/+$/g, "");
   const data = legalPages[slug];
-  if (!data) return <Navigate to="/" replace />;
+  if (!data) return <NotFound />;
 
   const canonical = `/${data.slug}/`;
   const jsonLd = {

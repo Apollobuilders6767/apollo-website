@@ -12,6 +12,7 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
   const navigate = useNavigate();
   const formLoadedAt = useRef(Date.now());
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -30,9 +31,12 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
   const submit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.suburb || !form.project_type) {
-      toast.error("Please add your name, phone, suburb and project type.");
+      const message = "Please add your name, phone, suburb and project type.";
+      setError(message);
+      toast.error(message);
       return;
     }
+    setError("");
     setBusy(true);
     try {
       await submitEnquiry({
@@ -48,7 +52,9 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
       toast.success("Quote request sent. We'll be in touch shortly.");
       navigate("/thank-you/");
     } catch (err) {
-      toast.error(err.userMessage || "Something went wrong. Please try again.");
+      const message = err.userMessage || "Something went wrong. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setBusy(false);
     }
@@ -91,6 +97,11 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
             <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Message</span>
             <textarea name="message" value={form.message} onChange={onChange} className="field-flush min-h-[100px]" />
           </label>
+          {error ? (
+            <p className="md:col-span-2 pt-4 text-[15px] text-[#8a2b2b]" role="alert">
+              {error}
+            </p>
+          ) : null}
           <div className="md:col-span-2 pt-6">
             <button type="submit" disabled={busy} className="btn-navy disabled:opacity-60">
               {busy ? "Sending…" : "Request a quote"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
