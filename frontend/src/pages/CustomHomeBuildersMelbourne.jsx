@@ -5,6 +5,7 @@ import SEO, {
   breadcrumbSchema,
   localBusiness,
   faqSchema,
+  serviceSchema,
 } from "@/components/SEO";
 
 import { Reveal, MaskLines } from "@/components/Reveal";
@@ -47,6 +48,10 @@ export default function CustomHomeBuildersMelbourne() {
         },
       ]),
       localBusiness(),
+      serviceSchema({
+        title: "Custom home building",
+        body: "Custom homes designed around the site and the household, built across Melbourne's south and south-east.",
+      }),
       faqSchema(faqs),
     ],
   };

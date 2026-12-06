@@ -10,8 +10,8 @@ export const brand = {
   logo: "/images/apollo/apollo-builders-logo.png",
   legalName: "KATYAL ENTERPRISES PTY. LTD.",
   abn: "82 168 095 832",
-  // Company registrations on the VBA register. These are not the
-  // individual practitioner number.
+  // Company registrations with the Building and Plumbing Commission
+  // (formerly the VBA). These are not the individual practitioner number.
   domesticRegistration: "CDB-U 101676",
   commercialRegistration: "CCB-L 100443",
   registeredBuilder: {

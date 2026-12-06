@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { captureAttribution } from "@/lib/attribution";
 
@@ -13,15 +13,15 @@ import { captureAttribution } from "@/lib/attribution";
  *   { event: 'page_view', page_path, page_title }
  * The push is deferred so react-helmet has written the new document title.
  *
- * GA4 (REACT_APP_GA4_ID) is optional and loaded once here, with automatic
- * page views off so they are not double-counted against the dataLayer event.
+ * GA4 is already loaded by GTM-TR8L5JXX. A production trace of that container
+ * requested gtag.js for G-2K7DLZLZQD (GA4) and AW-17785462385 (Google Ads).
+ * A second gtag.js from REACT_APP_GA4_ID would count the same visit twice,
+ * so this file only pushes dataLayer events for GTM to forward.
  * Phone and email clicks are delegated from the document so every tel: and
  * mailto: link is covered, including ones rendered later.
  */
 export default function Analytics() {
   const { pathname, search } = useLocation();
-  const gaReady = useRef(false);
-  const gaId = process.env.REACT_APP_GA4_ID?.trim();
 
   useEffect(() => {
     captureAttribution(search);
@@ -34,26 +34,6 @@ export default function Analytics() {
   }, [search, pathname]);
 
   useEffect(() => {
-    if (gaReady.current || !gaId) return;
-    gaReady.current = true;
-
-    window.dataLayer = window.dataLayer || [];
-    // eslint-disable-next-line prefer-rest-params
-    window.gtag = function gtag() { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-    document.head.appendChild(s);
-    // page_view is pushed to dataLayer below; don't also auto-send one.
-    window.gtag("config", gaId, {
-      send_page_view: false,
-      anonymize_ip: true,
-    });
-  }, [gaId]);
-
-  useEffect(() => {
     const timer = window.setTimeout(() => {
       const page_path = `${pathname}${search}` || "/";
       const page_title = document.title || "Apollo Builders";
@@ -62,18 +42,11 @@ export default function Analytics() {
         event: "page_view",
         page_path,
         page_title,
+        page_location: window.location.href,
       });
-      if (gaId && typeof window.gtag === "function") {
-        window.gtag("event", "page_view", {
-          page_path,
-          page_title,
-          page_location: window.location.href,
-          send_to: gaId,
-        });
-      }
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [pathname, search, gaId]);
+  }, [pathname, search]);
 
   useEffect(() => {
     function onClick(event) {

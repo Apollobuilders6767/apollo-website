@@ -11,13 +11,16 @@ import SEO, {
 
 import NotFound from "@/pages/NotFound";
 import { suburbData } from "@/lib/seoContent";
+import { suburbAdditions } from "@/lib/suburbAdditions";
 import { services, faqs, brand } from "@/lib/data";
 
 export default function Suburb() {
   const { slug } = useParams();
-  const s = suburbData[slug];
+  const s = suburbData[slug] || suburbAdditions[slug]
+    ? { ...(suburbData[slug] || {}), ...(suburbAdditions[slug] || {}) }
+    : null;
 
-  if (!s) {
+  if (!s?.name) {
     return <NotFound />;
   }
 
@@ -505,6 +508,47 @@ export default function Suburb() {
           </ul>
         </div>
       </section>
+
+      <section className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 pb-8">
+        <h2 className="font-display text-[30px] md:text-[42px] leading-[1.05] text-[color:var(--ink-black)]">
+          Services for {s.name} houses
+        </h2>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
+          {[
+            ["/home-renovations-melbourne/", "Home renovations"],
+            ["/house-extensions-melbourne/", "House extensions"],
+            ["/second-storey-extensions-melbourne/", "Second-storey extensions"],
+            ["/kitchen-renovations/", "Kitchen renovations"],
+            ["/bathroom-renovations/", "Bathroom renovations"],
+            ["/new-home-builds/", "New homes"],
+            ["/knock-down-rebuild-melbourne/", "Knockdown rebuilds"],
+            ["/outdoor-living-melbourne/", "Decks and alfresco"],
+            ["/our-building-process/", "How a build runs"],
+            ["/blog/", "Homeowner guides"],
+          ].map(([to, label]) => (
+            <li key={to}>
+              <Link to={to} className="link-under text-[color:var(--ink-black)]">{label}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {Array.isArray(s.projects) && s.projects.length > 0 && (
+        <section className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-16">
+          <h2 className="font-display text-[30px] md:text-[42px] leading-[1.05] text-[color:var(--ink-black)]">
+            Apollo projects in this part of Melbourne
+          </h2>
+          <ul className="mt-6 space-y-3">
+            {s.projects.map((project) => (
+              <li key={project.slug}>
+                <Link to={`/our-projects/${project.slug}/`} className="link-under text-[color:var(--ink-black)]">
+                  {project.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* =================================================
           FINAL CTA

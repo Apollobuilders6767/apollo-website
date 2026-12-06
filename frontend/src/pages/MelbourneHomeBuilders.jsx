@@ -5,6 +5,7 @@ import SEO, {
   breadcrumbSchema,
   localBusiness,
   faqSchema,
+  serviceSchema,
 } from "@/components/SEO";
 
 import { Reveal, MaskLines } from "@/components/Reveal";
@@ -80,6 +81,10 @@ export default function MelbourneHomeBuilders() {
         },
       ]),
       localBusiness(),
+      serviceSchema({
+        title: "Home building",
+        body: "New homes, custom homes, knockdown rebuilds, renovations and extensions across Melbourne's south and south-east.",
+      }),
       faqSchema(faqs),
     ],
   };
@@ -598,7 +603,7 @@ export default function MelbourneHomeBuilders() {
             </p>
 
             <div className="mt-10">
-              <Link to="/home-renovations/" className="btn-navy">
+              <Link to="/home-renovations-melbourne/" className="btn-navy">
                 Explore Home Renovations
                 <ArrowUpRight
                   className="h-4 w-4"

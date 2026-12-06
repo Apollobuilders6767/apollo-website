@@ -634,7 +634,7 @@ export const resourceArticles = {
     image: "/images/apollo/Berwick-New-Build-5-e1762576152191.jpg",
     alt: "Choosing a residential builder Melbourne — Apollo Builders",
     body: [
-      { h: "1. Are they registered and insured?", p: "Domestic building work over $10,000 in Victoria must be carried out by a builder registered with the Victorian Building Authority (VBA). For work over $16,000, the builder must also provide Domestic Building Insurance (DBI) covering the client if the builder dies, disappears or becomes insolvent." },
+      { h: "1. Are they registered and insured?", p: "Domestic building work over $10,000 in Victoria must be carried out by a builder registered with the Building and Plumbing Commission (formerly the Victorian Building Authority). For work over $16,000, the builder must also provide Domestic Building Insurance (DBI) covering the client if the builder dies, disappears or becomes insolvent." },
       { h: "2. Do they offer a fixed-price contract?", p: "Fixed-price contracts provide certainty on scope and cost. Ask to see the standard contract, inclusions, exclusions and variations policy before signing." },
       { h: "3. Have they built the type of project you need?", p: "A builder experienced in kitchen renovations may not be the ideal choice for a two-storey extension. Look at recent portfolio work of similar scope and complexity." },
       { h: "4. How is communication managed?", p: "Regular walkthroughs, a single point of contact, and clear reporting through each construction stage protect your investment. Ask for the builder's communication rhythm." },

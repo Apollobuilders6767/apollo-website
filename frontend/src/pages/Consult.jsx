@@ -61,6 +61,7 @@ export default function Consult() {
         title="Book a Consultation — Apollo Builders | Renovations Done Properly"
         description="Apollo Builders handles your entire renovation process — design, trades, council and construction — so you get a premium result without managing it yourself."
         path="/consult/"
+        robots="noindex, follow"
         jsonLd={{
           "@context": "https://schema.org",
           "@graph": [

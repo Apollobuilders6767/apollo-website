@@ -25,9 +25,24 @@ const Services = lazy(() => import("@/pages/Services"));
 const ServicePage = lazy(() => import("@/pages/ServicePage"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Suburb = lazy(() => import("@/pages/Suburb"));
-const Resource = lazy(() => import("@/pages/Resource"));
-const ResourceIndex = lazy(() =>
-  import("@/pages/Resource").then((m) => ({ default: m.ResourceIndex }))
+const BlogPost = lazy(() => import("@/pages/Blog"));
+const BlogIndex = lazy(() =>
+  import("@/pages/Blog").then((m) => ({ default: m.BlogIndex }))
+);
+const SecondStoreyPage = lazy(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.SecondStoreyPage }))
+);
+const OutdoorLivingPage = lazy(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.OutdoorLivingPage }))
+);
+const BuildingProcessPage = lazy(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.BuildingProcessPage }))
+);
+const FaqPage = lazy(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.FaqPage }))
+);
+const SuburbsIndex = lazy(() =>
+  import("@/pages/SitePages").then((m) => ({ default: m.SuburbsIndex }))
 );
 const Projects = lazy(() => import("@/pages/Projects"));
 const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
@@ -106,6 +121,11 @@ function ServiceSlugRedirect() {
   return <Navigate to={`/${slug}/`} replace />;
 }
 
+function ResourceToBlog() {
+  const { slug } = useParams();
+  return <Navigate to={`/blog/${slug}/`} replace />;
+}
+
 function App() {
   return (
     <div className="App grain pb-14 lg:pb-0">
@@ -139,7 +159,7 @@ function App() {
 
                 <Route
                   path="/home-renovations"
-                  element={<ServicePage />}
+                  element={<Navigate to="/home-renovations-melbourne/" replace />}
                 />
 
               <Route
@@ -255,18 +275,53 @@ function App() {
 
                 {/* SEO / resource pages */}
                 <Route
+                  path="/suburbs"
+                  element={<SuburbsIndex />}
+                />
+
+                <Route
                   path="/suburbs/:slug"
                   element={<Suburb />}
                 />
 
                 <Route
+                  path="/blog"
+                  element={<BlogIndex />}
+                />
+
+                <Route
+                  path="/blog/:slug"
+                  element={<BlogPost />}
+                />
+
+                <Route
+                  path="/faq"
+                  element={<FaqPage />}
+                />
+
+                <Route
+                  path="/second-storey-extensions-melbourne"
+                  element={<SecondStoreyPage />}
+                />
+
+                <Route
+                  path="/outdoor-living-melbourne"
+                  element={<OutdoorLivingPage />}
+                />
+
+                <Route
+                  path="/our-building-process"
+                  element={<BuildingProcessPage />}
+                />
+
+                <Route
                   path="/resources"
-                  element={<ResourceIndex />}
+                  element={<Navigate to="/blog/" replace />}
                 />
 
                 <Route
                   path="/resources/:slug"
-                  element={<Resource />}
+                  element={<ResourceToBlog />}
                 />
 
                 {/* Location SEO landing page */}

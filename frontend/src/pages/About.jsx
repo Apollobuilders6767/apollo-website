@@ -60,18 +60,18 @@ export default function About() {
                 <dd className="mt-2 font-display text-[26px] text-[color:var(--ink-black)]">{brand.abn}</dd>
               </div>
               <div>
-                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Domestic builder</dt>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">BPC domestic builder</dt>
                 <dd className="mt-2 text-[15px] text-[color:var(--ink)]">Unlimited</dd>
                 <dd className="font-display text-[26px] text-[color:var(--ink-black)]">{brand.domesticRegistration}</dd>
               </div>
               <div>
-                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Commercial builder</dt>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">BPC commercial builder</dt>
                 <dd className="mt-2 text-[15px] text-[color:var(--ink)]">Limited</dd>
                 <dd className="font-display text-[26px] text-[color:var(--ink-black)]">{brand.commercialRegistration}</dd>
               </div>
             </dl>
             <p className="mt-4 max-w-2xl text-[15px] text-[color:var(--ink-soft)]">
-              {brand.legalName}, trading as Apollo Builders. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
+              {brand.legalName}, trading as Apollo Builders. Company registrations are held with the Building and Plumbing Commission (formerly the VBA). Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
             </p>
           </div>
         </Reveal>

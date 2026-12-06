@@ -42,7 +42,7 @@ export default function KitchenHero({ data }) {
                 className="h-[8px] w-[8px] rotate-45 bg-[#B38A42]"
               />
 
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9B7436] md:text-[12px]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A5A12] md:text-[12px]">
                 Melbourne Kitchen Renovations
               </span>
             </div>
@@ -63,7 +63,7 @@ export default function KitchenHero({ data }) {
       <div className="relative mt-8 h-[240px] w-full overflow-hidden sm:h-[320px] lg:hidden">
         <OptimizedImage
           src={hero}
-          alt="Kitchen renovation by Apollo Builders in Melbourne's south-east"
+          alt="Endeavour Hills kitchen after renovation by Apollo Builders"
           className="h-full w-full object-cover object-center"
           sizes="100vw"
           fetchPriority="high"

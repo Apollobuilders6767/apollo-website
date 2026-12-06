@@ -5,6 +5,7 @@ import SEO, {
   breadcrumbSchema,
   localBusiness,
   faqSchema,
+  serviceSchema,
 } from "@/components/SEO";
 
 import { Reveal, MaskLines } from "@/components/Reveal";
@@ -55,6 +56,10 @@ export default function KnockDownRebuildMelbourne() {
         },
       ]),
       localBusiness(),
+      serviceSchema({
+        title: "Knockdown rebuilds",
+        body: "Knockdown rebuilds that remove an existing house and build a new home on the same site.",
+      }),
       faqSchema(faqs),
     ],
   };

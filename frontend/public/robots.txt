@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Quote and ad pages are noindex in their HTML. They are not blocked here,
+# so crawlers can see that instruction. Unknown URLs return a real 404.
+
 Sitemap: https://www.apollobuilders.com.au/sitemap.xml

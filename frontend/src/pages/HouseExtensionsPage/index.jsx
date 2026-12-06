@@ -3,6 +3,7 @@ import SEO, {
   breadcrumbSchema,
   localBusiness,
   faqSchema,
+  serviceSchema,
 } from "@/components/SEO";
 
 // Section 01 - Hero
@@ -72,6 +73,10 @@ export default function HouseExtensionsMelbourne() {
         },
       ]),
       localBusiness(),
+      serviceSchema({
+        title: "House extensions",
+        body: "Extensions to existing Melbourne homes, including extra living space planned around the property.",
+      }),
       faqSchema(faqs),
     ],
   };

@@ -99,6 +99,7 @@ export default function KitchenLanding() {
         title="Bespoke Kitchens Melbourne — Apollo Builders | Luxury Kitchen Design"
         description="Apollo Builders crafts bespoke kitchens for Melbourne homes — high-performance functionality with timeless design, licensed builders, fixed pricing."
         path="/kitchen-renovation-landing/"
+        robots="noindex, follow"
         jsonLd={{
           "@context": "https://schema.org",
           "@graph": [
@@ -118,7 +119,7 @@ export default function KitchenLanding() {
 
       {/* Hero */}
       <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] pt-20 md:pt-28 pb-24 md:pb-32 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-25">
+        <div className="absolute inset-0 opacity-25" aria-hidden="true">
           <OptimizedImage
             src="/images/apollo/endevour-hills-after-4.jpg"
             alt=""

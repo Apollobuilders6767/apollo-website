@@ -90,6 +90,7 @@ export default function RenovationQuote() {
         title="Renovation Quote — Apollo Builders | Fixed-Price Melbourne Renovations"
         description="Get a personalised renovation quote from Apollo Builders. Fixed pricing, licensed builders, and premium finishes across Melbourne's South-East."
         path="/renovation-quote/"
+        robots="noindex, follow"
         jsonLd={{
           "@context": "https://schema.org",
           "@graph": [

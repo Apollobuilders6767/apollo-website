@@ -137,7 +137,6 @@ export default function ServicesInteractive({ order }) {
       {/* Desktop */}
       <div
         className="relative border-t border-[color:var(--paper)]/12"
-        role="tablist"
         aria-label="Apollo Builders services"
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
@@ -151,9 +150,7 @@ export default function ServicesInteractive({ order }) {
                   data-testid={`service-tile-${service.slug}`}
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
-                  role="tab"
                   tabIndex={0}
-                  aria-selected={isActive}
                   className="relative overflow-hidden group text-left cursor-pointer transition-[flex] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] ring-inset"
                   style={{
                     flex: isActive

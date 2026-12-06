@@ -428,13 +428,13 @@ function Why() {
           </h2>
         </Reveal>
 
-        <ul className="md:col-span-8 md:pl-10 mt-6 md:mt-0">
+        <div className="md:col-span-8 md:pl-10 mt-6 md:mt-0">
           {whyUs.map((line, i) => (
             <Reveal
               key={line}
               delay={i * 0.04}
             >
-              <li className="grid grid-cols-12 items-baseline gap-4 py-7 border-b border-[color:var(--hair)] first:border-t">
+              <div className="grid grid-cols-12 items-baseline gap-4 py-7 border-b border-[color:var(--hair)] first:border-t">
                 <span className="col-span-2 md:col-span-1 font-display text-[color:var(--gold)] text-xl md:text-2xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -442,10 +442,10 @@ function Why() {
                 <span className="col-span-10 md:col-span-11 font-display text-[color:var(--ink-black)] text-xl md:text-[24px] leading-[1.25] tracking-[-0.01em]">
                   {line}
                 </span>
-              </li>
+              </div>
             </Reveal>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
@@ -482,7 +482,7 @@ function Testimonials() {
           </Reveal>
         </div>
 
-        <ul className="max-w-[1000px] mx-auto">
+        <div className="max-w-[1000px] mx-auto">
           {testimonials.map((t, i) => (
             <Reveal
               key={t.name}
@@ -506,7 +506,7 @@ function Testimonials() {
               </div>
             </Reveal>
           ))}
-        </ul>
+        </div>
         <p className="mt-10">
           <a
             href={brand.googleReviewsUrl}
@@ -585,7 +585,7 @@ function CTA() {
       className="relative bg-[color:var(--ink-black)] text-[color:var(--paper)] overflow-hidden py-28 md:py-40 lg:py-48"
       aria-labelledby="cta-heading"
     >
-      <div className="absolute inset-0 opacity-[0.18]">
+      <div className="absolute inset-0 opacity-[0.18]" aria-hidden="true">
         <OptimizedImage
           src="/images/apollo/Drouin-New-Build-10.jpg"
           alt=""
@@ -670,6 +670,8 @@ export default function Home() {
 
       <TrustBand />
 
+      <QuoteForm formName="home" />
+
       <Intro />
 
   <ServicesInteractive
@@ -719,8 +721,6 @@ export default function Home() {
       <Testimonials />
 
       <FAQ />
-
-      <QuoteForm formName="home" />
 
       <CTA />
     </div>
