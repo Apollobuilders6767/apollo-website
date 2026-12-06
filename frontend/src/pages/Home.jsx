@@ -1,14 +1,6 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
-import { MaskLines, Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/Reveal";
 import {
   Accordion,
   AccordionContent,
@@ -29,141 +21,48 @@ import SEO, { localBusiness, faqSchema } from "@/components/SEO";
 import QuoteForm from "@/components/QuoteForm";
 import OptimizedImage from "@/components/OptimizedImage";
 
-const ease = [0.16, 1, 0.3, 1];
-
 /* ═════════════════════════════════════════════════════════════════
    HERO
+   The photo and heading are in the HTML with no entrance animation.
+   A hidden first frame would wait for JavaScript before it could paint.
    ═════════════════════════════════════════════════════════════════ */
 function Hero() {
-  const wrap = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: wrap,
-    offset: ["start start", "end start"],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.02, 1.15]);
-
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-
-  const sx = useSpring(mx, {
-    stiffness: 60,
-    damping: 20,
-  });
-
-  const sy = useSpring(my, {
-    stiffness: 60,
-    damping: 20,
-  });
-
-  const px = useTransform(sx, [-1, 1], [-10, 10]);
-  const py = useTransform(sy, [-1, 1], [-6, 6]);
-
-  const onMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-
-    mx.set(((e.clientX - rect.left) / rect.width) * 2 - 1);
-    my.set(((e.clientY - rect.top) / rect.height) * 2 - 1);
-  };
-
   return (
     <section
-      ref={wrap}
-      onMouseMove={onMove}
       data-testid="hero-section"
-      className="relative w-full overflow-hidden h-[62vh] sm:h-[58vh] md:h-[60vh] lg:h-[62vh] min-h-[420px] max-h-[640px] bg-[color:var(--ink-black)] text-[color:var(--paper)]"
+      className="relative w-full overflow-hidden h-[62vh] sm:h-[58vh] md:h-[60vh] lg:h-[62vh] min-h-[420px] max-h-[640px] text-[color:var(--paper)]"
       aria-labelledby="hero-heading"
     >
-      <motion.div
-        className="absolute inset-0"
-        style={{
-          y,
-          scale,
-          x: px,
-          translateY: py,
-        }}
-      >
-        <OptimizedImage
-          src="/images/apollo/Berwick-New-Build-5-e1762576152191.jpg"
-          alt="Berwick two-storey new home build by Apollo Builders — Melbourne South-East"
-          className="w-full h-full object-cover"
-          sizes="100vw"
-          fetchPriority="high"
-        />
-      </motion.div>
-
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,15,26,0.60)_0%,rgba(10,15,26,0.50)_40%,rgba(10,15,26,0.90)_100%)]" />
 
       <div className="relative z-10 h-full mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 flex flex-col justify-center py-8">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: 1,
-            ease,
-            delay: 0.15,
-          }}
+        <div
           className="tracking-eyebrow text-[color:var(--gold)]"
           data-testid="hero-eyebrow"
         >
           Apollo Builders — Melbourne South-East
-        </motion.div>
+        </div>
 
         <h1
           id="hero-heading"
           data-testid="hero-heading"
           className="font-display text-[color:var(--paper)] mt-4 md:mt-5 font-normal text-[38px] sm:text-[48px] md:text-[60px] lg:text-[76px] leading-[1.02] tracking-[-0.03em] max-w-[15ch]"
         >
-          <MaskLines
-            lines={[
-              "Custom Home Builders",
-              "in Melbourne South-East.",
-            ]}
-            delay={0.2}
-          />
+          <span className="block">Custom Home Builders</span>
+          <span className="block">in Melbourne South-East.</span>
         </h1>
 
         <div className="mt-6 md:mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-8">
-          <motion.p
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 1,
-              ease,
-              delay: 1.0,
-            }}
+          <p
             className="max-w-md text-[color:var(--paper)]/92 text-[14px] md:text-[15px] leading-[1.6]"
             data-testid="hero-sub"
           >
             Quality renovations and custom homes across Melbourne&rsquo;s
             South-East — delivered with fixed price quotes and clear
             communication.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 1,
-              ease,
-              delay: 1.15,
-            }}
-            className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-8"
-          >
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-8">
             <Link
               to="/contact-us/"
               data-testid="hero-cta"
@@ -180,7 +79,7 @@ function Hero() {
               href={`tel:${brand.phoneRaw}`}
               className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors lg:hidden"
             >
-              Call {brand.phone}
+              {`Call ${brand.phone}`}
             </a>
 
             <a
@@ -193,7 +92,7 @@ function Hero() {
                 strokeWidth={1.5}
               />
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -636,7 +535,7 @@ function CTA() {
               href={`tel:${brand.phoneRaw}`}
               className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
             >
-              Or call {brand.phone}
+              {`Or call ${brand.phone}`}
             </a>
           </div>
         </Reveal>

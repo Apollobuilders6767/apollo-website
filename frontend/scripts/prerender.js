@@ -83,6 +83,25 @@ async function capture(page, origin, urlPath, { requireCanonical = true } = {}) 
     { timeout: 30000 },
     requireCanonical
   );
+  await page.evaluate((path) => {
+    if (path !== "/") {
+      const hero = document.getElementById("static-hero");
+      if (hero) hero.remove();
+    }
+    const injected = document.querySelectorAll(
+      [
+        'script[src*="googletagmanager"]',
+        'script[src*="google-analytics"]',
+        'script[src*="googleadservices"]',
+        'script[src*="doubleclick"]',
+        'script[src*="facebook.net"]',
+        'script[src*="facebook.com"]',
+        'script[src*="emergent.sh"]',
+        'script[src*="posthog"]',
+      ].join(",")
+    );
+    injected.forEach((node) => node.remove());
+  }, urlPath);
   return page.content();
 }
 
@@ -95,7 +114,9 @@ async function main() {
   const { port } = server.address();
   const origin = `http://127.0.0.1:${port}`;
   const browser = await launchBrowser();
-  const paths = prerenderPaths();
+  const paths = process.env.PRERENDER_ONLY
+    ? process.env.PRERENDER_ONLY.split(",").map((path) => path.trim())
+    : prerenderPaths();
   const failures = [];
 
   try {

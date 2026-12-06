@@ -26,6 +26,7 @@ export function Reveal({ children, y = 24, delay = 0, duration = 0.9, className,
   }
   return (
     <motion.div
+      suppressHydrationWarning
       data-testid={testId}
       className={className}
       initial={{ opacity: 0, y }}
@@ -57,6 +58,7 @@ export function MaskLines({ lines, className = "", delay = 0, stagger = 0.09 }) 
       {lines.map((line, i) => (
         <span key={i} className="mask-line">
           <motion.span
+            suppressHydrationWarning
             initial={{ y: "110%" }}
             animate={{ y: "0%" }}
             transition={{ duration: 1.1, ease, delay: delay + i * stagger }}
