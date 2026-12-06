@@ -58,22 +58,25 @@ function outputFile(urlPath) {
 }
 
 async function launchBrowser() {
-  const puppeteer = require("puppeteer");
-  const { execFileSync } = require("child_process");
-  let executablePath = puppeteer.executablePath();
-  if (!fs.existsSync(executablePath)) {
-    const cli = path.join(__dirname, "..", "node_modules", "puppeteer", "lib", "cjs", "puppeteer", "node", "cli.js");
-    execFileSync(process.execPath, [cli, "browsers", "install", "chrome"], {
-      stdio: "inherit",
+  if (process.env.VERCEL) {
+    const chromium = require("@sparticuz/chromium");
+    const puppeteer = require("puppeteer-core");
+    chromium.setGraphicsMode = false;
+    const executablePath = await chromium.executablePath();
+    console.log("chrome", executablePath);
+    return puppeteer.launch({
+      args: [...chromium.args, "--disable-dev-shm-usage"],
+      defaultViewport: { width: 1280, height: 800 },
+      executablePath,
+      headless: true,
     });
-    executablePath = puppeteer.executablePath();
   }
-  if (!process.env.VERCEL) {
-    const system = ["/usr/local/bin/google-chrome", "/usr/bin/google-chrome"].find((candidate) =>
-      fs.existsSync(candidate)
-    );
-    if (system) executablePath = system;
-  }
+
+  const puppeteer = require("puppeteer");
+  const system = ["/usr/local/bin/google-chrome", "/usr/bin/google-chrome"].find((candidate) =>
+    fs.existsSync(candidate)
+  );
+  const executablePath = system || puppeteer.executablePath();
   console.log("chrome", executablePath);
   return puppeteer.launch({
     headless: true,
