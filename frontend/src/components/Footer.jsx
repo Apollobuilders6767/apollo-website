@@ -174,7 +174,11 @@ export default function Footer() {
               </li>
 
               <li className="text-[color:var(--paper)]/85">
-                VBA domestic builder {brand.builderRegistration}
+                Domestic builder — Unlimited {brand.domesticRegistration}
+              </li>
+
+              <li className="text-[color:var(--paper)]/85">
+                Commercial builder — Limited {brand.commercialRegistration}
               </li>
             </ul>
 
@@ -298,7 +302,7 @@ export default function Footer() {
           </ul>
 
           <div>
-            ABN {brand.abn} · VBA {brand.builderRegistration} · Melbourne, VIC
+            ABN {brand.abn} · Domestic {brand.domesticRegistration} · Commercial {brand.commercialRegistration} · Melbourne, VIC
           </div>
         </div>
       </div>

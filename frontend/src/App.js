@@ -123,8 +123,8 @@ function App() {
 
             <Nav />
 
+            <Suspense fallback={<div className="min-h-screen bg-[color:var(--paper)]" />}>
             <main id="main">
-              <Suspense fallback={<div className="min-h-[70vh] bg-[color:var(--paper)]" />}>
               <Routes>
                 {/* Main canonical pages */}
                 <Route path="/" element={<Home />} />
@@ -323,10 +323,9 @@ function App() {
                   element={<NotFound />}
                 />
               </Routes>
-              </Suspense>
             </main>
-
             <Footer />
+            </Suspense>
             <StickyCallBar />
 
             <Toaster

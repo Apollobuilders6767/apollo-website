@@ -8,10 +8,16 @@ export const brand = {
   email: "info@apollobuilders.com.au",
   region: "Melbourne's South & South-East",
   logo: "/images/apollo/apollo-builders-logo.png",
-  // The registered entity trades as Apollo Builders. Legal entity name was
-  // not supplied, so it is not shown separately.
+  legalName: "KATYAL ENTERPRISES PTY. LTD.",
   abn: "82 168 095 832",
-  builderRegistration: "DB-U 101278",
+  // Company registrations on the VBA register. These are not the
+  // individual practitioner number.
+  domesticRegistration: "CDB-U 101676",
+  commercialRegistration: "CCB-L 100443",
+  registeredBuilder: {
+    name: "Sumit Katyal",
+    registration: "DB-U 101278",
+  },
   // TODO(owner): public street address and postcode. Do not invent them.
   // TODO(owner): Instagram and Facebook profile URLs, if the business has them.
 };

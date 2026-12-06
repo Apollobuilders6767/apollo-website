@@ -92,7 +92,7 @@ export const localBusiness = () => ({
   "@id": "https://www.apollobuilders.com.au/#business",
 
   name: "Apollo Builders",
-  legalName: "Apollo Builders",
+  legalName: "KATYAL ENTERPRISES PTY. LTD.",
   url: "https://www.apollobuilders.com.au/",
 
   logo:
@@ -116,18 +116,49 @@ export const localBusiness = () => ({
     },
     {
       "@type": "PropertyValue",
-      name: "VBA domestic builder registration",
-      value: "DB-U 101278",
+      name: "VBA company registration — Domestic Builder Unlimited",
+      value: "CDB-U 101676",
+      propertyID: "VBA",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "VBA company registration — Commercial Builder Limited",
+      value: "CCB-L 100443",
       propertyID: "VBA",
     },
   ],
-  hasCredential: {
-    "@type": "EducationalOccupationalCredential",
-    credentialCategory: "Domestic builder licence",
-    identifier: "DB-U 101278",
-    recognizedBy: {
-      "@type": "Organization",
-      name: "Victorian Building Authority",
+  hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Domestic Builder — Unlimited",
+      identifier: "CDB-U 101676",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Victorian Building Authority",
+      },
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Commercial Builder — Limited",
+      identifier: "CCB-L 100443",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Victorian Building Authority",
+      },
+    },
+  ],
+  employee: {
+    "@type": "Person",
+    name: "Sumit Katyal",
+    jobTitle: "Registered builder",
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Domestic Builder — Unlimited",
+      identifier: "DB-U 101278",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Victorian Building Authority",
+      },
     },
   },
 

@@ -54,18 +54,24 @@ export default function About() {
               larger residential projects — where quality, planning and finish
               truly matter.
             </p>
-            <dl className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl border-t border-[color:var(--hair)] pt-8">
+            <dl className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl border-t border-[color:var(--hair)] pt-8">
               <div>
                 <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">ABN</dt>
-                <dd className="mt-2 font-display text-[28px] text-[color:var(--ink-black)]">{brand.abn}</dd>
+                <dd className="mt-2 font-display text-[26px] text-[color:var(--ink-black)]">{brand.abn}</dd>
               </div>
               <div>
-                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">VBA domestic builder</dt>
-                <dd className="mt-2 font-display text-[28px] text-[color:var(--ink-black)]">{brand.builderRegistration}</dd>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Domestic builder</dt>
+                <dd className="mt-2 text-[15px] text-[color:var(--ink)]">Unlimited</dd>
+                <dd className="font-display text-[26px] text-[color:var(--ink-black)]">{brand.domesticRegistration}</dd>
+              </div>
+              <div>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Commercial builder</dt>
+                <dd className="mt-2 text-[15px] text-[color:var(--ink)]">Limited</dd>
+                <dd className="font-display text-[26px] text-[color:var(--ink-black)]">{brand.commercialRegistration}</dd>
               </div>
             </dl>
             <p className="mt-4 max-w-2xl text-[15px] text-[color:var(--ink-soft)]">
-              Domestic builder licence. The registered entity trades as Apollo Builders.
+              {brand.legalName}, trading as Apollo Builders. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
             </p>
           </div>
         </Reveal>

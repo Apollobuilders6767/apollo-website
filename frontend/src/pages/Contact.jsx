@@ -353,10 +353,13 @@ export default function Contact() {
                   ABN {brand.abn}
                 </p>
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
-                  VBA domestic builder {brand.builderRegistration}
+                  Domestic builder — Unlimited {brand.domesticRegistration}
+                </p>
+                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                  Commercial builder — Limited {brand.commercialRegistration}
                 </p>
                 <p className="mt-3 text-[14px] text-[color:var(--paper)]/70">
-                  Domestic builder licence. The registered entity trades as Apollo Builders.
+                  {brand.legalName}, trading as Apollo Builders. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
                 </p>
               </li>
 
