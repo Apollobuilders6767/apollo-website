@@ -96,7 +96,6 @@ export default function CustomHomeBuildersMelbourne() {
         title="Custom Home Builders Melbourne | Apollo Builders"
         description="Build a custom home in Melbourne with Apollo Builders. We create individually planned homes designed around your site, lifestyle and project requirements."
         path={canonical}
-        canonicalPath="/new-home-builds/"
         jsonLd={jsonLd}
       />
 

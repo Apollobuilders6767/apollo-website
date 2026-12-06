@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
 import { Reveal, MaskLines } from "@/components/Reveal";
@@ -9,6 +9,7 @@ import SEO, {
   faqSchema,
 } from "@/components/SEO";
 
+import NotFound from "@/pages/NotFound";
 import { suburbData } from "@/lib/seoContent";
 import { services, faqs, brand } from "@/lib/data";
 
@@ -17,7 +18,7 @@ export default function Suburb() {
   const s = suburbData[slug];
 
   if (!s) {
-    return <Navigate to="/" replace />;
+    return <NotFound />;
   }
 
   /*

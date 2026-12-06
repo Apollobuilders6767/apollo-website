@@ -9,18 +9,6 @@ import { Reveal } from "@/components/Reveal";
 import OptimizedImage from "@/components/OptimizedImage";
 
 /* -----------------------------------------
-   AI kitchen images
------------------------------------------ */
-
-const KITCHEN_IMAGES = {
-  "kitchen-design": "/images/kitchen-charcoal-luxury.png",
-  "kitchen-services": "/images/kitchen-modern-marble.png",
-  "specialisation-0": "/images/kitchen-walnut-gold.png",
-  "specialisation-1": "/images/kitchen-bright-modern.png",
-  "fully-managed": "/images/kitchen-fully-managed.png",
-};
-
-/* -----------------------------------------
    Gallery descriptions
    Conceptual descriptions, not verified
    project-specific construction details
@@ -102,6 +90,8 @@ function KitchenCardImage({ src, alt, fallbackSrc }) {
               setFallbackFailed(true);
             }
           }}
+          sizes="(max-width: 640px) 50vw, 280px"
+          loading="lazy"
           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
@@ -352,10 +342,7 @@ export default function KitchenSolutions({
   const addItem = (item) => {
     items.push({
       ...item,
-      image:
-        imageOverrides[item.id] ||
-        KITCHEN_IMAGES[item.id] ||
-        item.image,
+      image: imageOverrides[item.id] || item.image,
       fallbackImage: item.image,
     });
   };

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import "@/App.css";
 
 import {
@@ -17,33 +17,36 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
 import Home from "@/pages/Home";
-import About from "@/pages/About";
-import Services from "@/pages/Services";
-import ServicePage from "@/pages/ServicePage";
-import Contact from "@/pages/Contact";
-import Suburb from "@/pages/Suburb";
-import Resource, { ResourceIndex } from "@/pages/Resource";
-import Projects from "@/pages/Projects";
-import ProjectDetail from "@/pages/ProjectDetail";
-import KitchenLanding from "@/pages/KitchenLanding";
-import RenovationQuote from "@/pages/RenovationQuote";
-import Consult from "@/pages/Consult";
-import BurntByBuilders from "@/pages/BurntByBuilders";
-import ThankYou from "@/pages/ThankYou";
-import Legal from "@/pages/Legal";
-import BuildersClayton from "@/pages/BuildersClayton";
-import MelbourneHomeBuilders from "@/pages/MelbourneHomeBuilders";
 import NotFound from "@/pages/NotFound";
 
-/* New Melbourne SEO pages */
-import HomeRenovationsMelbourne from "@/pages/Home Renovations page";
-import HouseExtensionsMelbourne from "./pages/HouseExtensionsPage";
-import CustomHomeBuildersMelbourne from "@/pages/CustomHomeBuildersMelbourne";
-import NewHomeBuildersMelbourne from "@/pages/NewHomeBuildersPage";
-import BathroomRenovationsPage from "@/pages/BathroomRenovationsPage";
-import KitchenRenovationsPage from "@/pages/KitchenRenovationsPage";
-import KnockDownRebuildMelbourne from "@/pages/KnockDownRebuildMelbourne";
-import DesignBuildMelbourne from "@/pages/DesignBuildMelbourne";
+// Home stays in the first bundle. Every other route loads when it is opened.
+const About = lazy(() => import("@/pages/About"));
+const Services = lazy(() => import("@/pages/Services"));
+const ServicePage = lazy(() => import("@/pages/ServicePage"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const Suburb = lazy(() => import("@/pages/Suburb"));
+const Resource = lazy(() => import("@/pages/Resource"));
+const ResourceIndex = lazy(() =>
+  import("@/pages/Resource").then((m) => ({ default: m.ResourceIndex }))
+);
+const Projects = lazy(() => import("@/pages/Projects"));
+const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
+const KitchenLanding = lazy(() => import("@/pages/KitchenLanding"));
+const RenovationQuote = lazy(() => import("@/pages/RenovationQuote"));
+const Consult = lazy(() => import("@/pages/Consult"));
+const BurntByBuilders = lazy(() => import("@/pages/BurntByBuilders"));
+const ThankYou = lazy(() => import("@/pages/ThankYou"));
+const Legal = lazy(() => import("@/pages/Legal"));
+const BuildersClayton = lazy(() => import("@/pages/BuildersClayton"));
+const MelbourneHomeBuilders = lazy(() => import("@/pages/MelbourneHomeBuilders"));
+const HomeRenovationsMelbourne = lazy(() => import("@/pages/Home Renovations page"));
+const HouseExtensionsMelbourne = lazy(() => import("./pages/HouseExtensionsPage"));
+const CustomHomeBuildersMelbourne = lazy(() => import("@/pages/CustomHomeBuildersMelbourne"));
+const NewHomeBuildersMelbourne = lazy(() => import("@/pages/NewHomeBuildersPage"));
+const BathroomRenovationsPage = lazy(() => import("@/pages/BathroomRenovationsPage"));
+const KitchenRenovationsPage = lazy(() => import("@/pages/KitchenRenovationsPage"));
+const KnockDownRebuildMelbourne = lazy(() => import("@/pages/KnockDownRebuildMelbourne"));
+const DesignBuildMelbourne = lazy(() => import("@/pages/DesignBuildMelbourne"));
 
 import TrailingSlashRedirect from "@/components/TrailingSlashRedirect";
 import Analytics from "@/components/Analytics";
@@ -120,6 +123,7 @@ function App() {
 
             <Nav />
 
+            <Suspense fallback={<div className="min-h-screen bg-[color:var(--paper)]" />}>
             <main id="main">
               <Routes>
                 {/* Main canonical pages */}
@@ -320,8 +324,8 @@ function App() {
                 />
               </Routes>
             </main>
-
             <Footer />
+            </Suspense>
             <StickyCallBar />
 
             <Toaster

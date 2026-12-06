@@ -1,8 +1,29 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1];
 
+function useReducedMotion() {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduce(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return reduce;
+}
+
 export function Reveal({ children, y = 24, delay = 0, duration = 0.9, className, once = true, testId }) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return (
+      <div data-testid={testId} className={className}>
+        {children}
+      </div>
+    );
+  }
   return (
     <motion.div
       data-testid={testId}
@@ -19,6 +40,18 @@ export function Reveal({ children, y = 24, delay = 0, duration = 0.9, className,
 
 // Line-by-line masked reveal used in hero
 export function MaskLines({ lines, className = "", delay = 0, stagger = 0.09 }) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return (
+      <div className={className}>
+        {lines.map((line, i) => (
+          <span key={`${i}-${line}`} className="block">
+            {line}
+          </span>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className={className}>
       {lines.map((line, i) => (

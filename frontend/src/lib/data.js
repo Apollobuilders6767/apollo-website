@@ -8,6 +8,23 @@ export const brand = {
   email: "info@apollobuilders.com.au",
   region: "Melbourne's South & South-East",
   logo: "/images/apollo/apollo-builders-logo.png",
+  legalName: "KATYAL ENTERPRISES PTY. LTD.",
+  abn: "82 168 095 832",
+  // Company registrations on the VBA register. These are not the
+  // individual practitioner number.
+  domesticRegistration: "CDB-U 101676",
+  commercialRegistration: "CCB-L 100443",
+  registeredBuilder: {
+    name: "Sumit Katyal",
+    registration: "DB-U 101278",
+  },
+  streetAddress: "Ste 3/325B Clayton Rd",
+  locality: "Clayton",
+  regionCode: "VIC",
+  postalCode: "3168",
+  googleReviewsUrl:
+    "https://www.google.com/maps/place/Apollo+Builders+Pty+Ltd/@-37.9246795,145.1196057,17z/data=!4m8!3m7!1s0xd78da3608f9885b:0x5ceb20e0ac0b0ac3!8m2!3d-37.9246795!4d145.1196057!9m1!1b1!16s%2Fg%2F11yr_qm42f",
+  // TODO(owner): Instagram and Facebook profile URLs, if the business has them.
 };
 
 // Trust points — exact wording from the current live site
@@ -571,7 +588,9 @@ export const faqs = [
   },
 ];
 
-// Real testimonials — exact names and quotes from the live site
+// Rosemarie and Lauren remain from the previous website. Birender and Sona
+// are Google reviews supplied by the owner, shown with that label. No star
+// rating is displayed.
 export const testimonials = [
   {
     quote:
@@ -585,13 +604,15 @@ export const testimonials = [
   },
   {
     quote:
-      "Building a new home can be stressful, but Apollo Builders made it simple. Their communication was excellent, and the quality of the build is top-notch. The whole process felt seamless, and the final result exceeded our expectations.",
-    name: "Kristy Flanigen",
+      "I highly recommend these guys for the home renovation work. They are very genuine, knowledgeable and gave me a great price for the job. The work was done within the agreed timeframe and I am extremely happy with the quality. Thank you Sumit and Tiko.",
+    name: "Birender Singh",
+    source: "Google review",
   },
   {
     quote:
-      "We added an outdoor entertaining area and extended our living space. Apollo Builders handled everything — design, permits and construction — with absolute professionalism. The new space has completely changed how we use our home.",
-    name: "James Lauber",
+      "I am extremely happy with the end results of the kitchen, laundry, and electrical work completed by Tiko and his team. Tiko is a genuinely kind and professional person who is very easy to communicate with. He listened to our needs, kept us informed throughout the process, and delivered an excellent result.",
+    name: "Sona Manoj",
+    source: "Google review",
   },
 ];
 

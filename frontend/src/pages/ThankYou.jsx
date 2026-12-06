@@ -18,7 +18,7 @@ export default function ThankYou({ variant = "quote" }) {
     : "Request received.";
   const sub = isConsult
     ? "Your consultation request has been received. We'll contact you within the next 24 hours to schedule your free, no-obligation consultation."
-    : "Thank you for reaching out to Apollo Builders. Your project inquiry is being prioritised by our team.";
+    : "Thank you for reaching out to Apollo Builders. Your project enquiry is being prioritised by our team.";
 
   const steps = isConsult
     ? [
@@ -51,7 +51,7 @@ export default function ThankYou({ variant = "quote" }) {
         {
           n: "01",
           when: "Step 1",
-          title: "Inquiry review",
+          title: "Enquiry review",
           body: "We review your project requirements, site context and preferred timelines.",
         },
         {

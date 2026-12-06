@@ -1,9 +1,7 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
 import { Reveal, MaskLines } from "@/components/Reveal";
-import { whyUs, suburbs, projects } from "@/lib/data";
+import { brand, whyUs, suburbs } from "@/lib/data";
 import SEO, { localBusiness, breadcrumbSchema } from "@/components/SEO";
 import OptimizedImage from "@/components/OptimizedImage";
 
@@ -55,6 +53,25 @@ export default function About() {
               Based in Melbourne&rsquo;s South and South-Eastern suburbs, we focus on
               larger residential projects — where quality, planning and finish
               truly matter.
+            </p>
+            <dl className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl border-t border-[color:var(--hair)] pt-8">
+              <div>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">ABN</dt>
+                <dd className="mt-2 font-display text-[26px] text-[color:var(--ink-black)]">{brand.abn}</dd>
+              </div>
+              <div>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Domestic builder</dt>
+                <dd className="mt-2 text-[15px] text-[color:var(--ink)]">Unlimited</dd>
+                <dd className="font-display text-[26px] text-[color:var(--ink-black)]">{brand.domesticRegistration}</dd>
+              </div>
+              <div>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Commercial builder</dt>
+                <dd className="mt-2 text-[15px] text-[color:var(--ink)]">Limited</dd>
+                <dd className="font-display text-[26px] text-[color:var(--ink-black)]">{brand.commercialRegistration}</dd>
+              </div>
+            </dl>
+            <p className="mt-4 max-w-2xl text-[15px] text-[color:var(--ink-soft)]">
+              {brand.legalName}, trading as Apollo Builders. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
             </p>
           </div>
         </Reveal>

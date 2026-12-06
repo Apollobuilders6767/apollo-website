@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { brand } from "@/lib/data";
 
 /**
  * Per-page SEO — unique title, meta description, canonical, OG,
@@ -37,6 +38,7 @@ export default function SEO({
 
   return (
     <Helmet>
+      <html lang="en-AU" />
       <title>{title}</title>
 
       <meta name="description" content={description} />
@@ -49,10 +51,12 @@ export default function SEO({
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
+      <meta property="og:locale" content="en_AU" />
       <meta property="og:site_name" content="Apollo Builders" />
       <meta property="og:title" content={socialTitle} />
       <meta property="og:description" content={socialDescription} />
       <meta property="og:image" content={absoluteImage} />
+      <meta property="og:image:alt" content={socialTitle} />
       <meta property="og:url" content={canonical} />
 
       {/* Twitter */}
@@ -89,7 +93,7 @@ export const localBusiness = () => ({
   "@id": "https://www.apollobuilders.com.au/#business",
 
   name: "Apollo Builders",
-  legalName: "Apollo Builders",
+  legalName: "KATYAL ENTERPRISES PTY. LTD.",
   url: "https://www.apollobuilders.com.au/",
 
   logo:
@@ -102,15 +106,87 @@ export const localBusiness = () => ({
   email: "info@apollobuilders.com.au",
 
   priceRange: "$$$",
+  currenciesAccepted: "AUD",
+  taxID: "82 168 095 832",
+  identifier: [
+    {
+      "@type": "PropertyValue",
+      name: "Australian Business Number",
+      value: "82 168 095 832",
+      propertyID: "ABN",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "VBA company registration — Domestic Builder Unlimited",
+      value: "CDB-U 101676",
+      propertyID: "VBA",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "VBA company registration — Commercial Builder Limited",
+      value: "CCB-L 100443",
+      propertyID: "VBA",
+    },
+  ],
+  hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Domestic Builder — Unlimited",
+      identifier: "CDB-U 101676",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Victorian Building Authority",
+      },
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Commercial Builder — Limited",
+      identifier: "CCB-L 100443",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Victorian Building Authority",
+      },
+    },
+  ],
+  employee: {
+    "@type": "Person",
+    name: "Sumit Katyal",
+    jobTitle: "Registered builder",
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Domestic Builder — Unlimited",
+      identifier: "DB-U 101278",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Victorian Building Authority",
+      },
+    },
+  },
 
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Melbourne",
-    addressRegion: "VIC",
+    streetAddress: brand.streetAddress,
+    addressLocality: brand.locality,
+    addressRegion: brand.regionCode,
+    postalCode: brand.postalCode,
     addressCountry: "AU",
   },
 
   areaServed: [
+    {
+      "@type": "City",
+      name: "Melbourne",
+      containedInPlace: {
+        "@type": "State",
+        name: "Victoria",
+        containedInPlace: { "@type": "Country", name: "Australia" },
+      },
+    },
+    {
+      "@type": "State",
+      name: "Victoria",
+      containedInPlace: { "@type": "Country", name: "Australia" },
+    },
     "Brighton",
     "Mentone",
     "Cheltenham",
@@ -185,6 +261,8 @@ export const breadcrumbSchema = (crumbs) => ({
     "@type": "ListItem",
     position: i + 1,
     name: c.name,
-    item: `https://www.apollobuilders.com.au${c.path}`,
+    item: `https://www.apollobuilders.com.au${
+      c.path === "/" || c.path.endsWith("/") ? c.path : `${c.path}/`
+    }`,
   })),
 });

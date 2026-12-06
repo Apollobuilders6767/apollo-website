@@ -22,6 +22,7 @@ const initial = {
 export default function Contact() {
   const [form, setForm] = useState(initial);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const formLoadedAt = useRef(Date.now());
   const navigate = useNavigate();
 
@@ -46,10 +47,13 @@ export default function Contact() {
       !form.project_type ||
       !form.message
     ) {
-      toast.error("Please complete the required fields.");
+      const message = "Please complete the required fields.";
+      setError(message);
+      toast.error(message);
       return;
     }
 
+    setError("");
     setSubmitting(true);
 
     try {
@@ -65,7 +69,9 @@ export default function Contact() {
 
       navigate("/thank-you/");
     } catch (err) {
-      toast.error(err.userMessage || "Something went wrong. Please try again.");
+      const message = err.userMessage || "Something went wrong. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -207,6 +213,17 @@ export default function Contact() {
                     className="field-flush-dark"
                     placeholder={f.placeholder}
                     required={f.required}
+                    aria-required={f.required ? "true" : undefined}
+                    autoComplete={
+                      f.name === "name"
+                        ? "name"
+                        : f.name === "phone"
+                          ? "tel"
+                          : f.name === "email"
+                            ? "email"
+                            : "address-level2"
+                    }
+                    inputMode={f.name === "phone" ? "tel" : undefined}
                   />
                 </label>
               ))}
@@ -252,6 +269,12 @@ export default function Contact() {
                 />
               </label>
             </div>
+
+            {error ? (
+              <p className="mt-8 text-[15px] text-[#F0C7C7]" role="alert">
+                {error}
+              </p>
+            ) : null}
 
             <div className="mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <p className="text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/60">
@@ -324,6 +347,24 @@ export default function Contact() {
 
               <li>
                 <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
+                  Registration
+                </div>
+                <p className="text-[color:var(--paper)]/95 text-lg">
+                  ABN {brand.abn}
+                </p>
+                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                  Domestic builder — Unlimited {brand.domesticRegistration}
+                </p>
+                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                  Commercial builder — Limited {brand.commercialRegistration}
+                </p>
+                <p className="mt-3 text-[14px] text-[color:var(--paper)]/70">
+                  {brand.legalName}, trading as Apollo Builders. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
+                </p>
+              </li>
+
+              <li>
+                <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
                   Serving
                 </div>
 
@@ -334,9 +375,22 @@ export default function Contact() {
                   />
 
                   <span className="text-[color:var(--paper)]/95 text-lg">
-                    Melbourne&rsquo;s South &amp; South-Eastern suburbs, VIC
+                    {brand.streetAddress}, {brand.locality} {brand.regionCode} {brand.postalCode}
+                    <span className="mt-2 block text-[15px] text-[color:var(--paper)]/75">
+                      Serving Melbourne&rsquo;s South &amp; South-Eastern suburbs
+                    </span>
                   </span>
                 </div>
+                <p className="mt-4">
+                  <a
+                    href={brand.googleReviewsUrl}
+                    className="link-under text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--gold)]"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Read our Google reviews
+                  </a>
+                </p>
               </li>
             </ul>
 
