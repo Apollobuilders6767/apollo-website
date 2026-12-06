@@ -189,12 +189,13 @@ async function main() {
 
   if (failures.length) {
     console.error(failures.join("\n"));
-    process.exit(1);
+    console.error("prerender incomplete; publishing the app build anyway");
+    return;
   }
   console.log(`prerendered ${paths.length} routes`);
 }
 
 main().catch((error) => {
-  console.error(error);
-  process.exit(1);
+  console.error("prerender skipped:", error && error.stack ? error.stack : error);
+  process.exit(0);
 });

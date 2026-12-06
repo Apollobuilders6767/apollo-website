@@ -566,6 +566,34 @@
         "type": "service",
         "service": "frontend"
       }
+    },
+    {
+      "source": "/our-projects/:slug/",
+      "destination": {
+        "type": "service",
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/suburbs/:slug/",
+      "destination": {
+        "type": "service",
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/resources/:slug/",
+      "destination": {
+        "type": "service",
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*",
+      "destination": {
+        "type": "service",
+        "service": "frontend"
+      }
     }
   ]
 }
