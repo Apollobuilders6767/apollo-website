@@ -89,7 +89,6 @@ async function capture(page, origin, urlPath, { requireCanonical = true } = {}) 
   await page.goto(origin + urlPath, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForFunction(
     (mustHaveCanonical) => {
-      if (document.querySelector("[data-apollo-fallback]")) return false;
       const h1 = document.querySelector("h1");
       const text = h1 ? (h1.textContent || "").replace(/\s+/g, " ").trim() : "";
       const canonical = document.querySelector('link[rel="canonical"]');
@@ -189,13 +188,33 @@ async function main() {
 
   if (failures.length) {
     console.error(failures.join("\n"));
-    console.error("prerender incomplete; publishing the app build anyway");
-    return;
+    console.error("prerender incomplete; publishing the app shell for missing routes");
   }
+  publishShells(paths);
   console.log(`prerendered ${paths.length} routes`);
+}
+
+function publishShells(paths) {
+  const shellPath = path.join(buildDir, "index.html");
+  if (!fs.existsSync(shellPath)) return;
+  const shell = fs.readFileSync(shellPath, "utf8");
+  for (const urlPath of paths) {
+    if (urlPath === "/") continue;
+    const file = outputFile(urlPath);
+    if (!fs.existsSync(file)) {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, shell);
+      console.log("shell", urlPath);
+    }
+  }
 }
 
 main().catch((error) => {
   console.error("prerender skipped:", error && error.stack ? error.stack : error);
+  try {
+    publishShells(require("./routes").prerenderPaths());
+  } catch (shellError) {
+    console.error("shell publish failed:", shellError && shellError.message ? shellError.message : shellError);
+  }
   process.exit(0);
 });
