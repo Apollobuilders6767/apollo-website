@@ -3,6 +3,7 @@ import "@/App.css";
 
 import {
   BrowserRouter,
+  StaticRouter,
   Routes,
   Route,
   useLocation,
@@ -141,11 +142,12 @@ function ResourceToBlog() {
   return <Navigate to={`/blog/${slug}/`} replace />;
 }
 
-function App() {
-  return (
-    <div className="App grain pb-14 lg:pb-0">
-      <HelmetProvider>
-        <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
+function App({ helmetContext, location } = {}) {
+  if (location) {
+    HelmetProvider.canUseDOM = false;
+  }
+  const routed = (
+    <>
           <TrailingSlashRedirect />
           <Analytics />
 
@@ -401,7 +403,19 @@ function App() {
               theme="light"
             />
           </SmoothScroll>
-        </BrowserRouter>
+    </>
+  );
+  const basename = process.env.PUBLIC_URL || "/";
+  return (
+    <div className="App grain pb-14 lg:pb-0">
+      <HelmetProvider context={helmetContext}>
+        {location ? (
+          <StaticRouter location={location} basename={basename}>
+            {routed}
+          </StaticRouter>
+        ) : (
+          <BrowserRouter basename={basename}>{routed}</BrowserRouter>
+        )}
       </HelmetProvider>
     </div>
   );
