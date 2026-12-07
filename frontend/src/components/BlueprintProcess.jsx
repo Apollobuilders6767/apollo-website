@@ -4,7 +4,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { processSteps } from "@/lib/data";
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window === "undefined" || !window.__SSR__) {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 /**
  * Architectural journey — a scroll-drawn blueprint that reveals
