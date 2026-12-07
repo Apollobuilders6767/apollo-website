@@ -71,8 +71,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "node scripts/write-sitemap.js && craco build",
-    "postbuild": "node scripts/prerender.js",
+    "build": "node scripts/write-sitemap.js && craco build && node scripts/prerender.js",
     "test": "craco test"
   },
   "browserslist": {
