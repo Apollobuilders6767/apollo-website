@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import {
   Accordion,
@@ -7,19 +7,69 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import ServicesInteractive from "@/components/ServicesInteractive";
-import BlueprintProcess from "@/components/BlueprintProcess";
 import {
   brand,
   projects,
-  whyUs,
   faqs,
   testimonials,
   trustPoints,
+  processSteps,
 } from "@/lib/data";
 import SEO, { localBusiness, faqSchema } from "@/components/SEO";
 import QuoteForm from "@/components/QuoteForm";
 import OptimizedImage from "@/components/OptimizedImage";
+
+const homeServices = [
+  {
+    title: "New Home Builds",
+    to: "/new-home-builds/",
+    image: "/images/apollo/new-builds-homepage.jpeg",
+    imageAlt: "Custom new home build in Melbourne South-East by Apollo Builders",
+    body: "Custom family homes, knockdown-rebuilds and duplexes, managed from planning through handover.",
+  },
+  {
+    title: "Full Home Renovations",
+    to: "/home-renovations-melbourne/",
+    image: "/images/apollo/Home.jpeg",
+    imageAlt: "Full home renovation in Melbourne South-East by Apollo Builders",
+    body: "Open-plan reconfigurations, extensions and whole-home updates delivered on a fixed-price contract.",
+  },
+  {
+    title: "Kitchen Renovations",
+    to: "/kitchen-renovations/",
+    image: "/images/apollo/endevour-hills-after-4.jpg",
+    imageAlt: "Kitchen renovation in Melbourne South-East by Apollo Builders",
+    body: "Custom cabinetry, stone benchtops and layouts designed around daily family life.",
+  },
+  {
+    title: "Bathroom Renovations",
+    to: "/bathroom-renovations/",
+    image: "/images/apollo/drouin-new-build-7.jpg",
+    imageAlt: "Bathroom renovation in Melbourne South-East by Apollo Builders",
+    body: "Waterproofing, tiling, plumbing and finishes rebuilt to a durable, long-term standard.",
+  },
+];
+
+const featuredProjects = projects.slice(0, 4);
+
+const homeWhy = [
+  {
+    title: "Licensed & insured",
+    body: "Registered with the Building and Plumbing Commission, with Domestic Building Insurance on eligible work.",
+  },
+  {
+    title: "Fixed-price quotes",
+    body: "A detailed quotation before work starts, so the price you agree is the price you build to.",
+  },
+  {
+    title: "One accountable team",
+    body: "A single site supervisor, the same core trades, and clear updates from first visit to handover.",
+  },
+  {
+    title: "South-East specialists",
+            body: "Renovations and custom homes across Melbourne’s South and South-East, planned around how you live.",
+  },
+];
 
 /* ═════════════════════════════════════════════════════════════════
    HERO
@@ -33,36 +83,36 @@ function Hero() {
       className="relative w-full overflow-hidden h-[62vh] sm:h-[58vh] md:h-[60vh] lg:h-[62vh] min-h-[420px] max-h-[640px] text-[color:var(--paper)]"
       aria-labelledby="hero-heading"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,15,26,0.60)_0%,rgba(10,15,26,0.50)_40%,rgba(10,15,26,0.90)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,15,26,0.58)_0%,rgba(10,15,26,0.42)_38%,rgba(10,15,26,0.88)_100%)]" />
 
-      <div className="relative z-10 h-full mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 flex flex-col justify-center py-8">
+      <div className="relative z-10 h-full mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 flex flex-col justify-end pb-10 md:pb-14 pt-8">
         <div
           className="tracking-eyebrow text-[color:var(--gold)]"
           data-testid="hero-eyebrow"
         >
-          Apollo Builders — Melbourne South-East
+          Melbourne South-East builders
         </div>
 
         <h1
           id="hero-heading"
           data-testid="hero-heading"
-          className="font-display text-[color:var(--paper)] mt-4 md:mt-5 font-normal text-[38px] sm:text-[48px] md:text-[60px] lg:text-[76px] leading-[1.02] tracking-[-0.03em] max-w-[15ch]"
+          className="font-display text-[color:var(--paper)] mt-3 md:mt-4 font-normal text-[34px] sm:text-[46px] md:text-[58px] lg:text-[68px] leading-[1.02] tracking-[-0.03em] max-w-[18ch]"
         >
           <span className="block">Custom Home Builders</span>
-          <span className="block">in Melbourne South-East.</span>
+          <span className="block">in Melbourne South&#8209;East.</span>
         </h1>
 
-        <div className="mt-6 md:mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-8">
+        <div className="mt-5 md:mt-6 flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-8">
           <p
-            className="max-w-md text-[color:var(--paper)]/92 text-[14px] md:text-[15px] leading-[1.6]"
+            className="max-w-md text-[color:var(--paper)]/92 text-[14px] md:text-[16px] leading-[1.6]"
             data-testid="hero-sub"
           >
             Quality renovations and custom homes across Melbourne&rsquo;s
-            South-East — delivered with fixed price quotes and clear
+            South-East, delivered with fixed-price quotes and clear
             communication.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-8">
+          <div className="flex flex-wrap items-center gap-3 md:gap-4">
             <Link
               to="/contact-us/"
               data-testid="hero-cta"
@@ -77,20 +127,9 @@ function Hero() {
 
             <a
               href={`tel:${brand.phoneRaw}`}
-              className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors lg:hidden"
+              className="inline-flex items-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--paper)] border border-[color:var(--paper)]/35 hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-colors"
             >
               {`Call ${brand.phone}`}
-            </a>
-
-            <a
-              href="#projects"
-              className="hidden md:inline-flex items-center gap-3 text-[11px] tracking-[0.22em] uppercase font-semibold text-[color:var(--paper)]/85 hover:text-[color:var(--gold)] transition-colors"
-            >
-              View Projects
-              <ArrowDown
-                className="h-3.5 w-3.5"
-                strokeWidth={1.5}
-              />
             </a>
           </div>
         </div>
@@ -110,17 +149,17 @@ function TrustBand() {
       className="bg-[color:var(--paper)] border-b border-[color:var(--hair)]"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <ul className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[color:var(--hair)]">
+        <ul className="trust-grid">
           {trustPoints.map((t, i) => (
             <li
               key={t}
-              className="py-8 md:py-10 px-5 md:px-8 first:pl-0 last:pr-0 flex items-baseline gap-4"
+              className="py-5 md:py-6 px-4 md:px-6 flex items-baseline gap-3"
             >
-              <span className="tracking-eyebrow text-[color:var(--gold-dark)]">
+              <span className="tracking-eyebrow text-[color:var(--gold-dark)] shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
 
-              <span className="text-[color:var(--ink)] text-[14px] md:text-[15px]">
+              <span className="text-[color:var(--ink)] text-[14px] md:text-[15px] font-medium leading-snug">
                 {t}
               </span>
             </li>
@@ -132,49 +171,70 @@ function TrustBand() {
 }
 
 /* ═════════════════════════════════════════════════════════════════
-   INTRO
+   SERVICES
    ═════════════════════════════════════════════════════════════════ */
-function Intro() {
+function Services() {
   return (
     <section
-      data-testid="intro-section"
-      className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-24 md:py-32 lg:py-40"
-      aria-labelledby="intro-heading"
+      data-testid="services-tiles"
+      className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-14 md:py-20"
+      aria-labelledby="services-heading"
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
-        <Reveal className="md:col-span-4">
-          <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
-            01 — Introduction
-          </div>
-        </Reveal>
-
-        <Reveal
-          className="md:col-span-8"
-          delay={0.06}
-        >
-          <h2
-            id="intro-heading"
-            className="font-display text-[30px] md:text-[42px] lg:text-[50px] leading-[1.05] tracking-[-0.025em] text-[color:var(--ink-black)] max-w-[18ch]"
-          >
-            Quality renovations &amp; custom homes across Melbourne&rsquo;s
-            South-East.
-          </h2>
-
-          <p className="mt-10 max-w-2xl text-[color:var(--ink)] text-[16px] md:text-[18px] leading-[1.7]">
-            Apollo Builders specialises in high-quality renovations,
-            extensions and custom home builds. As experienced{" "}
-            <Link
-              to="/melbourne-home-builders/"
-              className="link-under"
+      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-10">
+          <div>
+            <div className="tracking-eyebrow text-[color:var(--gold)]">
+              Services
+            </div>
+            <h2
+              id="services-heading"
+              className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] mt-3 max-w-[16ch]"
             >
-              Melbourne home builders
-            </Link>
-            , we work with homeowners from the initial consultation through
-            to completion, focusing on quality workmanship, clear
-            communication and delivering projects that stand the test of
-            time.
-          </p>
-        </Reveal>
+              Four ways we build with you.
+            </h2>
+          </div>
+          <Link
+            to="/services/"
+            className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--gold)] link-under"
+          >
+            All services
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+          {homeServices.map((service, i) => (
+            <Reveal key={service.to} delay={i * 0.04}>
+              <Link
+                to={service.to}
+                data-testid={`service-tile-${service.to.replace(/\//g, "")}`}
+                className="group block bg-[color:var(--navy)] overflow-hidden"
+              >
+                <div className="frame aspect-[16/10]">
+                  <OptimizedImage
+                    src={service.image}
+                    alt={service.imageAlt}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5 md:p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display text-[22px] md:text-[26px] leading-[1.15] tracking-[-0.02em]">
+                      {service.title}
+                    </h3>
+                    <ArrowUpRight
+                      className="h-4 w-4 mt-1 text-[color:var(--gold)] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={1.5}
+                    />
+                  </div>
+                  <p className="mt-3 text-[14px] md:text-[15px] leading-[1.6] text-[color:var(--paper)]/78">
+                    {service.body}
+                  </p>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -188,115 +248,71 @@ function Projects() {
     <section
       id="projects"
       data-testid="featured-projects"
-      className="bg-[color:var(--cream)] border-y border-[color:var(--hair)] py-24 md:py-32 lg:py-40"
+      className="bg-[color:var(--cream)] border-y border-[color:var(--hair)] py-14 md:py-20"
       aria-labelledby="projects-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-end mb-16 md:mb-24">
-          <Reveal className="md:col-span-4">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-10">
+          <div>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
-              03 — Projects
+              Projects
             </div>
-          </Reveal>
-
-          <Reveal
-            className="md:col-span-8"
-            delay={0.06}
-          >
             <h2
               id="projects-heading"
-              className="font-display text-[30px] md:text-[42px] lg:text-[50px] leading-[1.05] tracking-[-0.025em] text-[color:var(--ink-black)]"
+              className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] mt-3"
             >
-              Recent Apollo Builders projects.
+              Recent work across the South-East.
             </h2>
-            <Link
-              to="/our-projects/"
-              className="mt-6 inline-flex items-center gap-2 text-[12px] tracking-[0.22em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
-            >
-              View all projects
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Link>
-          </Reveal>
+          </div>
+          <Link
+            to="/our-projects/"
+            className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
+          >
+            View all projects
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </Link>
         </div>
 
-        <div className="space-y-24 md:space-y-32">
-          {projects.map((p, i) => {
-            const reverse = i % 2 === 1;
-            const idx = String(i + 1).padStart(2, "0");
-
-            return (
-              <article
-                key={p.slug}
-                data-testid={`project-${p.slug}`}
-                className="grid grid-cols-12 gap-6 md:gap-10 items-center"
-              >
-                <Reveal
-                  y={40}
-                  className={`col-span-12 md:col-span-8 ${
-                    reverse
-                      ? "md:col-start-5 md:order-2"
-                      : ""
-                  }`}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          {featuredProjects.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 0.04}>
+              <article data-testid={`project-${p.slug}`}>
+                <Link
+                  to={`/our-projects/${p.slug}/`}
+                  className="frame aspect-[16/10] block"
+                  aria-label={`View the ${p.name} project`}
                 >
-                  <Link
-                    to={`/our-projects/${p.slug}/`}
-                    className="frame aspect-[16/10] block"
-                    aria-label={`View the ${p.name} project`}
-                  >
-                    <OptimizedImage
-                      src={p.image}
-                      alt={p.imageAlt}
-                      loading="lazy"
-                    />
-                  </Link>
-                </Reveal>
-
-                <Reveal
-                  y={20}
-                  delay={0.08}
-                  className={`col-span-12 md:col-span-4 ${
-                    reverse
-                      ? "md:col-start-1 md:row-start-1 md:order-1"
-                      : ""
-                  }`}
-                >
-                  <div className="flex items-baseline gap-5">
-                    <span className="font-display text-[color:var(--gold)] text-3xl md:text-4xl">
-                      {idx}
-                    </span>
-
-                    <span className="tracking-eyebrow text-[color:var(--gold-dark)]">
-                      {p.suburb}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display text-[28px] md:text-[34px] leading-[1.1] tracking-[-0.02em] text-[color:var(--ink-black)] mt-5">
-                    <Link
-                      to={`/our-projects/${p.slug}/`}
-                      className="link-under"
-                    >
-                      {p.name}
-                    </Link>
-                  </h3>
-
-                  <p className="text-[color:var(--ink-soft)] mt-5 leading-[1.7] max-w-md">
-                    {p.description}
-                  </p>
-
-                  <div className="mt-8 text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink)]/70">
-                    {p.type}
+                  <OptimizedImage
+                    src={p.image}
+                    alt={p.imageAlt}
+                    loading="lazy"
+                  />
+                </Link>
+                <div className="pt-4 flex items-start justify-between gap-4">
+                  <div>
+                    <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
+                      {p.suburb} · {p.type}
+                    </div>
+                    <h3 className="font-display text-[22px] md:text-[26px] leading-[1.15] tracking-[-0.02em] text-[color:var(--ink-black)] mt-2">
+                      <Link
+                        to={`/our-projects/${p.slug}/`}
+                        className="link-under"
+                      >
+                        {p.name}
+                      </Link>
+                    </h3>
                   </div>
                   <Link
                     to={`/our-projects/${p.slug}/`}
-                    className="mt-5 inline-flex items-center gap-2 text-[12px] tracking-[0.22em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
+                    className="mt-1 text-[color:var(--gold-dark)]"
+                    aria-label={`Open ${p.name}`}
                   >
-                    View project
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                   </Link>
-                </Reveal>
+                </div>
               </article>
-            );
-          })}
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -304,46 +320,84 @@ function Projects() {
 }
 
 /* ═════════════════════════════════════════════════════════════════
-   WHY US
+   WHY + PROCESS
    ═════════════════════════════════════════════════════════════════ */
-function Why() {
+function WhyProcess() {
   return (
     <section
       data-testid="why-us"
-      className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-24 md:py-32 lg:py-40"
+      className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-14 md:py-20"
       aria-labelledby="why-heading"
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-        <Reveal className="md:col-span-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <div className="lg:col-span-5">
           <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
-            04 — Why Apollo
+            Why Apollo
           </div>
-
           <h2
             id="why-heading"
-            className="font-display text-[30px] md:text-[42px] lg:text-[48px] leading-[1.05] tracking-[-0.025em] text-[color:var(--ink-black)] mt-4"
+            className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] mt-3 max-w-[14ch]"
           >
-            Why homeowners choose Apollo.
+            A builder homeowners can rely on.
           </h2>
-        </Reveal>
-
-        <div className="md:col-span-8 md:pl-10 mt-6 md:mt-0">
-          {whyUs.map((line, i) => (
-            <Reveal
-              key={line}
-              delay={i * 0.04}
-            >
-              <div className="grid grid-cols-12 items-baseline gap-4 py-7 border-b border-[color:var(--hair)] first:border-t">
-                <span className="col-span-2 md:col-span-1 font-display text-[color:var(--gold)] text-xl md:text-2xl">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                <span className="col-span-10 md:col-span-11 font-display text-[color:var(--ink-black)] text-xl md:text-[24px] leading-[1.25] tracking-[-0.01em]">
-                  {line}
-                </span>
+          <p className="mt-4 text-[15px] leading-[1.6] text-[color:var(--ink-soft)] max-w-md">
+            As experienced{" "}
+            <Link to="/melbourne-home-builders/" className="link-under">
+              Melbourne home builders
+            </Link>
+            , we stay with you from the first consultation through to handover.
+          </p>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+            {homeWhy.map((item) => (
+              <div
+                key={item.title}
+                className="border-t border-[color:var(--hair)] pt-4"
+              >
+                <h3 className="font-display text-[20px] text-[color:var(--ink-black)] tracking-[-0.015em]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[color:var(--ink-soft)]">
+                  {item.body}
+                </p>
               </div>
-            </Reveal>
-          ))}
+            ))}
+          </div>
+        </div>
+
+        <div
+          data-testid="process-section"
+          className="lg:col-span-7 bg-[color:var(--paper)]"
+        >
+          <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
+            Process
+          </div>
+          <h2
+            id="process-heading"
+            className="font-display text-[28px] md:text-[36px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] mt-3"
+          >
+            From first visit to handover.
+          </h2>
+          <ol className="mt-8 divide-y divide-[color:var(--hair)] border-y border-[color:var(--hair)]">
+            {processSteps.map((s, i) => (
+              <li
+                key={s.n}
+                data-testid={`process-step-${i}`}
+                className="grid grid-cols-[auto_1fr] gap-4 py-4"
+              >
+                <span className="font-display text-[color:var(--gold)] text-xl w-8">
+                  {s.n}
+                </span>
+                <div>
+                  <h3 className="font-display text-[18px] md:text-[20px] text-[color:var(--ink-black)] tracking-[-0.01em]">
+                    {s.title}
+                  </h3>
+                  <p className="mt-1 text-[14px] leading-[1.55] text-[color:var(--ink-soft)]">
+                    {s.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
@@ -357,56 +411,22 @@ function Testimonials() {
   return (
     <section
       data-testid="testimonials-section"
-      className="bg-[color:var(--paper)] border-t border-[color:var(--hair)] py-24 md:py-32 lg:py-40"
+      className="bg-[color:var(--paper)] border-t border-[color:var(--hair)] py-14 md:py-20"
       aria-labelledby="testimonials-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16 md:mb-24">
-          <Reveal className="md:col-span-4">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+          <div>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
-              06 — Homeowners
+              Homeowners
             </div>
-          </Reveal>
-
-          <Reveal
-            className="md:col-span-8"
-            delay={0.06}
-          >
             <h2
               id="testimonials-heading"
-              className="font-display text-[30px] md:text-[42px] lg:text-[48px] leading-[1.05] tracking-[-0.025em] text-[color:var(--ink-black)] max-w-[16ch]"
+              className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] mt-3"
             >
               From the people we build for.
             </h2>
-          </Reveal>
-        </div>
-
-        <div className="max-w-[1000px] mx-auto">
-          {testimonials.map((t, i) => (
-            <Reveal
-              key={t.name}
-              delay={i * 0.05}
-              className="border-t border-[color:var(--hair)] last:border-b py-14 md:py-16"
-              testId={`testimonial-${i}`}
-            >
-              <div className="grid grid-cols-12 gap-6 md:gap-8">
-                <div className="col-span-12 md:col-span-3 tracking-eyebrow text-[color:var(--gold-dark)]">
-                  {t.name}
-                  {t.source ? (
-                    <span className="mt-2 block text-[11px] font-semibold normal-case tracking-[0.14em]">
-                      {t.source}
-                    </span>
-                  ) : null}
-                </div>
-
-                <p className="col-span-12 md:col-span-9 font-display text-[color:var(--ink-black)] text-[22px] md:text-[28px] leading-[1.35] tracking-[-0.015em]">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-10">
+          </div>
           <a
             href={brand.googleReviewsUrl}
             className="link-under text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--gold-dark)]"
@@ -415,7 +435,30 @@ function Testimonials() {
           >
             Read our Google reviews
           </a>
-        </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+          {testimonials.map((t, i) => (
+            <Reveal
+              key={t.name}
+              delay={i * 0.04}
+              className="bg-[color:var(--cream)] p-5 md:p-6"
+              testId={`testimonial-${i}`}
+            >
+              <p className="font-display text-[color:var(--ink-black)] text-[18px] md:text-[20px] leading-[1.4] tracking-[-0.015em]">
+                &ldquo;{t.quote}&rdquo;
+              </p>
+              <div className="mt-4 tracking-eyebrow text-[color:var(--gold-dark)]">
+                {t.name}
+                {t.source ? (
+                  <span className="ml-2 text-[11px] font-semibold normal-case tracking-[0.12em]">
+                    {t.source}
+                  </span>
+                ) : null}
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -428,24 +471,23 @@ function FAQ() {
   return (
     <section
       data-testid="faq-section"
-      className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-24 md:py-32 lg:py-40"
+      className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-14 md:py-20"
       aria-labelledby="faq-heading"
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-        <Reveal className="md:col-span-5">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div className="md:col-span-4">
           <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
-            07 — Questions
+            Questions
           </div>
-
           <h2
             id="faq-heading"
-            className="font-display text-[30px] md:text-[42px] lg:text-[48px] leading-[1.05] tracking-[-0.025em] text-[color:var(--ink-black)] mt-4"
+            className="font-display text-[28px] md:text-[36px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] mt-3"
           >
             Answers before you ask.
           </h2>
-        </Reveal>
+        </div>
 
-        <div className="md:col-span-7 md:pl-10">
+        <div className="md:col-span-8">
           <Accordion
             type="single"
             collapsible
@@ -458,11 +500,11 @@ function FAQ() {
                 data-testid={`faq-item-${i}`}
                 className="border-b border-[color:var(--hair)] first:border-t"
               >
-                <AccordionTrigger className="font-display text-left text-[20px] md:text-[24px] py-7 text-[color:var(--ink-black)] hover:no-underline">
+                <AccordionTrigger className="font-display text-left text-[18px] md:text-[20px] py-4 text-[color:var(--ink-black)] hover:no-underline">
                   {f.q}
                 </AccordionTrigger>
 
-                <AccordionContent className="text-[color:var(--ink-soft)] text-[15px] leading-[1.7] pb-8 max-w-2xl">
+                <AccordionContent className="text-[color:var(--ink-soft)] text-[15px] leading-[1.65] pb-5 max-w-2xl">
                   {f.a}
                 </AccordionContent>
               </AccordionItem>
@@ -481,10 +523,10 @@ function CTA() {
   return (
     <section
       data-testid="final-cta"
-      className="relative bg-[color:var(--ink-black)] text-[color:var(--paper)] overflow-hidden py-28 md:py-40 lg:py-48"
+      className="relative bg-[color:var(--ink-black)] text-[color:var(--paper)] overflow-hidden py-16 md:py-20"
       aria-labelledby="cta-heading"
     >
-      <div className="absolute inset-0 opacity-[0.18]" aria-hidden="true">
+      <div className="absolute inset-0 opacity-[0.22]" aria-hidden="true">
         <OptimizedImage
           src="/images/apollo/Drouin-New-Build-10.jpg"
           alt=""
@@ -493,52 +535,40 @@ function CTA() {
         />
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0F1A] via-transparent to-[#0A0F1A]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0F1A] via-[#0A0F1A]/88 to-[#0A0F1A]/70" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
-        <Reveal className="md:col-span-8">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <div>
           <div className="tracking-eyebrow text-[color:var(--gold)]">
             Enquire
           </div>
-
           <h2
             id="cta-heading"
-            className="font-display text-[38px] md:text-[60px] lg:text-[76px] leading-[0.98] tracking-[-0.03em] font-normal mt-5 max-w-[18ch]"
+            className="font-display text-[32px] md:text-[48px] leading-[1.02] tracking-[-0.03em] font-normal mt-3 max-w-[16ch]"
           >
             Ready to start your renovation or new build?
           </h2>
+        </div>
 
-          <p className="mt-8 max-w-md text-[color:var(--paper)]/85 text-[16px] md:text-[17px] leading-[1.65]">
-            Speak with Apollo Builders about your project — expert advice, a
-            realistic timeline and a no-obligation fixed price quote.
-          </p>
-        </Reveal>
-
-        <Reveal
-          className="md:col-span-4"
-          delay={0.06}
-        >
-          <div className="flex flex-col items-start gap-5">
-            <Link
-              to="/contact-us/"
-              data-testid="final-cta-btn"
-              className="btn-gold"
-            >
-              Get a Free Quote
-
-              <ArrowUpRight
-                className="h-4 w-4"
-                strokeWidth={1.5}
-              />
-            </Link>
-            <a
-              href={`tel:${brand.phoneRaw}`}
-              className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
-            >
-              {`Or call ${brand.phone}`}
-            </a>
-          </div>
-        </Reveal>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <Link
+            to="/contact-us/"
+            data-testid="final-cta-btn"
+            className="btn-gold"
+          >
+            Get a Free Quote
+            <ArrowUpRight
+              className="h-4 w-4"
+              strokeWidth={1.5}
+            />
+          </Link>
+          <a
+            href={`tel:${brand.phoneRaw}`}
+            className="inline-flex items-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--paper)] border border-[color:var(--paper)]/35 hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-colors"
+          >
+            {`Call ${brand.phone}`}
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -566,61 +596,13 @@ export default function Home() {
       />
 
       <Hero />
-
       <TrustBand />
-
-      <QuoteForm formName="home" />
-
-      <Intro />
-
-  <ServicesInteractive
-    order={[
-      {
-        slug: "home-renovations-melbourne",
-        sourceSlug: "home-renovations",
-        label: "House Renovations",
-        image: "/images/apollo/house.jpeg",
-        imageAlt:
-          "House renovation in Melbourne South-East by Apollo Builders",
-      },
-
-      {
-        slug: "house-extensions-melbourne",
-        sourceSlug: "home-renovations",
-        label: "House Extensions",
-        image: "/images/apollo/Home.jpeg",
-        imageAlt:
-          "House extension in Melbourne South-East by Apollo Builders",
-      },
-
-      {
-        slug: "new-home-builders-melbourne",
-        sourceSlug: "new-home-builds",
-        label: "New Builds",
-      },
-
-      {
-        slug: "bathroom-renovations",
-        label: "Bathroom Renovations",
-      },
-
-      {
-        slug: "kitchen-renovations",
-        label: "Kitchen Renovations",
-      },
-    ]}
-  />
-
+      <Services />
       <Projects />
-
-      <Why />
-
-      <BlueprintProcess />
-
+      <WhyProcess />
       <Testimonials />
-
+      <QuoteForm formName="home" compact />
       <FAQ />
-
       <CTA />
     </div>
   );

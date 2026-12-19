@@ -292,6 +292,36 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .hair { height: 1px; background: var(--hair); width: 100%; }
 
+/* Homepage trust strip: even 2×2 borders on mobile, 4-up on desktop.
+   divide-x cannot be used here — it draws a leftover left edge on the
+   first cell of the second row. */
+.trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.trust-grid > li {
+    border-color: var(--hair);
+}
+.trust-grid > li:nth-child(odd) {
+    border-right: 1px solid var(--hair);
+}
+.trust-grid > li:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--hair);
+}
+@media (min-width: 768px) {
+    .trust-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .trust-grid > li,
+    .trust-grid > li:nth-child(-n + 2) {
+        border-bottom: 0;
+        border-right: 1px solid var(--hair);
+    }
+    .trust-grid > li:last-child {
+        border-right: 0;
+    }
+}
+
 .text-body { color: var(--ink); }
 .text-body-soft { color: var(--ink-soft); }
 

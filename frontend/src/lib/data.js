@@ -32,10 +32,10 @@ export const brand = {
 
 // Trust points shown on the homepage trust strip
 export const trustPoints = [
-  "$20M Public Liability",
+  "Licensed & Insured",
   "Fixed Price Quotes",
   "Renovations & New Builds",
-  "Melbourne South-East Specialists",
+  "Melbourne South-East",
 ];
 
 // Real Apollo Builders projects — photos + wording from apollobuilders.com.au/our-projects/*
