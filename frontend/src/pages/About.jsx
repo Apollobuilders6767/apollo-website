@@ -66,13 +66,22 @@ export default function About() {
               </div>
               <div>
                 <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">BPC commercial builder</dt>
-                <dd className="mt-2 text-[15px] text-[color:var(--ink)]">Limited</dd>
-                <dd className="font-display text-[26px] text-[color:var(--ink-black)]">{brand.commercialRegistration}</dd>
+                <dd className="mt-2 font-display text-[26px] text-[color:var(--ink-black)]">{brand.commercialRegistration}</dd>
               </div>
             </dl>
             <p className="mt-4 max-w-2xl text-[15px] text-[color:var(--ink-soft)]">
-              {brand.legalName}, trading as Apollo Builders. Company registrations are held with the Building and Plumbing Commission (formerly the VBA). Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
+              {brand.legalName} trading as Apollo Builders. Company registrations are held with the Building and Plumbing Commission. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
             </p>
+            <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl border-t border-[color:var(--hair)] pt-8">
+              <div>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Public liability</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-[color:var(--ink)]">{brand.publicLiability}</dd>
+              </div>
+              <div>
+                <dt className="tracking-eyebrow text-[color:var(--gold-dark)]">Domestic building insurance</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-[color:var(--ink)]">{brand.domesticBuildingInsurance}</dd>
+              </div>
+            </dl>
           </div>
         </Reveal>
       </section>

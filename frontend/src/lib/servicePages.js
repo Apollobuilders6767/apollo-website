@@ -85,7 +85,7 @@ export const servicePages = {
       "Building a new home requires trust, experience, and attention to detail. Homeowners choose Apollo Builders for New Home Builds because we offer:",
     whyChoose: [
       "Qualified, experienced builders",
-      "Fully licensed and insured construction",
+      "Fully licensed and insured construction, including $20M public liability",
       "Clear communication and honest pricing",
       "High-quality workmanship",
       "On-time project delivery",
@@ -196,7 +196,7 @@ export const servicePages = {
       "Apollo Builders is trusted by homeowners across Melbourne's South-East for quality renovation and building services. We focus on delivering practical renovation solutions with honest advice, quality workmanship and clear communication. Homeowners choose us because we offer:",
     whyChoose: [
       "Experienced renovation specialists",
-      "Fully licensed and insured builders",
+      "Fully licensed and insured builders, including $20M public liability",
       "Transparent pricing and detailed quotations",
       "High-quality workmanship and finishes",
       "Reliable project management",
@@ -304,7 +304,7 @@ export const servicePages = {
       "Homeowners across Melbourne choose Apollo Builders for Kitchen Renovations because we offer:",
     whyChoose: [
       "Qualified, experienced builders",
-      "Licensed and insured trades",
+      "Licensed and insured trades, including $20M public liability",
       "High-quality workmanship",
       "Clear communication throughout the project",
       "Transparent pricing with no hidden surprises",
@@ -416,7 +416,7 @@ export const servicePages = {
     whyChooseIntro:
       "Choosing the right builder is one of the most important decisions you'll make during a renovation. Apollo Builders is trusted by homeowners across Melbourne's South-East for quality workmanship, reliable communication and a commitment to delivering exceptional results.",
     whyChoose: [
-      "Fully licensed and insured building team",
+      "Fully licensed and insured building team, including $20M public liability",
       "Quality workmanship and attention to detail",
       "Clear communication from start to finish",
       "Fixed-price quotations with no hidden surprises",

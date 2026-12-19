@@ -900,8 +900,8 @@ export default function MelbourneHomeBuilders() {
                 </p>
 
                 <p className="mt-4 text-[16px] leading-[1.7] text-[color:var(--ink)]">
-                  Apollo Builders operates as a professional residential
-                  building business with a focus on quality project delivery.
+                  Apollo Builders holds $20M Public Liability Insurance and
+                  Domestic Building Insurance (DBI).
                 </p>
               </div>
 

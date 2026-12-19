@@ -96,7 +96,8 @@ export const localBusiness = () => ({
   "@id": "https://www.apollobuilders.com.au/#business",
 
   name: "Apollo Builders",
-  legalName: "KATYAL ENTERPRISES PTY. LTD.",
+  legalName: brand.legalName,
+  alternateName: `${brand.legalName} trading as Apollo Builders`,
   url: "https://www.apollobuilders.com.au/",
 
   logo:
@@ -110,23 +111,23 @@ export const localBusiness = () => ({
 
   priceRange: "$$$",
   currenciesAccepted: "AUD",
-  taxID: "82 168 095 832",
+  taxID: brand.abn,
   identifier: [
     {
       "@type": "PropertyValue",
       name: "Australian Business Number",
-      value: "82 168 095 832",
+      value: brand.abn,
       propertyID: "ABN",
     },
     {
       "@type": "PropertyValue",
-      name: "BPC (formerly VBA) company registration — Domestic Builder Unlimited",
+      name: "BPC company registration — Domestic Builder Unlimited",
       value: "CDB-U 101676",
       propertyID: "BPC",
     },
     {
       "@type": "PropertyValue",
-      name: "BPC (formerly VBA) company registration — Commercial Builder Limited",
+      name: "BPC company registration — Commercial Builder Limited",
       value: "CCB-L 100443",
       propertyID: "BPC",
     },
@@ -219,6 +220,21 @@ export const localBusiness = () => ({
     "Knockdown Rebuild",
     "Outdoor Living",
   ],
+
+  additionalProperty: [
+    {
+      "@type": "PropertyValue",
+      name: "Public Liability Insurance",
+      value: brand.publicLiability,
+    },
+    {
+      "@type": "PropertyValue",
+      name: "Domestic Building Insurance",
+      value: brand.domesticBuildingInsurance,
+    },
+  ],
+
+  sameAs: [brand.facebookUrl, brand.instagramUrl],
 });
 
 export const serviceSchema = (svc) => ({

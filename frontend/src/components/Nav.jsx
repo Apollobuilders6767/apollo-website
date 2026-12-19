@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { brand } from "@/lib/data";
 import OptimizedImage from "@/components/OptimizedImage";
+import SocialLinks from "@/components/SocialLinks";
 
 const links = [
   { to: "/", label: "Home" },
@@ -37,26 +38,26 @@ export default function Nav() {
       >
         <div className="border-b border-[color:var(--paper)]/10">
           <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-            <div className="flex items-center justify-between h-[86px] md:h-[100px]">
+            <div className="flex items-center justify-between gap-4 h-[86px] md:h-[100px]">
               <Link
                 to="/"
                 data-testid="nav-logo"
                 aria-label="Apollo Builders — home"
-                className="flex items-center gap-4 group focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
+                className="flex items-center gap-3 md:gap-4 min-w-0 group focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
               >
                 <OptimizedImage
                   src={brand.logo}
                   alt="Apollo Builders"
-                  className="h-16 md:h-20 w-auto"
+                  className="h-14 sm:h-16 md:h-20 w-auto shrink-0"
                   sizes="80px"
                   loading="eager"
                 />
-                <span className="hidden lg:inline font-display text-[19px] md:text-[20px] tracking-tight text-[color:var(--paper)]">
+                <span className="whitespace-nowrap font-display text-[17px] sm:text-[19px] md:text-[20px] tracking-tight text-[color:var(--paper)]">
                   Apollo Builders
                 </span>
               </Link>
 
-              <nav className="hidden md:flex items-center gap-8 lg:gap-12" aria-label="Primary">
+              <nav className="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-8" aria-label="Primary">
                 {links.map((l) => (
                   <NavLink
                     key={l.to}
@@ -76,11 +77,15 @@ export default function Nav() {
                 ))}
               </nav>
 
-              <div className="flex items-center gap-4 md:gap-6">
+              <div className="flex items-center gap-3 md:gap-4 xl:gap-5 shrink-0">
+                <SocialLinks
+                  className="hidden min-[1440px]:flex ml-1"
+                  linkClassName="text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
+                />
                 <a
                   href={`tel:${brand.phoneRaw}`}
                   data-testid="nav-phone"
-                  className="hidden lg:flex items-center gap-2 text-[12px] tracking-[0.24em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
+                  className="hidden lg:flex items-center gap-2 whitespace-nowrap text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5" strokeWidth={1.5} />
                   {brand.phone}
@@ -131,6 +136,10 @@ export default function Nav() {
             >
               {brand.phone}
             </a>
+            <SocialLinks
+              showLabels
+              linkClassName="text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
+            />
             <Link to="/contact-us/" className="btn-gold w-max">Enquire</Link>
           </nav>
         </div>

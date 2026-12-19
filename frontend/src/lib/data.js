@@ -8,8 +8,8 @@ export const brand = {
   email: "info@apollobuilders.com.au",
   region: "Melbourne's South & South-East",
   logo: "/images/apollo/apollo-builders-logo.png",
-  legalName: "KATYAL ENTERPRISES PTY. LTD.",
-  abn: "82 168 095 832",
+  legalName: "SK & TG Enterprises Pty Ltd",
+  abn: "11 694 418 534",
   // Company registrations with the Building and Plumbing Commission
   // (formerly the VBA). These are not the individual practitioner number.
   domesticRegistration: "CDB-U 101676",
@@ -18,18 +18,21 @@ export const brand = {
     name: "Sumit Katyal",
     registration: "DB-U 101278",
   },
+  publicLiability: "$20M Public Liability Insurance",
+  domesticBuildingInsurance: "Domestic Building Insurance (DBI)",
   streetAddress: "Ste 3/325B Clayton Rd",
   locality: "Clayton",
   regionCode: "VIC",
   postalCode: "3168",
   googleReviewsUrl:
     "https://www.google.com/maps/place/Apollo+Builders+Pty+Ltd/@-37.9246795,145.1196057,17z/data=!4m8!3m7!1s0xd78da3608f9885b:0x5ceb20e0ac0b0ac3!8m2!3d-37.9246795!4d145.1196057!9m1!1b1!16s%2Fg%2F11yr_qm42f",
-  // TODO(owner): Instagram and Facebook profile URLs, if the business has them.
+  facebookUrl: "https://www.facebook.com/profile.php?id=61582683720195",
+  instagramUrl: "https://www.instagram.com/apollobuildersmelbourne/",
 };
 
-// Trust points — exact wording from the current live site
+// Trust points shown on the homepage trust strip
 export const trustPoints = [
-  "Fully Insured",
+  "$20M Public Liability",
   "Fixed Price Quotes",
   "Renovations & New Builds",
   "Melbourne South-East Specialists",
@@ -552,7 +555,7 @@ export const processSteps = [
 
 // Why us — from the live site "Why Work With Apollo Builders?" section (verbatim)
 export const whyUs = [
-  "Fully Licensed & Insured",
+  "Fully Licensed & Insured — $20M Public Liability",
   "Fixed Price Quotes With No Hidden Surprises",
   "Quality Workmanship & Attention To Detail",
   "Clear Communication Throughout Your Project",
