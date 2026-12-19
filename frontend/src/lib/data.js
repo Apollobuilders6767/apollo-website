@@ -9,7 +9,6 @@ export const brand = {
   region: "Melbourne's South & South-East",
   logo: "/images/apollo/apollo-builders-logo.png",
   legalName: "SK & TG Enterprises Pty Ltd",
-  tradingAs: "Apollo Builders",
   abn: "11 694 418 534",
   // Company registrations with the Building and Plumbing Commission
   // (formerly the VBA). These are not the individual practitioner number.
@@ -19,10 +18,8 @@ export const brand = {
     name: "Sumit Katyal",
     registration: "DB-U 101278",
   },
-  publicLiability:
-    "$20M Public Liability Insurance (current, held via ShieldCover / Trade Risk)",
-  domesticBuildingInsurance:
-    "Domestic Building Insurance (DBI) — eligible via Victorian Building & Plumbing Commission (BPC) for eligible domestic building works over $16,000",
+  publicLiability: "$20M Public Liability Insurance",
+  domesticBuildingInsurance: "Domestic Building Insurance (DBI)",
   streetAddress: "Ste 3/325B Clayton Rd",
   locality: "Clayton",
   regionCode: "VIC",
@@ -32,8 +29,6 @@ export const brand = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61582683720195",
   instagramUrl: "https://www.instagram.com/apollobuildersmelbourne/",
 };
-
-export const entityLine = `${brand.legalName} trading as ${brand.tradingAs}`;
 
 // Trust points shown on the homepage trust strip
 export const trustPoints = [

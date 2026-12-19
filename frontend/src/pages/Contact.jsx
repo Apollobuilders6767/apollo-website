@@ -357,10 +357,10 @@ export default function Contact() {
                   ABN {brand.abn}
                 </p>
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
-                  BPC (formerly VBA) domestic builder — Unlimited {brand.domesticRegistration}
+                  BPC Domestic Builder — {brand.domesticRegistration}
                 </p>
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
-                  BPC (formerly VBA) commercial builder — Limited {brand.commercialRegistration}
+                  BPC Commercial Builder — {brand.commercialRegistration}
                 </p>
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
                   {brand.publicLiability}

@@ -1,63 +1,24 @@
 import { Link } from "react-router-dom";
-import { brand, entityLine, suburbs, services } from "@/lib/data";
+import { brand } from "@/lib/data";
 
 import {
   Mail,
   Phone,
-  ArrowUpRight,
 } from "lucide-react";
 import OptimizedImage from "@/components/OptimizedImage";
 import SocialLinks from "@/components/SocialLinks";
 
-const seoServiceLinks = [
-  {
-    label: "Home Renovations Melbourne",
-    to: "/home-renovations-melbourne/",
-  },
-  {
-    label: "House Extensions Melbourne",
-    to: "/house-extensions-melbourne/",
-  },
-  {
-    label: "Custom Home Builders Melbourne",
-    to: "/custom-home-builders-melbourne/",
-  },
-  {
-    label: "New Home Builders Melbourne",
-    to: "/new-home-builders-melbourne/",
-  },
-  {
-    label: "Knock Down Rebuild Melbourne",
-    to: "/knock-down-rebuild-melbourne/",
-  },
-  {
-    label: "Design & Build Melbourne",
-    to: "/design-build-melbourne/",
-  },
-  {
-    label: "Second-storey extensions",
-    to: "/second-storey-extensions-melbourne/",
-  },
-  {
-    label: "Outdoor living",
-    to: "/outdoor-living-melbourne/",
-  },
-  {
-    label: "Our building process",
-    to: "/our-building-process/",
-  },
-  {
-    label: "Suburbs",
-    to: "/suburbs/",
-  },
-  {
-    label: "Blog",
-    to: "/blog/",
-  },
-  {
-    label: "FAQs",
-    to: "/faq/",
-  },
+const footerPageLinks = [
+  { label: "New Home Builds", to: "/new-home-builds/" },
+  { label: "Home Renovations", to: "/home-renovations-melbourne/" },
+  { label: "Kitchen Renovations", to: "/kitchen-renovations/" },
+  { label: "Bathroom Renovations", to: "/bathroom-renovations/" },
+  { label: "About", to: "/about-us/" },
+  { label: "Services", to: "/services/" },
+  { label: "Our Projects", to: "/our-projects/" },
+  { label: "Guides", to: "/blog/" },
+  { label: "FAQs", to: "/faq/" },
+  { label: "Contact", to: "/contact-us/" },
 ];
 
 export default function Footer() {
@@ -98,37 +59,14 @@ export default function Footer() {
             />
           </div>
 
-          {/* Practice / Services */}
+          {/* Main pages */}
           <div className="md:col-span-3">
             <div className="tracking-eyebrow text-[color:var(--gold)]">
-              Practice
+              Pages
             </div>
 
-            <ul className="mt-6 space-y-3 text-[15px]">
-              {/* Existing service pages */}
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    to={s.slug === "home-renovations" ? "/home-renovations-melbourne/" : `/${s.slug}/`}
-                    className="link-under inline-flex items-center gap-2"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-
-              {/* Existing Melbourne hub page */}
-              <li>
-                <Link
-                  to="/melbourne-home-builders/"
-                  className="link-under inline-flex items-center gap-2"
-                >
-                  Melbourne Home Builders
-                </Link>
-              </li>
-
-              {/* New SEO landing pages */}
-              {seoServiceLinks.map((item) => (
+            <ul className="mt-6 space-y-3 text-[15px]" data-testid="footer-page-links">
+              {footerPageLinks.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
@@ -138,30 +76,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-
-              {/* Projects */}
-              <li>
-                <Link
-                  to="/our-projects/"
-                  className="link-under inline-flex items-center gap-2"
-                >
-                  Our Projects
-                </Link>
-              </li>
-
-              {/* CTA */}
-              <li className="pt-4">
-                <Link
-                  to="/contact-us/"
-                  className="link-under inline-flex items-center gap-2 text-[color:var(--gold)] font-semibold text-[12px] tracking-[0.22em] uppercase"
-                >
-                  Enquire
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5"
-                    strokeWidth={2}
-                  />
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -205,7 +119,7 @@ export default function Footer() {
               </li>
 
               <li className="text-[color:var(--paper)]/85">
-                {entityLine}
+                Apollo Builders
               </li>
 
               <li className="text-[color:var(--paper)]/85">
@@ -213,11 +127,11 @@ export default function Footer() {
               </li>
 
               <li className="text-[color:var(--paper)]/85">
-                BPC (formerly VBA) domestic builder — Unlimited {brand.domesticRegistration}
+                BPC Domestic Builder — {brand.domesticRegistration}
               </li>
 
               <li className="text-[color:var(--paper)]/85">
-                BPC (formerly VBA) commercial builder — Limited {brand.commercialRegistration}
+                BPC Commercial Builder — {brand.commercialRegistration}
               </li>
 
               <li className="text-[color:var(--paper)]/85">
@@ -228,85 +142,6 @@ export default function Footer() {
                 {brand.domesticBuildingInsurance}
               </li>
             </ul>
-
-            {/* Areas */}
-            <div className="tracking-eyebrow text-[color:var(--gold)] mt-12">
-              Areas We Service
-            </div>
-
-            <ul
-              className="mt-6 grid grid-cols-2 gap-y-2 gap-x-4 text-[14px]"
-              data-testid="footer-areas-list"
-            >
-              {[
-                {
-                  label: "Bentleigh",
-                  href: "/suburbs/bentleigh/",
-                },
-                {
-                  label: "Bentleigh East",
-                  href: "/suburbs/bentleigh-east/",
-                },
-                {
-                  label: "Berwick",
-                  href: "/suburbs/berwick/",
-                },
-                {
-                  label: "Brighton",
-                  href: "/suburbs/brighton/",
-                },
-                {
-                  label: "Cheltenham",
-                  href: "/suburbs/cheltenham/",
-                },
-                {
-                  label: "Clayton",
-                  href: "/builders-clayton/",
-                },
-                {
-                  label: "Clyde",
-                  href: "/suburbs/clyde/",
-                },
-                {
-                  label: "Glen Waverley",
-                  href: "/suburbs/glen-waverley/",
-                },
-                {
-                  label: "Hampton",
-                  href: "/suburbs/hampton/",
-                },
-                {
-                  label: "Mentone",
-                  href: "/suburbs/mentone/",
-                },
-              ].map((a) => (
-                <li key={a.href}>
-                  <Link
-                    to={a.href}
-                    data-testid={`footer-area-${a.label
-                      .toLowerCase()
-                      .replace(/\s+/g, "-")}`}
-                    className="link-under"
-                  >
-                    {a.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            {/* Resources */}
-            <div className="tracking-eyebrow text-[color:var(--gold)] mt-8">
-              <Link
-                to="/resources/"
-                className="link-under"
-              >
-                Resources
-              </Link>
-            </div>
-
-            <p className="mt-6 text-[14px] leading-relaxed text-[color:var(--paper)]/80">
-              {suburbs.join(" · ")}
-            </p>
           </div>
         </div>
 
@@ -349,7 +184,7 @@ export default function Footer() {
           </ul>
 
           <div>
-            {entityLine} · ABN {brand.abn} · Domestic {brand.domesticRegistration} · Commercial {brand.commercialRegistration} · Melbourne, VIC
+            ABN {brand.abn} · {brand.domesticRegistration} · {brand.commercialRegistration} · Melbourne, VIC
           </div>
         </div>
       </div>

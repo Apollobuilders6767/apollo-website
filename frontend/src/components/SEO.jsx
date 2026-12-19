@@ -121,13 +121,13 @@ export const localBusiness = () => ({
     },
     {
       "@type": "PropertyValue",
-      name: "BPC (formerly VBA) company registration — Domestic Builder Unlimited",
+      name: "BPC company registration — Domestic Builder Unlimited",
       value: "CDB-U 101676",
       propertyID: "BPC",
     },
     {
       "@type": "PropertyValue",
-      name: "BPC (formerly VBA) company registration — Commercial Builder Limited",
+      name: "BPC company registration — Commercial Builder Limited",
       value: "CCB-L 100443",
       propertyID: "BPC",
     },

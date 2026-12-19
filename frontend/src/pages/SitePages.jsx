@@ -230,7 +230,7 @@ const extraFaqs = [
   },
   {
     q: "Is Apollo Builders insured?",
-    a: `Yes. ${brand.legalName} trading as Apollo Builders holds ${brand.publicLiability}. ${brand.domesticBuildingInsurance}.`,
+    a: `Yes. Apollo Builders holds ${brand.publicLiability} and ${brand.domesticBuildingInsurance}.`,
   },
   {
     q: "Do you publish a price list?",
