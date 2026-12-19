@@ -119,11 +119,7 @@ export default function Footer() {
               </li>
 
               <li className="text-[color:var(--paper)]/85">
-                Apollo Builders
-              </li>
-
-              <li className="text-[color:var(--paper)]/85">
-                ABN {brand.abn}
+                Apollo Builders — ABN {brand.abn}
               </li>
 
               <li className="text-[color:var(--paper)]/85">
