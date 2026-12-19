@@ -120,7 +120,7 @@ export default function RenovationQuote() {
         </p>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[12px] tracking-[0.22em] uppercase text-[color:var(--paper)]/80">
           <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> Licensed Builder</li>
-          <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> Fully Insured</li>
+          <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> $20M Public Liability</li>
           <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> Fixed Price Guarantee</li>
         </ul>
       </section>

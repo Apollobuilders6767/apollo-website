@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { brand, suburbs, services } from "@/lib/data";
+import { brand, entityLine, suburbs, services } from "@/lib/data";
 
 import {
   Mail,
@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import OptimizedImage from "@/components/OptimizedImage";
+import SocialLinks from "@/components/SocialLinks";
 
 const seoServiceLinks = [
   {
@@ -90,7 +91,11 @@ export default function Footer() {
               next project.
             </p>
 
-            {/* Instagram and Facebook are hidden until real profile URLs are supplied. */}
+            <SocialLinks
+              className="mt-8"
+              linkClassName="text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
+              iconClassName="h-5 w-5"
+            />
           </div>
 
           {/* Practice / Services */}
@@ -200,6 +205,10 @@ export default function Footer() {
               </li>
 
               <li className="text-[color:var(--paper)]/85">
+                {entityLine}
+              </li>
+
+              <li className="text-[color:var(--paper)]/85">
                 ABN {brand.abn}
               </li>
 
@@ -209,6 +218,14 @@ export default function Footer() {
 
               <li className="text-[color:var(--paper)]/85">
                 BPC (formerly VBA) commercial builder — Limited {brand.commercialRegistration}
+              </li>
+
+              <li className="text-[color:var(--paper)]/85">
+                {brand.publicLiability}
+              </li>
+
+              <li className="text-[color:var(--paper)]/85">
+                {brand.domesticBuildingInsurance}
               </li>
             </ul>
 
@@ -332,7 +349,7 @@ export default function Footer() {
           </ul>
 
           <div>
-            ABN {brand.abn} · Domestic {brand.domesticRegistration} · Commercial {brand.commercialRegistration} · Melbourne, VIC
+            {entityLine} · ABN {brand.abn} · Domestic {brand.domesticRegistration} · Commercial {brand.commercialRegistration} · Melbourne, VIC
           </div>
         </div>
       </div>

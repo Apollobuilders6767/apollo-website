@@ -209,7 +209,7 @@ export function BuildingProcessPage() {
           ))}
         </ol>
         <p className="mt-8">
-          Registered builder details are on the <Link className="link-under text-[color:var(--ink-black)]" to="/about-us/">about page</Link>. {brand.legalName} trades as Apollo Builders.
+          Registered builder details are on the <Link className="link-under text-[color:var(--ink-black)]" to="/about-us/">about page</Link>. {brand.legalName} trading as Apollo Builders.
         </p>
         <div className="mt-10">
           <Link to="/contact-us/" className="btn-navy">Start with a consultation <ArrowUpRight className="h-4 w-4" /></Link>
@@ -227,6 +227,10 @@ const extraFaqs = [
   {
     q: "Who regulates residential builders in Victoria?",
     a: "The Building and Plumbing Commission, which was the Victorian Building Authority until 1 July 2025. Company and practitioner registration numbers are on the about and contact pages.",
+  },
+  {
+    q: "Is Apollo Builders insured?",
+    a: `Yes. ${brand.legalName} trading as Apollo Builders holds ${brand.publicLiability}. ${brand.domesticBuildingInsurance}.`,
   },
   {
     q: "Do you publish a price list?",

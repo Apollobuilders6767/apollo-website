@@ -900,8 +900,11 @@ export default function MelbourneHomeBuilders() {
                 </p>
 
                 <p className="mt-4 text-[16px] leading-[1.7] text-[color:var(--ink)]">
-                  Apollo Builders operates as a professional residential
-                  building business with a focus on quality project delivery.
+                  Apollo Builders holds current $20M Public Liability Insurance
+                  via ShieldCover / Trade Risk. Domestic Building Insurance
+                  (DBI) is eligible via the Victorian Building &amp; Plumbing
+                  Commission (BPC) for eligible domestic building works over
+                  $16,000.
                 </p>
               </div>
 

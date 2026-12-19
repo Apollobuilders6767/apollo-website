@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import SocialLinks from "@/components/SocialLinks";
 import { Reveal, MaskLines } from "@/components/Reveal";
 import AttributionFields from "@/components/AttributionFields";
 import { brand, projectTypes, suburbs } from "@/lib/data";
@@ -350,6 +351,9 @@ export default function Contact() {
                   Registration
                 </div>
                 <p className="text-[color:var(--paper)]/95 text-lg">
+                  {brand.legalName} trading as Apollo Builders
+                </p>
+                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
                   ABN {brand.abn}
                 </p>
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
@@ -358,9 +362,25 @@ export default function Contact() {
                 <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
                   BPC (formerly VBA) commercial builder — Limited {brand.commercialRegistration}
                 </p>
-                <p className="mt-3 text-[14px] text-[color:var(--paper)]/70">
-                  {brand.legalName}, trading as Apollo Builders. Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
+                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                  {brand.publicLiability}
                 </p>
+                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                  {brand.domesticBuildingInsurance}
+                </p>
+                <p className="mt-3 text-[14px] text-[color:var(--paper)]/70">
+                  Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
+                </p>
+              </li>
+
+              <li>
+                <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
+                  Social
+                </div>
+                <SocialLinks
+                  showLabels
+                  linkClassName="text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
+                />
               </li>
 
               <li>
