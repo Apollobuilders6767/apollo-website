@@ -43,16 +43,16 @@ export default function Nav() {
                 to="/"
                 data-testid="nav-logo"
                 aria-label="Apollo Builders — home"
-                className="flex items-center gap-4 group focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
+                className="flex items-center gap-3 md:gap-4 min-w-0 group focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
               >
                 <OptimizedImage
                   src={brand.logo}
                   alt="Apollo Builders"
-                  className="h-16 md:h-20 w-auto"
+                  className="h-14 sm:h-16 md:h-20 w-auto shrink-0"
                   sizes="80px"
                   loading="eager"
                 />
-                <span className="hidden min-[1440px]:inline whitespace-nowrap font-display text-[19px] md:text-[20px] tracking-tight text-[color:var(--paper)]">
+                <span className="whitespace-nowrap font-display text-[17px] sm:text-[19px] md:text-[20px] tracking-tight text-[color:var(--paper)]">
                   Apollo Builders
                 </span>
               </Link>
@@ -79,7 +79,7 @@ export default function Nav() {
 
               <div className="flex items-center gap-3 md:gap-4 xl:gap-5 shrink-0">
                 <SocialLinks
-                  className="hidden xl:flex ml-1"
+                  className="hidden min-[1440px]:flex ml-1"
                   linkClassName="text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
                 />
                 <a
