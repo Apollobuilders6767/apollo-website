@@ -8,7 +8,7 @@ import { submitEnquiry } from "@/lib/enquiries";
 
 // Short quote form. Email is not collected; the enquiry API accepts that
 // and the notification still goes to info@apollobuilders.com.au.
-export default function QuoteForm({ formName, defaultProject = "" }) {
+export default function QuoteForm({ formName, defaultProject = "", compact = false }) {
   const navigate = useNavigate();
   const formLoadedAt = useRef(Date.now());
   const [busy, setBusy] = useState(false);
@@ -61,10 +61,10 @@ export default function QuoteForm({ formName, defaultProject = "" }) {
   };
 
   return (
-    <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-16 md:py-24" data-testid={`quote-form-${formName}`}>
+    <section className={`bg-[color:var(--cream)] text-[color:var(--ink)] ${compact ? "py-12 md:py-16" : "py-16 md:py-24"}`} data-testid={`quote-form-${formName}`}>
       <div className="mx-auto max-w-[840px] px-6 md:px-10">
         <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Free quote</div>
-        <h2 className="font-display text-[32px] md:text-[48px] leading-[1.05] tracking-[-0.02em] text-[color:var(--ink-black)] mt-4">
+        <h2 className={`font-display leading-[1.05] tracking-[-0.02em] text-[color:var(--ink-black)] mt-4 ${compact ? "text-[28px] md:text-[40px]" : "text-[32px] md:text-[48px]"}`}>
           Tell us about your project.
         </h2>
         <form onSubmit={submit} noValidate className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-8" data-testid={`quote-form-fields-${formName}`}>

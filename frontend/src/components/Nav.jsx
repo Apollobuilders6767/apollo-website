@@ -38,21 +38,21 @@ export default function Nav() {
       >
         <div className="border-b border-[color:var(--paper)]/10">
           <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-            <div className="flex items-center justify-between gap-4 h-[86px] md:h-[100px]">
+            <div className="flex items-center justify-between gap-3 h-[86px] md:h-[100px]">
               <Link
                 to="/"
                 data-testid="nav-logo"
                 aria-label="Apollo Builders — home"
-                className="flex items-center gap-3 md:gap-4 min-w-0 group focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
+                className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
               >
                 <OptimizedImage
                   src={brand.logo}
-                  alt="Apollo Builders"
-                  className="h-14 sm:h-16 md:h-20 w-auto shrink-0"
-                  sizes="80px"
+                  alt=""
+                  className="h-12 sm:h-14 md:h-[72px] w-auto shrink-0"
+                  sizes="72px"
                   loading="eager"
                 />
-                <span className="whitespace-nowrap font-display text-[17px] sm:text-[19px] md:text-[20px] tracking-tight text-[color:var(--paper)]">
+                <span className="whitespace-nowrap font-display font-semibold text-[21px] sm:text-[22px] md:text-[26px] lg:text-[28px] leading-none tracking-[-0.03em] text-[color:var(--paper)]">
                   Apollo Builders
                 </span>
               </Link>
