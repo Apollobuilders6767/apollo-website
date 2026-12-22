@@ -62,13 +62,41 @@
             hero.setAttribute("fetchpriority", "high");
             document.head.appendChild(hero);
           }
-          if (location.pathname.indexOf("/kitchen-renovations") !== 0) return;
+          var landingHeroes = {
+            "/kitchen-renovations": {
+              href: "/images/apollo/endevour-hills-after-3-960.webp",
+              srcset: "/images/apollo/endevour-hills-after-3-640.webp 640w, /images/apollo/endevour-hills-after-3-960.webp 960w, /images/apollo/endevour-hills-after-3.webp 1173w"
+            },
+            "/home-renovations-melbourne": {
+              href: "/images/apollo/melbourne-home-renovation-bentleigh-east-960.webp",
+              srcset: "/images/apollo/melbourne-home-renovation-bentleigh-east-640.webp 640w, /images/apollo/melbourne-home-renovation-bentleigh-east-960.webp 960w, /images/apollo/melbourne-home-renovation-bentleigh-east.webp 1024w"
+            },
+            "/bathroom-renovations": {
+              href: "/images/apollo/endevour-hills-after-5-960.webp",
+              srcset: "/images/apollo/endevour-hills-after-5-640.webp 640w, /images/apollo/endevour-hills-after-5-960.webp 960w, /images/apollo/endevour-hills-after-5.webp 1174w"
+            },
+            "/house-extensions-melbourne": {
+              href: "/images/apollo/bentleigh-east-new-2-1-960.webp",
+              srcset: "/images/apollo/bentleigh-east-new-2-1-640.webp 640w, /images/apollo/bentleigh-east-new-2-1-960.webp 960w, /images/apollo/bentleigh-east-new-2-1.webp 1177w"
+            },
+            "/new-home-builds": {
+              href: "/images/apollo/Berwick-New-Build-5-e1762576152191-960.webp",
+              srcset: "/images/apollo/Berwick-New-Build-5-e1762576152191-640.webp 640w, /images/apollo/Berwick-New-Build-5-e1762576152191-960.webp 960w, /images/apollo/Berwick-New-Build-5-e1762576152191.webp 1013w"
+            },
+            "/knock-down-rebuild-melbourne": {
+              href: "/images/apollo/new-home-builders-berwick-960.webp",
+              srcset: "/images/apollo/new-home-builders-berwick-640.webp 640w, /images/apollo/new-home-builders-berwick-960.webp 960w, /images/apollo/new-home-builders-berwick.webp 1013w"
+            }
+          };
+          var path = location.pathname.replace(/\/+$/, "") || "/";
+          var heroMeta = landingHeroes[path];
+          if (!heroMeta) return;
             var link = document.createElement("link");
             link.rel = "preload";
             link.as = "image";
             link.type = "image/webp";
-            link.href = "/images/apollo/endevour-hills-after-3-640.webp";
-            link.setAttribute("imagesrcset", "/images/apollo/endevour-hills-after-3-640.webp 640w, /images/apollo/endevour-hills-after-3-960.webp 960w, /images/apollo/endevour-hills-after-3.webp 1173w");
+            link.href = heroMeta.href;
+            link.setAttribute("imagesrcset", heroMeta.srcset);
             link.setAttribute("imagesizes", "(max-width: 1023px) 100vw, 60vw");
             link.setAttribute("fetchpriority", "high");
             document.head.appendChild(link);
@@ -186,79 +214,6 @@
           <img alt="Berwick two-storey new home build by Apollo Builders — Melbourne South-East" width="1013" height="670" sizes="100vw" fetchpriority="high" decoding="async" src="/images/apollo/Berwick-New-Build-5-e1762576152191.jpg">
         </picture>
         <div id="root"></div>
-        <script>
-            window.addEventListener("load", function () {
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
-                api_host: "https://ap.emergent.sh",
-                person_profiles: "identified_only",
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-            });
-        </script>
     </body>
 </html>
 

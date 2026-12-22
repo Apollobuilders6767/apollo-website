@@ -10,7 +10,7 @@ const solutions = [
     title: "Rear Extensions",
     subtitle: "Creating more usable living space",
     heading: "Rear House Extensions",
-    image: "/images/extension-solutions/rear-extensions.png",
+    image: "/images/apollo/bentleigh-east-new-2-1.jpg",
     paragraphs: [
       "Rear extensions are a popular way to increase the usable living area of a property.",
       "A rear extension can create space for a larger kitchen, dining area, family room or connection to an outdoor entertaining area.",
@@ -22,7 +22,7 @@ const solutions = [
     title: "Building Up",
     subtitle: "Making the most of available space",
     heading: "Second Storey Extensions",
-    image: "/images/extension-solutions/second-storey.png",
+    image: "/images/apollo/Berwick-New-Build-5-e1762576152191.jpg",
     paragraphs: [
       "Where the available ground-floor space is limited, building upwards can provide another solution.",
       "A second-storey extension can potentially create additional bedrooms, bathrooms, living areas or private spaces without consuming as much backyard area.",
@@ -35,7 +35,7 @@ const solutions = [
     title: "Combined Projects",
     subtitle: "Extensions and renovations together",
     heading: "Extensions and Renovations Together",
-    image: "/images/extension-solutions/combined-projects.png",
+    image: "/images/apollo/endevour-hills-after-1-1024x686.jpg",
     paragraphs: [
       "Many homeowners don't simply need more space.",
       "They need the existing home to work better.",
@@ -49,7 +49,7 @@ const solutions = [
     title: "Old Meets New",
     subtitle: "Connecting the original home and new space",
     heading: "Designing an Extension That Feels Like Part of Your Home",
-    image: "/images/extension-solutions/old-meets-new.png",
+    image: "/images/apollo/bentleigh-east-new-4-1.jpg",
     paragraphs: [
       "One of the biggest challenges with an extension is making the new space feel connected to the original home.",
       "The finished result should ideally feel intentional.",
@@ -62,7 +62,7 @@ const solutions = [
     title: "Indoor-Outdoor Living",
     subtitle: "Connecting indoor and alfresco spaces",
     heading: "Indoor-Outdoor Extensions",
-    image: "/images/extension-solutions/indoor-outdoor.png",
+    image: "/images/apollo/endevour-hills-after-3.jpg",
     paragraphs: [
       "An extension can also completely change how a family uses its backyard.",
       "Large openings between kitchens, dining areas and alfresco spaces can create a stronger connection between inside and outside.",
@@ -98,7 +98,7 @@ function SolutionCard({
             {!imageFailed ? (
               <OptimizedImage
                 src={solution.image}
-                alt={`${solution.title} architectural design concept`}
+                alt={`${solution.title} — Apollo Builders project photo`}
                 loading="lazy"
                 decoding="async"
                 onError={() => setImageFailed(true)}

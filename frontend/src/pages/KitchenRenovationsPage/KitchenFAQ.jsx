@@ -1,5 +1,4 @@
 
-import { Link } from "react-router-dom";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
@@ -55,8 +54,7 @@ export default function KitchenFAQ({ data, faqs = [] }) {
             {/* Original description */}
             <p className="mx-auto mt-6 max-w-[750px] text-[15px] leading-[1.85] text-[#536170] sm:text-[16px]">
               Straight answers to the questions we hear most often
-              from Melbourne south-east homeowners planning a{" "}
-              {data.h1.toLowerCase()} project.
+              from Melbourne south-east homeowners planning a kitchen renovation.
             </p>
           </div>
         </Reveal>
@@ -120,8 +118,8 @@ export default function KitchenFAQ({ data, faqs = [] }) {
         {/* Original CTA */}
         <Reveal delay={0.1}>
           <div className="mt-9 flex justify-center">
-            <Link
-              to="/contact-us/"
+            <a
+              href="#quote-form"
               data-testid={`service-faq-cta-${data.slug}`}
               className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-lg border border-[#172A3A] bg-[#172A3A] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#30485B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A3E] sm:text-[13px]"
             >
@@ -132,7 +130,7 @@ export default function KitchenFAQ({ data, faqs = [] }) {
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-            </Link>
+            </a>
           </div>
         </Reveal>
 

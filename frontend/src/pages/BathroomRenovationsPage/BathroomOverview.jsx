@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 
 export default function BathroomOverview({ data }) {
   return (
-    <section className="relative overflow-hidden bg-[#F7F3EC] py-14 md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-[#F7F3EC] py-10 md:py-14 lg:py-16">
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6 md:px-10 lg:px-12">
 
         {/* Section heading */}

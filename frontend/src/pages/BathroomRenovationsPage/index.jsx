@@ -18,7 +18,6 @@ import BathroomSolutions from "./BathroomSolutions";
 import BathroomCost from "./BathroomCost";
 import BathroomWhyApollo from "./BathroomWhyApollo";
 import BathroomProjects from "./BathroomProjects";
-import BathroomServiceArea from "./BathroomServiceArea";
 import BathroomFAQ from "./BathroomFAQ";
 import BathroomCTA from "./BathroomCTA";
 import QuoteForm from "@/components/QuoteForm";
@@ -74,6 +73,8 @@ export default function BathroomRenovationsPage() {
 
       <BathroomHero data={data} />
 
+      <QuoteForm formName="bathroom-renovations" defaultProject="Bathroom" inline />
+
       <BathroomOverview data={data} />
 
       <BathroomSolutions data={data} />
@@ -84,12 +85,9 @@ export default function BathroomRenovationsPage() {
 
       <BathroomProjects related={related} />
 
-      <BathroomServiceArea data={data} />
-
       <BathroomFAQ data={data} faqs={faqs} />
 
       <BathroomCTA data={data} />
-      <QuoteForm formName="bathroom-renovations" defaultProject="Bathroom" />
     </div>
   );
 }

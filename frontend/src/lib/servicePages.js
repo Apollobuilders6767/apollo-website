@@ -9,20 +9,20 @@ export const servicePages = {
     slug: "new-home-builds",
     seoTitle: "New Home Builders Melbourne | Custom Home Builds | Apollo Builders",
     h1: "New Home Builds Melbourne",
-    tagline: "We build new homes across Melbourne's South-East.",
+    tagline: "Custom family homes for Melbourne homeowners, built across the south-east.",
     metaDescription:
-      "Build a custom new home in Melbourne with Apollo Builders. Fixed-price planning, quality workmanship and clear communication from start to finish.",
-    hero: "/images/apollo/drouin-new-build-9-1.jpg",
+      "Build a custom new home in Melbourne with Apollo Builders. Fixed-price quotes, quality workmanship and clear communication from start to finish.",
+    hero: "/images/apollo/Berwick-New-Build-5-e1762576152191.jpg",
     intro: {
-      heading: "Quality New Homes Builder Across Melbourne's South-East",
+      heading: "Custom new homes for Melbourne families",
       body: [
-        "Building a new home is one of the biggest investments you'll ever make. At Apollo Builders, we deliver New Home Builds across Melbourne that are carefully designed, expertly constructed, and managed from start to finish.",
-        "Whether you're planning a custom family home, a knockdown and rebuild, or a small residential development, our experienced team guides you through every stage of the process. From planning and permits through to construction and handover, we focus on quality workmanship, clear communication, and delivering your new home on time and on budget.",
+        "Building a new home is one of the biggest decisions a Melbourne household makes. Apollo Builders designs and constructs custom family homes across Melbourne's south-east, with one team managing the project from first conversation through to handover.",
+        "Whether you are building on a vacant block or replacing a tired house with a knockdown rebuild, we plan the home around how you live, the site you already have, and a fixed-price quote you can rely on before construction starts.",
       ],
     },
     collage: [
       { src: "/images/apollo/Berwick-New-Build-e1762574957206.jpg", alt: "Apollo Builders Berwick new home build exterior" },
-      { src: "/images/apollo/drouin-new-build-9.jpg", alt: "New Home Build Services in Melbourne South-East" },
+      { src: "/images/apollo/Berwick-New-build-1-2.jpg", alt: "Berwick new home interior by Apollo Builders" },
       { src: "/images/apollo/Clyde-new-build-1.jpg", alt: "New home build Clyde by Apollo Builders" },
     ],
     designSection: {
@@ -39,7 +39,7 @@ export const servicePages = {
     inclusions: [
       "Custom-designed family homes",
       "Knockdown and rebuild projects",
-      "Duplex and multi-unit developments",
+      "Homes planned around your block and lifestyle",
       "End-to-end project management",
     ],
     inclusionsOutro:
@@ -52,17 +52,17 @@ export const servicePages = {
           "Our New Home Builds include knockdown and rebuild projects that allow you to maximise your block while enjoying a brand-new, modern home. We handle demolition, planning approvals, and construction, ensuring your new home meets current standards while making the most of your land.",
           "This approach often delivers better long-term value than extensive renovations on older structures.",
         ],
-        image: "/images/apollo/Drouin-New-Build.jpg",
-        imageAlt: "Knockdown and rebuild specialists — Apollo Builders",
+        image: "/images/apollo/Clyde-new-build-1.jpg",
+        imageAlt: "Clyde custom new home by Apollo Builders",
       },
       {
-        heading: "Duplex And Multi-Unit New Home Builds",
+        heading: "A Custom Home Built Around Your Family",
         body: [
-          "Apollo Builders also delivers New Home Builds for duplexes and multi-unit developments. Whether you're an owner-builder, investor, or developer, we provide practical building solutions that balance design, cost, and buildability.",
-          "Our team understands the additional planning, engineering, and coordination required for multi-dwelling projects and ensures all work complies with council requirements and building regulations.",
+          "Most Apollo new-home clients are Melbourne homeowners who want a house planned around their block, their household and the way they live day to day.",
+          "We work through layout, light, storage and outdoor connection with you, then lock the scope into a fixed-price quote so you know what is included before building starts.",
         ],
-        image: "/images/apollo/contemporary-villa-with-pool-garden-sleek-design-scaled.jpg",
-        imageAlt: "Contemporary duplex new home build with pool and garden",
+        image: "/images/apollo/Berwick-New-Build-5-e1762576152191.jpg",
+        imageAlt: "Berwick two-storey custom home by Apollo Builders",
       },
     ],
     fullyManagedHeading: "What's Included In An Apollo Builders New Home Build",
@@ -93,7 +93,7 @@ export const servicePages = {
     ],
     whyChooseOutro:
       "We build every home as if it were our own and treat your project with the care it deserves.",
-    relatedProjects: ["drouin-new-build", "berwick-new-build", "clyde-new-build"],
+    relatedProjects: ["berwick-new-build", "clyde-new-build"],
     finalCta: {
       heading: "Ready To Build Your New Home?",
       body: "Speak with Apollo Builders today for expert advice and a free personalised quote.",
@@ -215,9 +215,9 @@ export const servicePages = {
     slug: "kitchen-renovations",
     seoTitle: "Kitchen Renovations Melbourne | Kitchen Builders | Apollo Builders",
     h1: "Kitchen Renovations Melbourne",
-    tagline: "Renovating kitchens across Melbourne's South-East.",
+    tagline: "Fixed-price quotes for kitchen renovations across Melbourne's South-East.",
     metaDescription:
-      "Professional kitchen renovations in Melbourne by Apollo Builders. Custom cabinetry, open-plan redesigns and full kitchen rebuilds.",
+      "Kitchen renovations in Melbourne by Apollo Builders. Fixed-price quotes, custom cabinetry, open-plan redesigns and full kitchen rebuilds.",
     hero: "/images/apollo/endevour-hills-after-3.jpg",
     intro: {
       heading: "Quality Kitchen Renovations Across Melbourne's South-East",
@@ -326,7 +326,7 @@ export const servicePages = {
     tagline: "Custom bathroom renovations designed and built by experienced Melbourne builders.",
     metaDescription:
       "Expert bathroom renovations in Melbourne by Apollo Builders. Complete design, waterproofing, plumbing and finishes delivered on time.",
-    hero: "/images/apollo/Bentleigh-East-5.png",
+    hero: "/images/apollo/endevour-hills-after-5.jpg",
     beforeAfter: {
       heading: "Before & After Bathroom Transformations",
       body: "See how Apollo Builders transforms outdated bathrooms into modern, functional and beautifully finished spaces. This Bentleigh bathroom renovation transformed a dated and underutilised space into a modern, light-filled bathroom featuring premium finishes, improved functionality and contemporary design. The renovation included updated tiling, a new vanity, frameless shower screen and modern fixtures to create a space that is both practical and visually appealing for everyday living.",
@@ -425,7 +425,7 @@ export const servicePages = {
     ],
     whyChooseOutro:
       "Every renovation is approached with the same level of care, professionalism and attention to detail, whether it's a simple bathroom update or a complete transformation.",
-    relatedProjects: ["bentleigh-east-renovation", "endeavour-hills-renovation", "altona-meadows-renovation"],
+    relatedProjects: ["bentleigh-east-renovation", "endeavour-hills-renovation"],
     serviceArea: {
       heading: "Bathroom Renovations Across Melbourne's South-East",
       body: "Apollo Builders provides bathroom renovation services throughout Melbourne's South-East, including Bentleigh, Brighton, Cheltenham, Hampton, Mentone, Mordialloc, Moorabbin and surrounding suburbs. Our local experience helps ensure a smooth renovation process and quality results tailored to your home.",

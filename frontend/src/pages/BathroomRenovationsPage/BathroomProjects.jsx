@@ -8,7 +8,7 @@ export default function BathroomProjects({ related = [] }) {
   if (!related.length) return null;
 
   return (
-    <section className="relative overflow-hidden bg-[#F7F3EC] py-14 sm:py-16 md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-[#F7F3EC] py-10 sm:py-12 md:py-14 lg:py-16">
       {/* Subtle background decoration */}
       <div
         aria-hidden="true"

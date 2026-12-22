@@ -1,7 +1,7 @@
 
-import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import QuoteAnchor from "@/components/QuoteAnchor";
 
 export default function HouseExtensionsCTA() {
   return (
@@ -71,12 +71,11 @@ export default function HouseExtensionsCTA() {
 
           {/* Contact CTA */}
           <div className="mt-9 flex justify-center">
-            <Link
-              to="/contact-us/"
+            <QuoteAnchor
               className="group inline-flex w-full max-w-[480px] items-center justify-center gap-3 rounded-lg border border-[#C8A75E] bg-[#C8A75E] px-6 py-4 text-center text-[12px] font-semibold leading-[1.5] text-[#172A3A] shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E0BF7D] hover:bg-[#E0BF7D] hover:shadow-[0_14px_30px_rgba(0,0,0,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0BF7D] sm:w-auto sm:text-[14px]"
             >
               <span>
-                Discuss Your Extension
+                Get a fixed-price quote
               </span>
 
               <ArrowUpRight
@@ -84,7 +83,7 @@ export default function HouseExtensionsCTA() {
                 strokeWidth={1.7}
                 aria-hidden="true"
               />
-            </Link>
+            </QuoteAnchor>
           </div>
 
         </Reveal>

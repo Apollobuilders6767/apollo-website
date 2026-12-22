@@ -14,42 +14,42 @@ const solutions = [
     title: "Renovate Instead of Moving",
     subtitle: "Benefits of improving your existing home",
     heading: "Renovate Your Existing Home Instead of Moving",
-    image: "/images/renovation-solutions/renovate-instead-of-moving.png",
+    image: "/images/apollo/melbourne-home-renovation-bentleigh-east.jpg",
   },
   {
     id: "lifestyle-renovations",
     title: "Lifestyle Renovations",
     subtitle: "Spaces designed around everyday living",
     heading: "Melbourne Home Renovations Designed Around Your Lifestyle",
-    image: "/images/renovation-solutions/lifestyle-renovations.png",
+    image: "/images/apollo/bentleigh-east-new-2-1.jpg",
   },
   {
     id: "kitchen-renovations",
     title: "Kitchen Renovations",
     subtitle: "Layout, storage, lighting and functionality",
     heading: "Kitchen Renovations",
-    image: "/images/renovation-solutions/kitchen-renovations.png",
+    image: "/images/apollo/endevour-hills-after-4.jpg",
   },
   {
     id: "bathroom-renovations",
     title: "Bathroom Renovations",
     subtitle: "Modern finishes and practical layouts",
     heading: "Bathroom Renovations",
-    image: "/images/renovation-solutions/bathroom-renovations.png",
+    image: "/images/apollo/endevour-hills-after-5.jpg",
   },
   {
     id: "open-plan-living",
     title: "Open-Plan Living",
     subtitle: "Connecting kitchen, dining and living areas",
     heading: "Open-Plan Home Renovations",
-    image: "/images/renovation-solutions/open-plan-living.png",
+    image: "/images/apollo/bentleigh-east-new-1-1-1024x627.jpg",
   },
   {
     id: "indoor-outdoor-living",
     title: "Indoor-Outdoor Living",
     subtitle: "Connecting interiors with alfresco spaces",
     heading: "Indoor-Outdoor Living",
-    image: "/images/renovation-solutions/indoor-outdoor-living.png",
+    image: "/images/apollo/endevour-hills-after-1-1024x686.jpg",
   },
 ];
 
@@ -325,7 +325,7 @@ function SolutionCard({
           <div className="relative h-[130px] w-full shrink-0 overflow-hidden bg-[color:var(--cream)] sm:h-[145px] lg:h-[140px]">
             <OptimizedImage
               src={solution.image}
-              alt={`${solution.title} architectural design concept`}
+              alt={`${solution.title} — Apollo Builders project photo`}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"

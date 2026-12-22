@@ -8,51 +8,6 @@ import {
 import { Reveal } from "@/components/Reveal";
 import OptimizedImage from "@/components/OptimizedImage";
 
-/* -----------------------------------------
-   Gallery descriptions
-   Conceptual descriptions, not verified
-   project-specific construction details
------------------------------------------ */
-
-const GALLERY_CONTENT = [
-  {
-    intro:
-      "Explore this kitchen renovation in Endeavour Hills and discover how thoughtful design can bring together everyday functionality, comfortable living and a refined contemporary style.",
-    bullets: [
-      "Practical kitchen layouts designed around daily routines.",
-      "Considered cabinetry and storage solutions.",
-      "A balanced approach to finishes, materials and functionality.",
-      "Design inspiration for a welcoming family kitchen.",
-    ],
-    outro:
-      "Discover ideas for creating a kitchen that feels connected to the way you live, cook and entertain.",
-  },
-  {
-    intro:
-      "Take a closer look at this kitchen renovation in Berwick, with inspiration for creating a welcoming, efficient and contemporary kitchen environment.",
-    bullets: [
-      "Clean and practical kitchen design inspiration.",
-      "Smart use of available kitchen space.",
-      "Cabinetry and finishes that complement the surrounding home.",
-      "A focus on comfort, accessibility and everyday usability.",
-    ],
-    outro:
-      "Explore how a considered renovation approach can help create a kitchen that is both functional and visually appealing.",
-  },
-  {
-    intro:
-      "Explore this kitchen renovation in Bentleigh East and find inspiration for combining contemporary styling with the practical needs of a modern household.",
-    bullets: [
-      "Bright and welcoming kitchen design ideas.",
-      "Thoughtful planning for preparation and cooking areas.",
-      "Storage and cabinetry inspiration for organised living.",
-      "A contemporary balance of form and function.",
-    ],
-    outro:
-      "A well-planned kitchen can become a comfortable and inviting part of everyday home life.",
-  },
-];
-
 function asParagraphs(value) {
   if (Array.isArray(value)) return value.filter(Boolean);
   return value ? [value] : [];
@@ -91,7 +46,6 @@ function KitchenCardImage({ src, alt, fallbackSrc }) {
             }
           }}
           sizes="(max-width: 640px) 50vw, 280px"
-          loading="lazy"
           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
@@ -272,51 +226,32 @@ function KitchenSolutionDetails({ item }) {
 
 function KitchenCardsGrid({
   items,
-  columns,
   activeId,
   onToggle,
 }) {
-  const rows = [];
+  const activeItem = items.find((item) => item.id === activeId);
 
-  for (let start = 0; start < items.length; start += columns) {
-    const rowItems = items.slice(start, start + columns);
-
-    const activeItem = rowItems.find(
-      (item) => item.id === activeId
-    );
-
-    rows.push(
-      <div key={start} className="min-w-0">
-        <div
-          className={`grid items-stretch gap-2.5 sm:gap-3 ${
-            columns === 4
-              ? "grid-cols-4"
-              : columns === 3
-                ? "grid-cols-3"
-                : "grid-cols-2"
-          }`}
-        >
-          {rowItems.map((item, index) => (
-            <KitchenSolutionCard
-              key={item.id}
-              item={item}
-              index={start + index}
-              active={activeId === item.id}
-              onClick={() => onToggle(item.id)}
-            />
-          ))}
-        </div>
-
-        {activeItem && (
-          <div className="mt-3">
-            <KitchenSolutionDetails item={activeItem} />
-          </div>
-        )}
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-2 items-stretch gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+        {items.map((item, index) => (
+          <KitchenSolutionCard
+            key={item.id}
+            item={item}
+            index={index}
+            active={activeId === item.id}
+            onClick={() => onToggle(item.id)}
+          />
+        ))}
       </div>
-    );
-  }
 
-  return <div className="flex flex-col gap-3">{rows}</div>;
+      {activeItem && (
+        <div className="mt-3">
+          <KitchenSolutionDetails item={activeItem} />
+        </div>
+      )}
+    </div>
+  );
 }
 
 /* -----------------------------------------
@@ -346,25 +281,6 @@ export default function KitchenSolutions({
       fallbackImage: item.image,
     });
   };
-
-  /* Gallery cards with new descriptions */
-  if (data.collage?.length) {
-    data.collage.forEach((image, index) => {
-      const content = GALLERY_CONTENT[index];
-
-      addItem({
-        id: `gallery-${index}`,
-        eyebrow: "Kitchen Gallery",
-        heading: image.alt || `Kitchen Image ${index + 1}`,
-        image: image.src,
-        imageAlt: image.alt,
-        isGallery: true,
-        paragraphs: content ? [content.intro] : [],
-        bullets: content?.bullets || [],
-        bodyAfter: content ? [content.outro] : [],
-      });
-    });
-  }
 
   /* Original design content */
   if (data.designSection) {
@@ -452,31 +368,9 @@ export default function KitchenSolutions({
           </div>
         </Reveal>
 
-        {/* Desktop */}
-        <div className="mt-6 hidden lg:block">
+        <div className="mt-6">
           <KitchenCardsGrid
             items={items}
-            columns={4}
-            activeId={activeId}
-            onToggle={toggleCard}
-          />
-        </div>
-
-        {/* Tablet */}
-        <div className="mt-6 hidden sm:block lg:hidden">
-          <KitchenCardsGrid
-            items={items}
-            columns={3}
-            activeId={activeId}
-            onToggle={toggleCard}
-          />
-        </div>
-
-        {/* Mobile */}
-        <div className="mt-6 block sm:hidden">
-          <KitchenCardsGrid
-            items={items}
-            columns={2}
             activeId={activeId}
             onToggle={toggleCard}
           />

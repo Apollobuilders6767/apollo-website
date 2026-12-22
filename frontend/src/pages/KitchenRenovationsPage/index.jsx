@@ -64,6 +64,8 @@ export default function KitchenRenovationsPage() {
 
       <KitchenHero data={data} />
 
+      <QuoteForm formName="kitchen-renovations" defaultProject="Kitchen" inline />
+
       <KitchenOverview data={data} />
 
       <KitchenSolutions data={data} />
@@ -77,7 +79,6 @@ export default function KitchenRenovationsPage() {
       <KitchenFAQ data={data} faqs={faqs} />
 
       <KitchenCTA data={data} />
-      <QuoteForm formName="kitchen-renovations" defaultProject="Kitchen" />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import WhyChooseApollo from "./WhyChooseApollo";
 import RelatedBuildingServices from "./RelatedBuildingServices";
 import HomeRenovationsFAQ from "./HomeRenovationsFAQ";
 import HomeRenovationsCTA from "./HomeRenovationsCTA";
+import QuoteForm from "@/components/QuoteForm";
 
 import SEO, {
   breadcrumbSchema,
@@ -122,10 +123,10 @@ export default function HomeRenovationsMelbourne() {
   const areas = [
     "Bentleigh East",
     "Endeavour Hills",
-    "Altona Meadows",
     "Berwick",
     "Clyde",
-    "Drouin",
+    "Bentleigh",
+    "Cheltenham",
   ];
 
   // Why Choose Apollo Builders
@@ -144,13 +145,19 @@ export default function HomeRenovationsMelbourne() {
       {/* SEO Metadata and Structured Data */}
       <SEO
         title="Home Renovations Melbourne | Apollo Builders"
-        description="Transform your Melbourne home with Apollo Builders. We deliver complete home renovations, thoughtful design, quality construction and tailored renovation solutions."
+        description="Home renovations in Melbourne with Apollo Builders. Fixed-price quotes for whole-home renovations, kitchens, bathrooms and layout changes across the south-east."
         path={canonical}
         jsonLd={jsonLd}
       />
 
       {/* Section 01: Hero */}
       <HomeRenovationsHero />
+
+      <QuoteForm
+        formName="home-renovations-melbourne"
+        defaultProject="Renovation"
+        inline
+      />
 
       {/* Section 02: Complete Home Renovations */}
       <HomeRenovationsIntro
