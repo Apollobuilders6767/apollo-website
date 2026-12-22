@@ -80,59 +80,64 @@ function Hero() {
   return (
     <section
       data-testid="hero-section"
-      className="relative w-full overflow-hidden h-[62vh] sm:h-[58vh] md:h-[60vh] lg:h-[62vh] min-h-[420px] max-h-[640px] text-[color:var(--paper)]"
+      className="relative w-full overflow-hidden text-[color:var(--ink)]"
       aria-labelledby="hero-heading"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,15,26,0.58)_0%,rgba(10,15,26,0.42)_38%,rgba(10,15,26,0.88)_100%)]" />
+      {/* Photo region: the static hero image sits behind this transparent spacer. */}
+      <div className="h-[38vh] min-h-[220px] max-h-[320px] md:hidden" aria-hidden="true" />
 
-      <div className="relative z-10 h-full mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 flex flex-col justify-end pb-10 md:pb-14 pt-8">
-        <div
-          className="tracking-eyebrow text-[color:var(--gold)]"
-          data-testid="hero-eyebrow"
-        >
-          Melbourne South-East builders
-        </div>
-
-        <h1
-          id="hero-heading"
-          data-testid="hero-heading"
-          className="font-display text-[color:var(--paper)] mt-3 md:mt-4 font-normal text-[34px] sm:text-[46px] md:text-[58px] lg:text-[68px] leading-[1.02] tracking-[-0.03em] max-w-[18ch]"
-        >
-          <span className="block">Custom Home Builders</span>
-          <span className="block">in Melbourne South&#8209;East.</span>
-        </h1>
-
-        <div className="mt-5 md:mt-6 flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-8">
-          <p
-            className="max-w-md text-[color:var(--paper)]/92 text-[14px] md:text-[16px] leading-[1.6]"
-            data-testid="hero-sub"
+      <div className="relative z-10 md:grid md:grid-cols-2 md:min-h-[560px] lg:min-h-[600px]">
+        <div className="bg-[color:var(--cream)] px-6 md:px-10 lg:px-14 py-10 md:py-16 flex flex-col justify-center">
+          <div
+            className="tracking-eyebrow text-[color:var(--gold-dark)]"
+            data-testid="hero-eyebrow"
           >
-            Quality renovations and custom homes across Melbourne&rsquo;s
-            South-East, delivered with fixed-price quotes and clear
-            communication.
-          </p>
+            Melbourne South-East builders
+          </div>
 
-          <div className="flex flex-wrap items-center gap-3 md:gap-4">
-            <Link
-              to="/contact-us/"
-              data-testid="hero-cta"
-              className="btn-gold"
-            >
-              Get a Free Quote
-              <ArrowUpRight
-                className="h-4 w-4"
-                strokeWidth={1.5}
-              />
-            </Link>
+          <h1
+            id="hero-heading"
+            data-testid="hero-heading"
+            className="font-display text-[color:var(--ink-black)] mt-3 md:mt-4 font-normal text-[34px] sm:text-[46px] md:text-[52px] lg:text-[60px] leading-[1.02] tracking-[-0.03em] max-w-[18ch]"
+          >
+            <span className="block">Custom Home Builders</span>
+            <span className="block">in Melbourne South&#8209;East.</span>
+          </h1>
 
-            <a
-              href={`tel:${brand.phoneRaw}`}
-              className="inline-flex items-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--paper)] border border-[color:var(--paper)]/35 hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-colors"
+          <div className="mt-5 md:mt-6 flex flex-col gap-5 md:gap-8">
+            <p
+              className="max-w-md text-[color:var(--ink-soft)] text-[14px] md:text-[16px] leading-[1.6]"
+              data-testid="hero-sub"
             >
-              {`Call ${brand.phone}`}
-            </a>
+              Quality renovations and custom homes across Melbourne&rsquo;s
+              South-East, delivered with fixed-price quotes and clear
+              communication.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 md:gap-4">
+              <Link
+                to="/contact-us/"
+                data-testid="hero-cta"
+                className="btn-gold"
+              >
+                Get a Free Quote
+                <ArrowUpRight
+                  className="h-4 w-4"
+                  strokeWidth={1.5}
+                />
+              </Link>
+
+              <a
+                href={`tel:${brand.phoneRaw}`}
+                className="inline-flex items-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--ink-black)] border border-[color:var(--ink-black)]/35 hover:border-[color:var(--gold)] hover:text-[color:var(--gold-dark)] transition-colors"
+              >
+                {`Call ${brand.phone}`}
+              </a>
+            </div>
           </div>
         </div>
+
+        <div className="hidden md:block min-h-[560px] lg:min-h-[600px]" aria-hidden="true" />
       </div>
     </section>
   );
@@ -177,25 +182,25 @@ function Services() {
   return (
     <section
       data-testid="services-tiles"
-      className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-14 md:py-20"
+      className="bg-[color:var(--ivory)] text-[color:var(--ink)] py-14 md:py-20 border-y border-[color:var(--hair)]"
       aria-labelledby="services-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-10">
           <div>
-            <div className="tracking-eyebrow text-[color:var(--gold)]">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Services
             </div>
             <h2
               id="services-heading"
-              className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] mt-3 max-w-[16ch]"
+              className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] mt-3 max-w-[16ch] text-[color:var(--ink-black)]"
             >
               Four ways we build with you.
             </h2>
           </div>
           <Link
             to="/services/"
-            className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--gold)] link-under"
+            className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
           >
             All services
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -208,7 +213,7 @@ function Services() {
               <Link
                 to={service.to}
                 data-testid={`service-tile-${service.to.replace(/\//g, "")}`}
-                className="group block bg-[color:var(--navy)] overflow-hidden"
+                className="group block bg-[color:var(--paper)] overflow-hidden border border-[color:var(--hair)]"
               >
                 <div className="frame aspect-[16/10]">
                   <OptimizedImage
@@ -219,15 +224,15 @@ function Services() {
                 </div>
                 <div className="p-5 md:p-6">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-[22px] md:text-[26px] leading-[1.15] tracking-[-0.02em]">
+                    <h3 className="font-display text-[22px] md:text-[26px] leading-[1.15] tracking-[-0.02em] text-[color:var(--ink-black)]">
                       {service.title}
                     </h3>
                     <ArrowUpRight
-                      className="h-4 w-4 mt-1 text-[color:var(--gold)] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="h-4 w-4 mt-1 text-[color:var(--gold-dark)] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.5}
                     />
                   </div>
-                  <p className="mt-3 text-[14px] md:text-[15px] leading-[1.6] text-[color:var(--paper)]/78">
+                  <p className="mt-3 text-[14px] md:text-[15px] leading-[1.6] text-[color:var(--ink-soft)]">
                     {service.body}
                   </p>
                 </div>
@@ -523,10 +528,10 @@ function CTA() {
   return (
     <section
       data-testid="final-cta"
-      className="relative bg-[color:var(--ink-black)] text-[color:var(--paper)] overflow-hidden py-16 md:py-20"
+      className="relative bg-[color:var(--sand)] text-[color:var(--ink)] overflow-hidden py-16 md:py-20 border-t border-[color:var(--hair)]"
       aria-labelledby="cta-heading"
     >
-      <div className="absolute inset-0 opacity-[0.22]" aria-hidden="true">
+      <div className="absolute inset-0 opacity-[0.18]" aria-hidden="true">
         <OptimizedImage
           src="/images/apollo/Drouin-New-Build-10.jpg"
           alt=""
@@ -535,16 +540,16 @@ function CTA() {
         />
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0F1A] via-[#0A0F1A]/88 to-[#0A0F1A]/70" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(228,220,202,0.96)_0%,rgba(228,220,202,0.9)_55%,rgba(235,228,214,0.82)_100%)]" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
         <div>
-          <div className="tracking-eyebrow text-[color:var(--gold)]">
+          <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
             Enquire
           </div>
           <h2
             id="cta-heading"
-            className="font-display text-[32px] md:text-[48px] leading-[1.02] tracking-[-0.03em] font-normal mt-3 max-w-[16ch]"
+            className="font-display text-[32px] md:text-[48px] leading-[1.02] tracking-[-0.03em] font-normal mt-3 max-w-[16ch] text-[color:var(--ink-black)]"
           >
             Ready to start your renovation or new build?
           </h2>
@@ -564,7 +569,7 @@ function CTA() {
           </Link>
           <a
             href={`tel:${brand.phoneRaw}`}
-            className="inline-flex items-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--paper)] border border-[color:var(--paper)]/35 hover:border-[color:var(--gold)] hover:text-[color:var(--gold)] transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--ink-black)] border border-[color:var(--ink-black)]/35 hover:border-[color:var(--gold)] hover:text-[color:var(--gold-dark)] transition-colors"
           >
             {`Call ${brand.phone}`}
           </a>

@@ -41,7 +41,7 @@ export default function KitchenHero({ data }) {
             </span>
           </div>
 
-          <h1 className="mt-5 max-w-[720px] font-display text-[42px] leading-[1.04] tracking-[-0.035em] text-[#172A3A] sm:text-[52px] md:text-[64px] lg:text-[70px] xl:text-[76px]">
+          <h1 className="mt-5 max-w-[720px] font-display text-[42px] leading-[1.04] tracking-[-0.035em] text-[color:var(--ink-black)] sm:text-[52px] md:text-[64px] lg:text-[70px] xl:text-[76px]">
             {data.h1}
           </h1>
 

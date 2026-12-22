@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 
 export default function NewHomeBuildersCTA() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#172A3A] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative isolate overflow-hidden bg-[color:var(--cream)] py-16 text-[color:var(--ink)] sm:py-20 lg:py-24">
       {/* Decorative background elements */}
       <div
         aria-hidden="true"
@@ -16,7 +16,7 @@ export default function NewHomeBuildersCTA() {
           className="absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #FFFFFF 1px, transparent 1px), linear-gradient(to bottom, #FFFFFF 1px, transparent 1px)",
+              "linear-gradient(to right, #C8BFA9 1px, transparent 1px), linear-gradient(to bottom, #C8BFA9 1px, transparent 1px)",
             backgroundSize: "80px 80px",
           }}
         />
@@ -27,7 +27,7 @@ export default function NewHomeBuildersCTA() {
         <div className="absolute -bottom-40 -left-32 h-[360px] w-[360px] rounded-full bg-[#C8A75E]/5 blur-[100px]" />
 
         {/* Decorative border */}
-        <div className="absolute inset-5 border border-white/[0.06] sm:inset-8" />
+        <div className="absolute inset-5 border border-[color:var(--hair)] sm:inset-8" />
       </div>
 
       {/* Main content */}
@@ -40,7 +40,7 @@ export default function NewHomeBuildersCTA() {
               className="h-px w-8 bg-[#C8A75E]"
             />
 
-            <span className="tracking-eyebrow text-[#D4AD70]">
+            <span className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Start Your New Home
             </span>
 
@@ -51,7 +51,7 @@ export default function NewHomeBuildersCTA() {
           </div>
 
           {/* Original heading */}
-          <h2 className="mx-auto max-w-[900px] font-display text-[36px] leading-[1.08] tracking-[-0.025em] text-white sm:text-[44px] md:text-[54px] lg:text-[60px]">
+          <h2 className="mx-auto max-w-[900px] font-display text-[36px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[44px] md:text-[54px] lg:text-[60px]">
             Start Your New Home Project
           </h2>
 
@@ -62,7 +62,7 @@ export default function NewHomeBuildersCTA() {
           />
 
           {/* Original paragraph */}
-          <p className="mx-auto mt-7 max-w-[760px] text-[15px] leading-[1.85] text-white/80 sm:text-[16px] md:text-[17px]">
+          <p className="mx-auto mt-7 max-w-[760px] text-[15px] leading-[1.85] text-[color:var(--ink-soft)] sm:text-[16px] md:text-[17px]">
             If you&apos;re planning a new home in Melbourne,
             speak with Apollo Builders about your site, your
             requirements and the type of home you want to create.
@@ -72,7 +72,7 @@ export default function NewHomeBuildersCTA() {
           <div className="mt-9 flex justify-center">
             <Link
               to="/contact-us/"
-              className="group inline-flex w-full max-w-[480px] items-center justify-center gap-3 rounded-lg border border-[#C8A75E] bg-[#C8A75E] px-6 py-4 text-center text-[12px] font-semibold leading-[1.5] text-[#172A3A] shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E0BF7D] hover:bg-[#E0BF7D] hover:shadow-[0_14px_30px_rgba(0,0,0,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0BF7D] sm:w-auto sm:text-[14px]"
+              className="group inline-flex w-full max-w-[480px] items-center justify-center gap-3 rounded-lg border border-[#C8A75E] bg-[#C8A75E] px-6 py-4 text-center text-[12px] font-semibold leading-[1.5] text-[color:var(--ink-black)] shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E0BF7D] hover:bg-[#E0BF7D] hover:shadow-[0_14px_30px_rgba(0,0,0,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0BF7D] sm:w-auto sm:text-[14px]"
             >
               <span>
                 Start Your New Home Project

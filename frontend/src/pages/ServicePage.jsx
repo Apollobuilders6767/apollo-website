@@ -260,7 +260,7 @@ export default function ServicePage() {
 
       {/* Focus blocks */}
       {data.focusBlocks?.length ? (
-        <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32">
+        <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32">
           <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 space-y-24 md:space-y-32">
             {data.focusBlocks.map((f, i) => {
               const flip = i % 2 === 1;
@@ -270,21 +270,21 @@ export default function ServicePage() {
                   className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
                 >
                   <Reveal className={`lg:col-span-6 ${flip ? "lg:order-2" : ""}`}>
-                    <div className="tracking-eyebrow text-[color:var(--gold)] mb-4">
+                    <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-4">
                       Specialisation
                     </div>
                     <h3 className="font-display text-[28px] md:text-[42px] leading-[1.05] tracking-[-0.02em]">
                       {f.heading}
                     </h3>
                     {f.body?.map((p, k) => (
-                      <p key={k} className="mt-6 text-[color:var(--paper)]/85 text-[16px] leading-[1.7]">
+                      <p key={k} className="mt-6 text-[color:var(--ink-soft)] text-[16px] leading-[1.7]">
                         {p}
                       </p>
                     ))}
                     {f.bullets?.length ? (
                       <ul className="mt-6 space-y-3">
                         {f.bullets.map((b) => (
-                          <li key={b} className="flex items-start gap-3 text-[color:var(--paper)]/90 text-[15px]">
+                          <li key={b} className="flex items-start gap-3 text-[color:var(--ink)] text-[15px]">
                             <CheckCircle2 className="h-4 w-4 mt-1 text-[color:var(--gold)] shrink-0" strokeWidth={1.75} />
                             {b}
                           </li>
@@ -292,7 +292,7 @@ export default function ServicePage() {
                       </ul>
                     ) : null}
                     {f.bodyAfter?.map((p, k) => (
-                      <p key={k} className="mt-6 text-[color:var(--paper)]/85 text-[16px] leading-[1.7]">
+                      <p key={k} className="mt-6 text-[color:var(--ink-soft)] text-[16px] leading-[1.7]">
                         {p}
                       </p>
                     ))}
@@ -380,10 +380,10 @@ export default function ServicePage() {
 
       {/* Compliance quote (bathroom) */}
       {data.complianceSection && (
-        <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32">
+        <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32">
           <div className="mx-auto max-w-[1000px] px-6 md:px-10 lg:px-14">
             <Reveal>
-              <div className="inline-flex items-center gap-3 tracking-eyebrow text-[color:var(--gold)]">
+              <div className="inline-flex items-center gap-3 tracking-eyebrow text-[color:var(--gold-dark)]">
                 <Shield className="h-4 w-4" strokeWidth={1.75} />
                 Compliance
               </div>
@@ -391,12 +391,12 @@ export default function ServicePage() {
                 {data.complianceSection.heading}
               </h2>
               {data.complianceSection.body.map((p, i) => (
-                <p key={i} className="mt-6 text-[color:var(--paper)]/85 text-[16px] md:text-[17px] leading-[1.7]">
+                <p key={i} className="mt-6 text-[color:var(--ink-soft)] text-[16px] md:text-[17px] leading-[1.7]">
                   {p}
                 </p>
               ))}
               {data.complianceSection.quote && (
-                <blockquote className="mt-10 pl-6 border-l-2 border-[color:var(--gold)] font-display text-[22px] md:text-[28px] leading-[1.35] tracking-[-0.01em] text-[color:var(--paper)]">
+                <blockquote className="mt-10 pl-6 border-l-2 border-[color:var(--gold)] font-display text-[22px] md:text-[28px] leading-[1.35] tracking-[-0.01em] text-[color:var(--ink)]">
                   {data.complianceSection.quote}
                 </blockquote>
               )}
@@ -547,30 +547,30 @@ export default function ServicePage() {
       ) : null}
 
       {/* Final CTA */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-14 text-center">
           <Reveal>
             <h2 className="font-display text-[36px] md:text-[60px] leading-[1.02] tracking-[-0.03em] max-w-[20ch] mx-auto">
               {data.finalCta.heading}
             </h2>
-            <p className="mt-8 max-w-2xl mx-auto text-[color:var(--paper)]/85 text-[16px] md:text-[17px] leading-[1.7]">
+            <p className="mt-8 max-w-2xl mx-auto text-[color:var(--ink-soft)] text-[16px] md:text-[17px] leading-[1.7]">
               {data.finalCta.body}
             </p>
             <div className="mt-12 flex flex-wrap justify-center gap-4">
               <QuoteAnchor testId={`service-final-cta-${data.slug}`} className="btn-gold">
                 Get a fixed-price quote <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </QuoteAnchor>
-              <Link to="/our-projects/" className="btn-ghost-light">
+              <Link to="/our-projects/" className="btn-ghost">
                 View Our Projects
               </Link>
             </div>
             {/* Local coverage — one subtle line linking to location pages. */}
-            <p className="mt-12 text-[13px] tracking-[0.14em] uppercase text-[color:var(--paper)]/50">
+            <p className="mt-12 text-[13px] tracking-[0.14em] uppercase text-[color:var(--ink-soft)]">
               Serving{" "}
               <Link
                 to="/builders-clayton/"
                 data-testid={`service-clayton-link-${data.slug}`}
-                className="text-[color:var(--gold)] hover:text-[color:var(--paper)] transition-colors"
+                className="text-[color:var(--gold)] hover:text-[color:var(--ink)] transition-colors"
               >
                 Clayton
               </Link>

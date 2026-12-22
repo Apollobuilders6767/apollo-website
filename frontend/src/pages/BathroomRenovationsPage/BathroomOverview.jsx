@@ -29,7 +29,7 @@ export default function BathroomOverview({ data }) {
             </div>
 
             {/* Main heading */}
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
               {data.intro.heading}
             </h2>
 
@@ -65,7 +65,7 @@ export default function BathroomOverview({ data }) {
                     Our Approach
                   </span>
 
-                  <span className="mt-1 block text-[14px] font-medium text-[#172A3A]">
+                  <span className="mt-1 block text-[14px] font-medium text-[color:var(--ink-black)]">
                     Thoughtfully Designed Bathrooms
                   </span>
                 </div>

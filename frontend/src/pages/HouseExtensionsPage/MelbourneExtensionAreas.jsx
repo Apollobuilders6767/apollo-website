@@ -31,7 +31,7 @@ export default function MelbourneExtensionAreas() {
               <span className="h-px w-7 bg-[#B78A3E]" />
             </div>
 
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
               House Extensions Across Melbourne
             </h2>
 
@@ -43,7 +43,7 @@ export default function MelbourneExtensionAreas() {
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left visual card */}
           <Reveal className="lg:col-span-5">
-            <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-[#263D50] bg-[#172A3A] p-7 shadow-[0_12px_35px_rgba(23,42,58,0.12)] sm:p-9">
+            <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-[color:var(--hair)] bg-[color:var(--sand)] p-7 shadow-[0_12px_35px_rgba(23,42,58,0.12)] sm:p-9">
               {/* Decorative circles */}
               <div
                 aria-hidden="true"
@@ -56,40 +56,40 @@ export default function MelbourneExtensionAreas() {
               />
 
               <div className="relative z-10">
-                <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-[#C5A05B]/40 bg-[#30485B]">
+                <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-xl border border-[#C5A05B]/40 bg-[color:var(--cream)]">
                   <MapPin
-                    className="h-6 w-6 text-[#E4BE7D]"
+                    className="h-6 w-6 text-[color:var(--gold-dark)]"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
                 </div>
 
-                <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D4AD70]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--gold-dark)]">
                   Our Service Area
                 </div>
 
-                <h3 className="mt-4 font-display text-[32px] leading-[1.1] text-white sm:text-[38px]">
+                <h3 className="mt-4 font-display text-[32px] leading-[1.1] text-[color:var(--ink-black)] sm:text-[38px]">
                   Melbourne&apos;s
-                  <span className="block text-[#E4BE7D]">
+                  <span className="block text-[color:var(--gold-dark)]">
                     South & South-East
                   </span>
                 </h3>
 
-                <p className="mt-5 max-w-[330px] text-[15px] leading-[1.8] text-[#D5DEE5]">
+                <p className="mt-5 max-w-[330px] text-[15px] leading-[1.8] text-[color:var(--ink-soft)]">
                   Apollo Builders focuses on Melbourne&apos;s
                   south and south-east.
                 </p>
               </div>
 
-              <div className="relative z-10 mt-10 border-t border-white/15 pt-6">
+              <div className="relative z-10 mt-10 border-t border-[color:var(--hair)] pt-6">
                 <div className="flex items-center gap-3">
                   <House
-                    className="h-5 w-5 text-[#D4AD70]"
+                    className="h-5 w-5 text-[color:var(--gold-dark)]"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
 
-                  <span className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#E2E8F0]">
+                  <span className="text-[12px] font-medium uppercase tracking-[0.1em] text-[color:var(--ink-soft)]">
                     Residential Building Projects
                   </span>
                 </div>
@@ -108,7 +108,7 @@ export default function MelbourneExtensionAreas() {
                 </span>
               </div>
 
-              <h3 className="font-display text-[27px] leading-[1.2] text-[#172A3A] sm:text-[32px]">
+              <h3 className="font-display text-[27px] leading-[1.2] text-[color:var(--ink-black)] sm:text-[32px]">
                 Building With Confidence Across Melbourne
               </h3>
 
@@ -149,7 +149,7 @@ export default function MelbourneExtensionAreas() {
                 <div className="border-t border-[#E9DDCC] pt-7">
                   <Link
                     to="/contact-us/"
-                    className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-lg bg-[#172A3A] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-[#30485B]"
+                    className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-lg bg-[color:var(--gold)] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-black)] transition-all duration-300 hover:bg-[color:var(--gold-soft)]"
                   >
                     Discuss Your Project
 

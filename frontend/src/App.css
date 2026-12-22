@@ -1,6 +1,6 @@
 /* Component-scoped styles kept minimal — most styling lives in index.css tokens & tailwind utilities */
 
 .App {
-    background: var(--off-white);
+    background: var(--paper);
     min-height: 100vh;
 }

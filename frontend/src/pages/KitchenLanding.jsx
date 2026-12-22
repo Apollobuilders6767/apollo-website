@@ -118,7 +118,7 @@ export default function KitchenLanding() {
       />
 
       {/* Hero */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] pt-20 md:pt-28 pb-24 md:pb-32 relative overflow-hidden">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] pt-20 md:pt-28 pb-24 md:pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-25" aria-hidden="true">
           <OptimizedImage
             src="/images/apollo/endevour-hills-after-4.jpg"
@@ -126,16 +126,16 @@ export default function KitchenLanding() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0F1A]/60 via-[#0A0F1A]/50 to-[#0A0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--cream)]/70 via-[color:var(--cream)]/82 to-[color:var(--cream)]" />
         <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-          <div className="inline-flex items-center gap-2 tracking-eyebrow text-[color:var(--gold)]">
+          <div className="inline-flex items-center gap-2 tracking-eyebrow text-[color:var(--gold-dark)]">
             <Award className="h-4 w-4" strokeWidth={1.75} />
             Master Builders Standard
           </div>
           <h1 className="font-display text-[44px] md:text-[68px] lg:text-[88px] leading-[0.94] tracking-[-0.03em] mt-6 max-w-[16ch]">
             <MaskLines lines={["Melbourne's bespoke", "kitchens."]} />
           </h1>
-          <p className="mt-10 max-w-2xl text-[color:var(--paper)]/85 text-[16px] md:text-[19px] leading-[1.7]">
+          <p className="mt-10 max-w-2xl text-[color:var(--ink-soft)] text-[16px] md:text-[19px] leading-[1.7]">
             We craft culinary masterpieces that blend high-performance
             functionality with timeless design — tailored exclusively for your
             Melbourne home.
@@ -144,9 +144,9 @@ export default function KitchenLanding() {
             <a href="#quote" className="btn-gold">
               Start Your Design Journey <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
             </a>
-            <a href="#gallery" className="btn-ghost-light">Explore Our Portfolio</a>
+            <a href="#gallery" className="btn-ghost">Explore Our Portfolio</a>
           </div>
-          <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/70">
+          <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)]">
             <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> Licensed Builder</li>
             <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> $20M Public Liability</li>
             <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> Fixed Price Guarantee</li>
@@ -228,18 +228,18 @@ export default function KitchenLanding() {
       </section>
 
       {/* Enquiry */}
-      <section id="quote" className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32">
+      <section id="quote" className="bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32">
         <div className="mx-auto max-w-[1000px] px-6 md:px-10 lg:px-14">
-          <div className="tracking-eyebrow text-[color:var(--gold)]">Contact Us</div>
+          <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Contact Us</div>
           <h2 className="font-display text-[32px] md:text-[52px] leading-[1.05] tracking-[-0.02em] mt-4 max-w-[18ch]">
             Let&rsquo;s craft your dream kitchen.
           </h2>
-          <p className="mt-6 max-w-xl text-[color:var(--paper)]/85 text-[16px] leading-[1.7]">
+          <p className="mt-6 max-w-xl text-[color:var(--ink-soft)] text-[16px] leading-[1.7]">
             Fill out the form below and our senior design team will contact you
             within 24 hours to schedule your complimentary on-site design consultation.
           </p>
 
-          <form onSubmit={submit} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 border-t border-[color:var(--paper)]/15 pt-8" data-testid="kitchen-form" noValidate>
+          <form onSubmit={submit} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 border-t border-[color:var(--hair)] pt-8" data-testid="kitchen-form" noValidate>
             <AttributionFields />
             <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
               <input tabIndex={-1} autoComplete="off" name="website" value={form.website} onChange={onChange} />
@@ -250,30 +250,30 @@ export default function KitchenLanding() {
               { name: "email", label: "Email *", type: "email", span: 2 },
             ].map((f) => (
               <label key={f.name} className={`block pt-4 ${f.span === 2 ? "md:col-span-2" : ""}`}>
-                <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">{f.label}</span>
+                <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">{f.label}</span>
                 <input
                   data-testid={`kitchen-${f.name}`}
                   type={f.type}
                   name={f.name}
                   value={form[f.name]}
                   onChange={onChange}
-                  className="field-flush-dark"
+                  className="field-flush"
                   required
                 />
               </label>
             ))}
             <label className="block pt-4 md:col-span-2">
-              <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">Tell us about your dream kitchen</span>
+              <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Tell us about your dream kitchen</span>
               <textarea
                 data-testid="kitchen-message"
                 name="message"
                 value={form.message}
                 onChange={onChange}
-                className="field-flush-dark min-h-[120px]"
+                className="field-flush min-h-[120px]"
               />
             </label>
             <div className="md:col-span-2 mt-8 flex flex-wrap items-center justify-between gap-4">
-              <p className="text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/60">
+              <p className="text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)]">
                 Your information is 100% confidential.
               </p>
               <button type="submit" disabled={busy} data-testid="kitchen-submit" className="btn-gold disabled:opacity-60">
@@ -282,13 +282,13 @@ export default function KitchenLanding() {
             </div>
           </form>
 
-          <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] text-[color:var(--paper)]/70">
+          <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] text-[color:var(--ink-soft)]">
             <span>Prefer to call?</span>
-            <a href={`tel:${brand.phoneRaw}`} className="link-under text-[color:var(--paper)]">
+            <a href={`tel:${brand.phoneRaw}`} className="link-under text-[color:var(--ink)]">
               {brand.phone}
             </a>
-            <span className="text-[color:var(--paper)]/40">·</span>
-            <a href={`mailto:${brand.email}`} className="link-under text-[color:var(--paper)]">
+            <span className="text-[color:var(--ink-soft)]">·</span>
+            <a href={`mailto:${brand.email}`} className="link-under text-[color:var(--ink)]">
               {brand.email}
             </a>
           </div>

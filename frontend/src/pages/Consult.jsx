@@ -165,16 +165,16 @@ export default function Consult() {
       </section>
 
       {/* Experience block */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <Reveal className="md:col-span-4">
-            <div className="tracking-eyebrow text-[color:var(--gold)]">Experience</div>
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Experience</div>
           </Reveal>
           <Reveal className="md:col-span-8" delay={0.05}>
             <h2 className="font-display text-[32px] md:text-[52px] leading-[1.05] tracking-[-0.02em]">
               Experience that prevents costly mistakes.
             </h2>
-            <p className="mt-6 text-[color:var(--paper)]/85 text-[16px] md:text-[18px] leading-[1.7] max-w-2xl">
+            <p className="mt-6 text-[color:var(--ink-soft)] text-[16px] md:text-[18px] leading-[1.7] max-w-2xl">
               We guide layouts, materials and design decisions so you don&rsquo;t
               end up living with compromises or regret. Our role is to handle
               the complexity behind the scenes — so you can simply walk into a

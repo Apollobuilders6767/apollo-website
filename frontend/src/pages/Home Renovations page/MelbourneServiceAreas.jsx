@@ -20,7 +20,7 @@ export default function MelbourneServiceAreas({ areas = [] }) {
               <span className="h-px w-7 bg-[#B78A3E]" />
             </div>
 
-            <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.025em] text-[#172A3A] sm:text-[38px] md:text-[44px] lg:text-[48px]">
+            <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[38px] md:text-[44px] lg:text-[48px]">
               Home Renovations Across Melbourne&apos;s South
               and South-East
             </h2>
@@ -60,7 +60,7 @@ export default function MelbourneServiceAreas({ areas = [] }) {
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <span className="text-[16px] font-medium text-[#172A3A] transition-colors duration-300 group-hover:text-[#A47B34] md:text-[17px]">
+                    <span className="text-[16px] font-medium text-[color:var(--ink-black)] transition-colors duration-300 group-hover:text-[#A47B34] md:text-[17px]">
                       {item}
                     </span>
                   </div>

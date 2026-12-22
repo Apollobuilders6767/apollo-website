@@ -100,7 +100,7 @@ function KitchenSolutionCard({
               {item.eyebrow}
             </span>
 
-            <h3 className="font-display text-[14px] leading-[1.2] text-[#172A3A] sm:text-[16px] lg:text-[18px]">
+            <h3 className="font-display text-[14px] leading-[1.2] text-[color:var(--ink-black)] sm:text-[16px] lg:text-[18px]">
               {item.heading}
             </h3>
           </div>
@@ -108,7 +108,7 @@ function KitchenSolutionCard({
           <span
             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:h-6 sm:w-6 ${
               active
-                ? "rotate-180 border-[#B78A3E] bg-[#B78A3E] text-white"
+                ? "rotate-180 border-[#B78A3E] bg-[#B78A3E] text-[color:var(--ink-black)]"
                 : "border-[#E6D8C4] text-[#536170]"
             }`}
           >
@@ -149,7 +149,7 @@ function KitchenSolutionDetails({ item }) {
             <span className="h-px w-5 bg-[#B78A3E]" />
           </div>
 
-          <h3 className="mx-auto max-w-[850px] font-display text-[23px] leading-[1.15] text-[#172A3A] sm:text-[29px] md:text-[34px]">
+          <h3 className="mx-auto max-w-[850px] font-display text-[23px] leading-[1.15] text-[color:var(--ink-black)] sm:text-[29px] md:text-[34px]">
             {item.heading}
           </h3>
 
@@ -360,7 +360,7 @@ export default function KitchenSolutions({
               <span className="h-px w-6 bg-[#B78A3E]" />
             </div>
 
-            <h2 className="font-display text-[27px] leading-[1.1] tracking-[-0.025em] text-[#172A3A] sm:text-[34px] md:text-[40px]">
+            <h2 className="font-display text-[27px] leading-[1.1] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[34px] md:text-[40px]">
               Explore Our Kitchen Renovation Solutions
             </h2>
 

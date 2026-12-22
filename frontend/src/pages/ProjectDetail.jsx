@@ -325,16 +325,16 @@ export default function ProjectDetail() {
       {hasCaseStudy && (
         <section
           data-testid={`project-process-${project.slug}`}
-          className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-20 md:py-28"
+          className="bg-[color:var(--cream)] text-[color:var(--ink)] py-20 md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
               <Reveal className="md:col-span-4">
-                <div className="tracking-eyebrow text-[color:var(--gold)]">Construction story</div>
+                <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Construction story</div>
                 <h2 className="mt-4 font-display text-[28px] md:text-[42px] leading-[1.05] tracking-[-0.02em]">
                   How we built {project.suburb}.
                 </h2>
-                <p className="mt-6 max-w-md text-[color:var(--paper)]/70 text-[15px] leading-[1.75]">
+                <p className="mt-6 max-w-md text-[color:var(--ink-soft)] text-[15px] leading-[1.75]">
                   Every Apollo Builders project follows the same disciplined
                   five-stage process — the same we apply on every
                   renovation and new build across Melbourne's south-east.
@@ -343,7 +343,7 @@ export default function ProjectDetail() {
               <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {projectProcess.map((stg) => (
                   <Reveal key={stg.step} delay={0.03}>
-                    <div className="border border-[color:var(--paper)]/15 p-6 h-full hover:border-[color:var(--gold)] transition-colors">
+                    <div className="border border-[color:var(--hair)] p-6 h-full hover:border-[color:var(--gold)] transition-colors">
                       <div className="flex items-center justify-between">
                         <span className="font-display text-[color:var(--gold)] text-[13px] tracking-[0.2em]">
                           {stg.step}
@@ -352,7 +352,7 @@ export default function ProjectDetail() {
                       <h4 className="mt-4 font-display text-[19px] md:text-[22px] tracking-[-0.01em]">
                         {stg.title}
                       </h4>
-                      <p className="mt-3 text-[color:var(--paper)]/75 text-[14px] leading-[1.65]">
+                      <p className="mt-3 text-[color:var(--ink-soft)] text-[14px] leading-[1.65]">
                         {stg.body}
                       </p>
                     </div>
@@ -535,7 +535,7 @@ export default function ProjectDetail() {
       )}
 
       {/* ═══ OTHER PROJECTS ═══ */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="flex items-end justify-between mb-12 gap-4 flex-wrap">
             <div>

@@ -39,7 +39,7 @@ export default function BathroomProjects({ related = [] }) {
             </div>
 
             {/* Original heading */}
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
               Related projects.
             </h2>
 
@@ -52,7 +52,7 @@ export default function BathroomProjects({ related = [] }) {
             {/* Original View All button */}
             <Link
               to="/our-projects/"
-              className="group inline-flex min-h-[46px] items-center justify-center gap-3 rounded-lg border border-[#172A3A] bg-[#172A3A] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#30485B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A3E]"
+              className="group inline-flex min-h-[46px] items-center justify-center gap-3 rounded-lg border border-[color:var(--gold)] bg-[color:var(--gold)] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-black)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[color:var(--gold-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A3E]"
             >
               View All
 
@@ -95,7 +95,7 @@ export default function BathroomProjects({ related = [] }) {
                   />
 
                   {/* Arrow overlay */}
-                  <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-[#172A3A] shadow-sm transition-all duration-300 group-hover:border-[#B78A3E] group-hover:bg-[#B78A3E] group-hover:text-white">
+                  <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-[color:var(--ink-black)] shadow-sm transition-all duration-300 group-hover:border-[#B78A3E] group-hover:bg-[#B78A3E] group-hover:text-[color:var(--ink-black)]">
                     <ArrowUpRight
                       className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.7}
@@ -120,7 +120,7 @@ export default function BathroomProjects({ related = [] }) {
                   </div>
 
                   {/* Original project name */}
-                  <h3 className="font-display text-[23px] leading-[1.2] tracking-[-0.02em] text-[#172A3A] transition-colors duration-300 group-hover:text-[#A47B34] sm:text-[25px]">
+                  <h3 className="font-display text-[23px] leading-[1.2] tracking-[-0.02em] text-[color:var(--ink-black)] transition-colors duration-300 group-hover:text-[#A47B34] sm:text-[25px]">
                     {p.name}
                   </h3>
 

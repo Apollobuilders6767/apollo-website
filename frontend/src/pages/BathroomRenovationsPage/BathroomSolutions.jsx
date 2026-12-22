@@ -43,7 +43,7 @@ function SectionHeading({ eyebrow, heading, centered = true }) {
         <span className="h-px w-7 bg-[#B78A3E]" />
       </div>
 
-      <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+      <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
         {heading}
       </h2>
 
@@ -231,7 +231,7 @@ function FocusCard({ item, index, isActive, onToggle }) {
               Specialisation
             </span>
 
-            <h3 className="font-display text-[22px] leading-[1.2] text-[#172A3A] md:text-[24px]">
+            <h3 className="font-display text-[22px] leading-[1.2] text-[color:var(--ink-black)] md:text-[24px]">
               {item.heading}
             </h3>
           </div>
@@ -239,7 +239,7 @@ function FocusCard({ item, index, isActive, onToggle }) {
           <span
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
               isActive
-                ? "rotate-180 border-[#B78A3E] bg-[#B78A3E] text-white"
+                ? "rotate-180 border-[#B78A3E] bg-[#B78A3E] text-[color:var(--ink-black)]"
                 : "border-[#E6D8C4] text-[#536170]"
             }`}
           >
@@ -267,7 +267,7 @@ function FocusDetails({ item, index }) {
             Specialisation
           </span>
 
-          <h3 className="mx-auto mt-4 max-w-[850px] font-display text-[28px] leading-[1.12] text-[#172A3A] sm:text-[34px] md:text-[40px]">
+          <h3 className="mx-auto mt-4 max-w-[850px] font-display text-[28px] leading-[1.12] text-[color:var(--ink-black)] sm:text-[34px] md:text-[40px]">
             {item.heading}
           </h3>
 
@@ -466,7 +466,7 @@ export default function BathroomSolutions({ data }) {
                     <div className="mt-9">
                       <a
                         href="#quote-form"
-                        className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#172A3A] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:bg-[#B78A3E]"
+                        className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[color:var(--gold)] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[color:var(--ink-black)] transition-all duration-300 hover:bg-[color:var(--gold-soft)]"
                       >
                         Get a fixed-price quote
                         <ArrowUpRight className="h-4 w-4" />
@@ -518,7 +518,7 @@ export default function BathroomSolutions({ data }) {
                     />
                   </span>
 
-                  <span className="text-[15px] font-medium leading-[1.55] text-[#172A3A]">
+                  <span className="text-[15px] font-medium leading-[1.55] text-[color:var(--ink-black)]">
                     {service}
                   </span>
                 </div>
@@ -555,12 +555,12 @@ export default function BathroomSolutions({ data }) {
         <section className="bg-[#FFFCF8] py-10 md:py-14 lg:py-16">
           <div className="mx-auto w-full max-w-[1100px] px-5 sm:px-6 md:px-10">
             <Reveal>
-              <div className="overflow-hidden rounded-2xl border border-[#263D50] bg-[#172A3A] shadow-[0_15px_45px_rgba(20,25,30,0.12)]">
+              <div className="overflow-hidden rounded-2xl border border-[color:var(--hair)] bg-[color:var(--sand)] shadow-[0_15px_45px_rgba(20,25,30,0.12)]">
                 <div className="h-[3px] bg-gradient-to-r from-[#B78A3E] via-[#D5B47C] to-[#E8D9C1]" />
 
                 <div className="px-6 py-10 sm:px-10 md:px-14 md:py-14">
                   <div className="mb-6 flex items-center gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C5A05B]/30 bg-white/5">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C5A05B]/30 bg-[color:var(--paper)]">
                       <Shield
                         className="h-6 w-6 text-[#D5B47C]"
                         strokeWidth={1.5}
@@ -572,7 +572,7 @@ export default function BathroomSolutions({ data }) {
                     </span>
                   </div>
 
-                  <h2 className="font-display text-[32px] leading-[1.08] tracking-[-0.025em] text-white sm:text-[40px] md:text-[48px]">
+                  <h2 className="font-display text-[32px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[48px]">
                     {data.complianceSection.heading}
                   </h2>
 
@@ -583,7 +583,7 @@ export default function BathroomSolutions({ data }) {
                       (paragraph, index) => (
                         <p
                           key={index}
-                          className="text-[15px] leading-[1.9] text-white/80 md:text-[17px]"
+                          className="text-[15px] leading-[1.9] text-[color:var(--ink-soft)] md:text-[17px]"
                         >
                           {paragraph}
                         </p>
@@ -592,7 +592,7 @@ export default function BathroomSolutions({ data }) {
                   </div>
 
                   {data.complianceSection.quote && (
-                    <blockquote className="mt-9 border-l-[3px] border-[#C5A05B] bg-white/5 px-6 py-5 font-display text-[22px] leading-[1.4] text-white sm:text-[26px] md:text-[29px]">
+                    <blockquote className="mt-9 border-l-[3px] border-[#C5A05B] bg-[color:var(--paper)] px-6 py-5 font-display text-[22px] leading-[1.4] text-[color:var(--ink-black)] sm:text-[26px] md:text-[29px]">
                       {data.complianceSection.quote}
                     </blockquote>
                   )}

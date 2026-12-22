@@ -41,7 +41,7 @@ export default function KitchenFAQ({ data, faqs = [] }) {
             </div>
 
             {/* Original heading */}
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
               Frequently asked questions.
             </h2>
 
@@ -81,12 +81,12 @@ export default function KitchenFAQ({ data, faqs = [] }) {
                   </span>
 
                   {/* Original question */}
-                  <span className="flex-1 font-display text-[19px] leading-[1.25] text-[#172A3A] sm:text-[22px]">
+                  <span className="flex-1 font-display text-[19px] leading-[1.25] text-[color:var(--ink-black)] sm:text-[22px]">
                     {faq.q}
                   </span>
 
                   {/* Plus / Minus icon */}
-                  <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E0D0B9] bg-white text-[#A47B34] transition-all duration-300 group-data-[state=open]:border-[#B78A3E] group-data-[state=open]:bg-[#B78A3E] group-data-[state=open]:text-white">
+                  <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E0D0B9] bg-white text-[#A47B34] transition-all duration-300 group-data-[state=open]:border-[#B78A3E] group-data-[state=open]:bg-[#B78A3E] group-data-[state=open]:text-[color:var(--ink-black)]">
 
                     <Plus
                       className="h-4 w-4 group-data-[state=open]:hidden"
@@ -121,7 +121,7 @@ export default function KitchenFAQ({ data, faqs = [] }) {
             <a
               href="#quote-form"
               data-testid={`service-faq-cta-${data.slug}`}
-              className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-lg border border-[#172A3A] bg-[#172A3A] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#30485B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A3E] sm:text-[13px]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-lg border border-[color:var(--gold)] bg-[color:var(--gold)] px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-black)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[color:var(--gold-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A3E] sm:text-[13px]"
             >
               Have another question?
 

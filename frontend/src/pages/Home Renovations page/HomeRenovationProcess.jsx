@@ -29,7 +29,7 @@ export default function HomeRenovationProcess({ process = [] }) {
               Our Process
             </div>
 
-            <h2 className="mt-3 font-display text-[32px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[38px] lg:text-[44px]">
+            <h2 className="mt-3 font-display text-[32px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[38px] lg:text-[44px]">
               Our Home Renovation Process
             </h2>
           </div>
@@ -78,7 +78,7 @@ export default function HomeRenovationProcess({ process = [] }) {
                     <div
                       className={`relative w-full rounded-xl border px-4 py-3.5 transition-all duration-300 sm:px-5 md:w-[46%] ${
                         isLast
-                          ? "border-[#172A3A] bg-[#172A3A] shadow-[0_8px_22px_rgba(23,42,58,0.12)]"
+                          ? "border-[color:var(--gold)] bg-[color:var(--sand)] shadow-[0_8px_22px_rgba(122,90,18,0.12)]"
                           : "border-[#E2D3BE] bg-[#FFFCF8] shadow-sm hover:border-[#C5A05B] hover:shadow-md"
                       }`}
                     >
@@ -88,14 +88,14 @@ export default function HomeRenovationProcess({ process = [] }) {
                         <div
                           className={`flex h-9 w-9 items-center justify-center rounded-lg ${
                             isLast
-                              ? "bg-[#30485B]"
+                              ? "bg-[color:var(--cream)]"
                               : "border border-[#E8D9C1] bg-[#F7F0E5]"
                           }`}
                         >
                           <Icon
                             className={`h-[18px] w-[18px] ${
                               isLast
-                                ? "text-[#E4BE7D]"
+                                ? "text-[color:var(--gold-dark)]"
                                 : "text-[#B78A3E]"
                             }`}
                             strokeWidth={1.6}
@@ -106,7 +106,7 @@ export default function HomeRenovationProcess({ process = [] }) {
                         <span
                           className={`font-display text-[23px] leading-none ${
                             isLast
-                              ? "text-[#D4AD70]"
+                              ? "text-[color:var(--gold-dark)]"
                               : "text-[#C8AD82]"
                           }`}
                         >
@@ -118,8 +118,8 @@ export default function HomeRenovationProcess({ process = [] }) {
                       <h3
                         className={`font-display text-[20px] leading-[1.15] sm:text-[21px] ${
                           isLast
-                            ? "text-white"
-                            : "text-[#172A3A]"
+                            ? "text-[color:var(--ink-black)]"
+                            : "text-[color:var(--ink-black)]"
                         }`}
                       >
                         {step.title.replace(/^\d+\.\s*/, "")}
@@ -129,7 +129,7 @@ export default function HomeRenovationProcess({ process = [] }) {
                       <p
                         className={`mt-2 text-[13px] leading-[1.6] sm:text-[14px] ${
                           isLast
-                            ? "text-[#E2E8F0]"
+                            ? "text-[color:var(--ink-soft)]"
                             : "text-[#536170]"
                         }`}
                       >
@@ -138,12 +138,12 @@ export default function HomeRenovationProcess({ process = [] }) {
 
                       {/* Final stage */}
                       {isLast && (
-                        <div className="mt-3 flex items-center gap-2 border-t border-[#405466] pt-2.5">
+                        <div className="mt-3 flex items-center gap-2 border-t border-[color:var(--hair)] pt-2.5">
                           <Check
-                            className="h-3.5 w-3.5 text-[#D4AD70]"
+                            className="h-3.5 w-3.5 text-[color:var(--gold-dark)]"
                             aria-hidden="true"
                           />
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[#D4AD70]">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[color:var(--gold-dark)]">
                             Final Stage
                           </span>
                         </div>

@@ -4,12 +4,14 @@
 
 :root {
     /* Luxury architectural palette — Apollo Builders brand */
-    --ink-black: #0A0F1A;      /* deepest anchor navy-black */
-    --navy: #0B1B2E;           /* legacy navy for headings */
+    --ink-black: #0A0F1A;      /* deepest ink for type and dark buttons */
+    --navy: #0B1B2E;           /* legacy navy, kept for dark button hover */
     --navy-2: #12294A;
     --paper: #F4F1EA;          /* warm off-white background */
     --off-white: #F4F1EA;      /* legacy alias */
-    --cream: #EBE4D6;          /* subtle warm cream section */
+    --cream: #EBE4D6;          /* warm cream section — Projects palette */
+    --ivory: #F7F3EC;          /* warm ivory for adjacent bands */
+    --sand: #E4DCCA;           /* soft sand for cards and footer */
     --stone: #D9D2C0;
     --warm-grey: #E6E2DA;      /* legacy */
     --hair: #C8BFA9;           /* hairline (warm) */
@@ -90,8 +92,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     top: 12px;
     z-index: 100;
     transform: translateY(-200%);
-    background: var(--ink-black);
-    color: var(--paper);
+    background: var(--cream);
+    color: var(--ink-black);
+    border: 1px solid var(--hair);
     padding: 12px 18px;
     font-size: 13px;
     letter-spacing: 0.14em;
@@ -163,8 +166,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     text-transform: uppercase;
     border: 1px solid var(--gold);
 }
-.btn-gold:hover { background: transparent; color: var(--paper); border-color: var(--gold); }
-.btn-gold.on-light:hover { color: var(--gold); }
+.btn-gold:hover { background: transparent; color: var(--ink-black); border-color: var(--gold); }
+.btn-gold.on-light:hover { color: var(--gold-dark); }
 
 :where(.btn-navy) {
     display: inline-flex;
@@ -279,15 +282,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .nav-solid {
-    background: rgba(244, 241, 234, 0.92);
+    background: rgba(244, 241, 234, 0.94);
     backdrop-filter: saturate(140%) blur(16px);
     -webkit-backdrop-filter: saturate(140%) blur(16px);
     border-bottom: 1px solid var(--hair);
 }
 .nav-dark {
-    background: rgba(10, 15, 26, 0.6);
+    background: rgba(235, 228, 214, 0.92);
     backdrop-filter: saturate(140%) blur(14px);
     -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid var(--hair);
 }
 
 .hair { height: 1px; background: var(--hair); width: 100%; }

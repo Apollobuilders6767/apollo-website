@@ -335,7 +335,7 @@ export default function BuildersClayton() {
       {/* ═══ HERO — full-width image + navy overlay ═══ */}
       <section
         aria-labelledby="clayton-h1"
-        className="relative isolate overflow-hidden bg-[color:var(--ink-black)]"
+        className="relative isolate overflow-hidden bg-[color:var(--cream)]"
       >
         <OptimizedImage
           src={HERO_IMAGE}
@@ -347,15 +347,15 @@ export default function BuildersClayton() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-[color:var(--ink-black)]/85 via-[color:var(--ink-black)]/60 to-[color:var(--ink-black)]/85"
+          className="absolute inset-0 bg-gradient-to-br from-[color:var(--cream)]/88 via-[color:var(--cream)]/78 to-[color:var(--cream)]/90"
         />
-        <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-24 md:py-36 lg:py-44 text-[color:var(--paper)]">
+        <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-24 md:py-36 lg:py-44 text-[color:var(--ink)]">
           {/* Breadcrumb — no Areas We Service parent page exists on the
               current site, so we use the two-level Home → Builders Clayton
               hierarchy as specified in the SEO brief. */}
           <nav
             aria-label="Breadcrumb"
-            className="text-[12px] tracking-[0.18em] uppercase text-[color:var(--paper)]/70"
+            className="text-[12px] tracking-[0.18em] uppercase text-[color:var(--ink-soft)]"
             data-testid="clayton-breadcrumb"
           >
             <Link to="/" className="hover:text-[color:var(--gold)] transition-colors">
@@ -373,17 +373,17 @@ export default function BuildersClayton() {
           <h1
             id="clayton-h1"
             data-testid="clayton-h1"
-            className="mt-6 font-display leading-[0.96] tracking-[-0.03em] text-[color:var(--paper)]"
+            className="mt-6 font-display leading-[0.96] tracking-[-0.03em] text-[color:var(--ink)]"
           >
             <span className="block text-[46px] md:text-[76px] lg:text-[96px]">
               <MaskLines lines={["Builders Clayton VIC."]} />
             </span>
-            <span className="mt-4 block text-[color:var(--paper)]/75 text-[22px] md:text-[30px] lg:text-[36px] font-display italic tracking-[-0.01em]">
+            <span className="mt-4 block text-[color:var(--ink-soft)] text-[22px] md:text-[30px] lg:text-[36px] font-display italic tracking-[-0.01em]">
               Custom homes, renovations &amp; extensions.
             </span>
           </h1>
 
-          <p className="mt-10 max-w-2xl text-[16px] md:text-[19px] leading-[1.7] text-[color:var(--paper)]/85">
+          <p className="mt-10 max-w-2xl text-[16px] md:text-[19px] leading-[1.7] text-[color:var(--ink-soft)]">
             Apollo Builders delivers high-quality residential construction
             throughout Clayton and Melbourne's south-east — from complete new
             home builds to full renovations, extensions, kitchens and
@@ -403,14 +403,14 @@ export default function BuildersClayton() {
             <Link
               to="/consult/"
               data-testid="clayton-hero-consult"
-              className="btn-ghost-light"
+              className="btn-ghost"
             >
               Book a Consultation
             </Link>
             <a
               href={`tel:${brand.phoneRaw}`}
               data-testid="clayton-hero-phone"
-              className="inline-flex items-center gap-2 text-[color:var(--paper)]/85 hover:text-[color:var(--gold)] transition-colors text-[13px] tracking-[0.18em] uppercase"
+              className="inline-flex items-center gap-2 text-[color:var(--ink-soft)] hover:text-[color:var(--gold)] transition-colors text-[13px] tracking-[0.18em] uppercase"
             >
               <Phone className="h-4 w-4" strokeWidth={1.75} />
               {brand.phone}
@@ -728,7 +728,7 @@ export default function BuildersClayton() {
       </section>
 
       {/* ═══ WHY CHOOSE APOLLO — navy band with gold ═══ */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-20 md:py-28">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <Reveal className="md:col-span-4">
             <div className="inline-flex items-center gap-3 text-[color:var(--gold)]">
@@ -738,7 +738,7 @@ export default function BuildersClayton() {
             <h2 className="mt-4 font-display text-[30px] md:text-[42px] lg:text-[52px] leading-[1.05] tracking-[-0.02em]">
               Ten reasons Clayton homeowners choose us.
             </h2>
-            <p className="mt-6 text-[color:var(--paper)]/70 text-[15px] md:text-[16px] leading-[1.7] max-w-md">
+            <p className="mt-6 text-[color:var(--ink-soft)] text-[15px] md:text-[16px] leading-[1.7] max-w-md">
               Apollo Builders has earned a reputation for delivering quality
               residential construction throughout Melbourne's south-east.
               Our clients choose us because we prioritise communication,
@@ -753,12 +753,12 @@ export default function BuildersClayton() {
               {whyChoose.map((r, i) => (
                 <li
                   key={r}
-                  className="flex items-start gap-4 border-b border-[color:var(--paper)]/15 py-4"
+                  className="flex items-start gap-4 border-b border-[color:var(--hair)] py-4"
                 >
                   <span className="font-display text-[color:var(--gold)] text-[15px] w-8 flex-shrink-0">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[color:var(--paper)]/90 text-[15px] md:text-[16px] leading-[1.55]">
+                  <span className="text-[color:var(--ink)] text-[15px] md:text-[16px] leading-[1.55]">
                     {r}
                   </span>
                 </li>
@@ -897,23 +897,23 @@ export default function BuildersClayton() {
       </section>
 
       {/* ═══ FINAL CTA ═══ */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
           <Reveal className="md:col-span-8">
-            <div className="tracking-eyebrow text-[color:var(--gold)]">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Ready to build in Clayton
             </div>
             <h2 className="mt-4 font-display text-[36px] md:text-[56px] lg:text-[68px] leading-[1.02] tracking-[-0.02em]">
               Let's build something proper.
             </h2>
-            <p className="mt-6 max-w-2xl text-[color:var(--paper)]/75 text-[16px] md:text-[18px] leading-[1.7]">
+            <p className="mt-6 max-w-2xl text-[color:var(--ink-soft)] text-[16px] md:text-[18px] leading-[1.7]">
               Whether you're planning a custom home, a full renovation, an
               extension, or a new kitchen or bathroom — Apollo Builders has
               the experience to bring your vision to life. Contact our team
               today to arrange your free consultation and receive a detailed
               fixed-price quotation for your Clayton project.
             </p>
-            <p className="mt-4 max-w-2xl text-[color:var(--paper)]/60 text-[15px] md:text-[16px] leading-[1.7]">
+            <p className="mt-4 max-w-2xl text-[color:var(--ink-soft)] text-[15px] md:text-[16px] leading-[1.7]">
               The first meeting is a proper conversation about what you're
               hoping to achieve — what's working in your current home, what
               isn't, how you actually use the space day to day, and what
@@ -939,19 +939,19 @@ export default function BuildersClayton() {
             <Link
               to="/consult/"
               data-testid="clayton-final-cta-consult"
-              className="btn-ghost-light w-full md:w-auto justify-center"
+              className="btn-ghost w-full md:w-auto justify-center"
             >
               Book a Consultation
             </Link>
             <a
               href={`tel:${brand.phoneRaw}`}
               data-testid="clayton-final-cta-phone"
-              className="inline-flex items-center gap-3 text-[color:var(--paper)]/85 hover:text-[color:var(--gold)] transition-colors text-[13px] tracking-[0.18em] uppercase"
+              className="inline-flex items-center gap-3 text-[color:var(--ink-soft)] hover:text-[color:var(--gold)] transition-colors text-[13px] tracking-[0.18em] uppercase"
             >
               <Phone className="h-4 w-4" strokeWidth={1.75} />
               Talk with our builders · {brand.phone}
             </a>
-            <div className="mt-2 text-[color:var(--paper)]/60 text-[13px]">
+            <div className="mt-2 text-[color:var(--ink-soft)] text-[13px]">
               <Link
                 to="/about-us/"
                 className="hover:text-[color:var(--gold)] transition-colors"
@@ -973,12 +973,12 @@ export default function BuildersClayton() {
       {/* ═══ Mobile sticky contact bar ═══ */}
       <div
         data-testid="clayton-mobile-sticky-cta"
-        className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[color:var(--ink-black)] text-[color:var(--paper)] border-t border-[color:var(--gold)]/40 shadow-2xl"
+        className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[color:var(--cream)] text-[color:var(--ink)] border-t border-[color:var(--gold)]/40 shadow-2xl"
       >
         <div className="flex items-stretch">
           <a
             href={`tel:${brand.phoneRaw}`}
-            className="flex-1 flex items-center justify-center gap-2 py-4 text-[13px] tracking-[0.15em] uppercase border-r border-[color:var(--paper)]/15"
+            className="flex-1 flex items-center justify-center gap-2 py-4 text-[13px] tracking-[0.15em] uppercase border-r border-[color:var(--hair)]"
             aria-label="Call Apollo Builders"
           >
             <Phone className="h-4 w-4" strokeWidth={1.75} />

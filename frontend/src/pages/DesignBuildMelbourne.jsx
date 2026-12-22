@@ -264,7 +264,7 @@ export default function DesignBuildMelbourne() {
       </section>
 
       {/* COMPLETE SERVICE */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -371,7 +371,7 @@ export default function DesignBuildMelbourne() {
       </section>
 
       {/* PROCESS */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
@@ -516,7 +516,7 @@ export default function DesignBuildMelbourne() {
       </section>
 
       {/* FAMILY HOMES */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <h2 className="font-display text-[32px] md:text-[44px]">
@@ -623,7 +623,7 @@ export default function DesignBuildMelbourne() {
       </section>
 
       {/* GOOD HOME DESIGN */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <h2 className="font-display text-[32px] md:text-[44px]">
@@ -708,7 +708,7 @@ export default function DesignBuildMelbourne() {
       </section>
 
       {/* BUILDING CUSTOM HOME */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <h2 className="font-display text-[32px] md:text-[44px]">
@@ -756,7 +756,7 @@ export default function DesignBuildMelbourne() {
       </section>
 
       {/* INTERNAL LINKS */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
@@ -833,25 +833,25 @@ export default function DesignBuildMelbourne() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[color:var(--ink-black)] py-20 text-white md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 text-[color:var(--ink)] md:py-28">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
-            <h2 className="max-w-4xl font-display text-[36px] text-white md:text-[54px]">
+            <h2 className="max-w-4xl font-display text-[36px] text-[color:var(--ink-black)] md:text-[54px]">
               Start Designing Your Melbourne Home
             </h2>
 
-            <p className="mt-8 max-w-3xl text-[17px] leading-[1.7] text-white/80">
+            <p className="mt-8 max-w-3xl text-[17px] leading-[1.7] text-[color:var(--ink-soft)]">
               Your new home begins long before construction starts. From the
               initial consultation and site assessment through to design,
               planning, construction and completion, Apollo Builders can discuss
               your project and help you understand the next steps.
             </p>
 
-            <h3 className="mt-10 font-display text-[28px] text-white">
+            <h3 className="mt-10 font-display text-[28px] text-[color:var(--ink-black)]">
               Ready to Design & Build Your Melbourne Home?
             </h3>
 
-            <p className="mt-5 max-w-3xl text-[17px] leading-[1.7] text-white/80">
+            <p className="mt-5 max-w-3xl text-[17px] leading-[1.7] text-[color:var(--ink-soft)]">
               Talk to Apollo Builders about your property, ideas and building
               goals.
             </p>
@@ -859,7 +859,7 @@ export default function DesignBuildMelbourne() {
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 to="/contact-us/"
-                className="inline-flex items-center gap-2 border border-white px-6 py-4 text-white transition-colors hover:bg-white hover:text-black"
+                className="inline-flex items-center gap-2 btn-ghost"
               >
                 Discuss Your Project
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -867,7 +867,7 @@ export default function DesignBuildMelbourne() {
 
               <Link
                 to="/contact-us/"
-                className="inline-flex items-center gap-2 border border-white px-6 py-4 text-white transition-colors hover:bg-white hover:text-black"
+                className="inline-flex items-center gap-2 btn-ghost"
               >
                 Request a Consultation
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
