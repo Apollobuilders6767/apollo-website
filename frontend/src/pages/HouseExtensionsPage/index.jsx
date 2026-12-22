@@ -29,6 +29,7 @@ import HouseExtensionsFAQ from "./HouseExtensionsFAQ";
 
 // Section 12 - Final CTA
 import HouseExtensionsCTA from "./HouseExtensionsCTA";
+import QuoteForm from "@/components/QuoteForm";
 
 export default function HouseExtensionsMelbourne() {
   // Canonical Page URL
@@ -125,13 +126,19 @@ export default function HouseExtensionsMelbourne() {
       {/* SEO Metadata and Structured Data */}
       <SEO
         title="House Extensions Melbourne | Apollo Builders"
-        description="Extend your Melbourne home with Apollo Builders. Create additional living space, improve your layout and transform your existing property with a professionally planned extension."
+        description="House extensions in Melbourne with Apollo Builders. Fixed-price quotes for rear extensions, second storeys and renovation-plus-extension projects in the south-east."
         path={canonical}
         jsonLd={jsonLd}
       />
 
       {/* Section 01 - Hero */}
       <HouseExtensionsHero />
+
+      <QuoteForm
+        formName="house-extensions-melbourne"
+        defaultProject="Renovation"
+        inline
+      />
 
       {/* Section 02 - Why Extend Your Melbourne Home */}
       <WhyExtendHome needs={needs} />

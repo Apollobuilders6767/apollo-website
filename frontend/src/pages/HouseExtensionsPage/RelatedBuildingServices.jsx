@@ -14,24 +14,24 @@ const relatedServices = [
     title: "Home Renovations Melbourne",
     path: "/home-renovations-melbourne/",
     image:
-      "/images/related-services/home-renovations-melbourne.png",
-    alt: "Contemporary home renovation in Melbourne",
+      "/images/apollo/melbourne-home-renovation-bentleigh-east.jpg",
+    alt: "Bentleigh East home renovation by Apollo Builders",
     label: "Explore Service",
   },
   {
     title: "Design & Build Melbourne",
     path: "/design-build-melbourne/",
     image:
-      "/images/related-services/design-build-melbourne.png",
-    alt: "Contemporary design and build home in Melbourne",
+      "/images/apollo/endevour-hills-after-1-1024x686.jpg",
+    alt: "Endeavour Hills renovation by Apollo Builders",
     label: "Explore Service",
   },
   {
     title: "Custom Home Builders Melbourne",
     path: "/custom-home-builders-melbourne/",
     image:
-      "/images/related-services/custom-home-builders-melbourne.png",
-    alt: "Modern custom-built residential home in Melbourne",
+      "/images/apollo/Clyde-new-build-1.jpg",
+    alt: "Clyde custom home by Apollo Builders",
     label: "Explore Service",
   },
 ];

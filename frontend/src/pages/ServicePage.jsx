@@ -1,6 +1,7 @@
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowUpRight, CheckCircle2, MapPin, Shield } from "lucide-react";
-import { Reveal, MaskLines } from "@/components/Reveal";
+import { Reveal } from "@/components/Reveal";
+import QuoteAnchor from "@/components/QuoteAnchor";
 import { servicePages } from "@/lib/servicePages";
 import { projects, services as siteServices } from "@/lib/data";
 import {
@@ -72,24 +73,54 @@ export default function ServicePage() {
       />
 
       {/* Hero */}
-      <section className="pt-16 md:pt-24 pb-16 md:pb-20 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
-          <Link to="/services/" className="link-under">Services</Link>
-          <span className="mx-2 opacity-40">/</span>
-          <span>{data.h1}</span>
-        </div>
-        <h1 className="font-display text-[40px] md:text-[64px] lg:text-[76px] leading-[0.98] tracking-[-0.03em] text-[color:var(--ink-black)] mt-6 max-w-[18ch]">
-          <MaskLines lines={[data.h1 + "."]} />
-        </h1>
-        <p className="mt-8 max-w-2xl text-[color:var(--ink)] text-[16px] md:text-[19px] leading-[1.7]">
-          {data.tagline}
-        </p>
-        <div className="mt-10">
-          <Link to="/contact-us/" data-testid={`service-hero-cta-${data.slug}`} className="btn-navy">
-            Get A Free Quote <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-          </Link>
+      <section className="pt-10 md:pt-14 pb-8 md:pb-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
+              <Link to="/services/" className="link-under">Services</Link>
+              <span className="mx-2 opacity-40">/</span>
+              <span>Fixed-Price Quotes</span>
+              <span className="mx-2 opacity-40">/</span>
+              <span>{data.h1}</span>
+            </div>
+            <h1 className="font-display text-[40px] md:text-[64px] lg:text-[72px] leading-[0.98] tracking-[-0.03em] text-[color:var(--ink-black)] mt-6 max-w-[18ch]">
+              {data.h1}
+            </h1>
+            <p className="mt-6 max-w-2xl text-[color:var(--ink)] text-[16px] md:text-[19px] leading-[1.7]">
+              {data.tagline} Fixed-price quotes for Melbourne homeowners building a custom family home.
+            </p>
+            <div className="mt-5">
+              <QuoteAnchor testId={`service-hero-cta-${data.slug}`} className="btn-navy">
+                Get a fixed-price quote <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              </QuoteAnchor>
+            </div>
+            <div className="mt-5 overflow-hidden lg:hidden">
+              <OptimizedImage
+                src={data.hero}
+                alt="Berwick custom new home built by Apollo Builders"
+                className="h-[180px] w-full object-cover sm:h-[260px]"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div className="hidden lg:col-span-5 lg:block">
+            <OptimizedImage
+              src={data.hero}
+              alt="Berwick custom new home built by Apollo Builders"
+              className="h-[480px] w-full object-cover"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
+
+      <QuoteForm
+        formName={data.slug}
+        defaultProject={data.slug === "new-home-builds" ? "New Build" : "Renovation"}
+        inline
+      />
 
       {/* Before & After (bathroom) */}
       {data.beforeAfter && (
@@ -526,9 +557,9 @@ export default function ServicePage() {
               {data.finalCta.body}
             </p>
             <div className="mt-12 flex flex-wrap justify-center gap-4">
-              <Link to="/contact-us/" data-testid={`service-final-cta-${data.slug}`} className="btn-gold">
-                Get A Free Quote <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-              </Link>
+              <QuoteAnchor testId={`service-final-cta-${data.slug}`} className="btn-gold">
+                Get a fixed-price quote <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              </QuoteAnchor>
               <Link to="/our-projects/" className="btn-ghost-light">
                 View Our Projects
               </Link>
@@ -548,10 +579,6 @@ export default function ServicePage() {
           </Reveal>
         </div>
       </section>
-      <QuoteForm
-        formName={data.slug}
-        defaultProject={data.slug === "new-home-builds" ? "New Build" : "Renovation"}
-      />
     </div>
   );
 }

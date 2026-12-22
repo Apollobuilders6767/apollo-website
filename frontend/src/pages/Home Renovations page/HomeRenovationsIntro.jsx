@@ -118,8 +118,8 @@ export default function HomeRenovationsIntro({
 
                 <p className="text-[14px] leading-[1.85] text-[#344054] md:text-[15px]">
                   Our portfolio includes completed renovation work
-                  in areas including Bentleigh East, Endeavour Hills
-                  and Altona Meadows. These projects demonstrate
+                  in areas including Bentleigh East and Endeavour Hills.
+                  These projects demonstrate
                   the different ways an existing home can be
                   transformed depending on the property&apos;s
                   structure, the homeowner&apos;s requirements

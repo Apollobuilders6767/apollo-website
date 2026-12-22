@@ -8,8 +8,10 @@ import SEO, {
   serviceSchema,
 } from "@/components/SEO";
 
-import { Reveal, MaskLines } from "@/components/Reveal";
+import { Reveal } from "@/components/Reveal";
 import OptimizedImage from "@/components/OptimizedImage";
+import QuoteForm from "@/components/QuoteForm";
+import QuoteAnchor from "@/components/QuoteAnchor";
 
 export default function KnockDownRebuildMelbourne() {
   const canonical = "/knock-down-rebuild-melbourne/";
@@ -136,84 +138,74 @@ export default function KnockDownRebuildMelbourne() {
     <div data-testid="knock-down-rebuild-melbourne-page">
       <SEO
         title="Knock Down Rebuild Melbourne | Apollo Builders"
-        description="Considering a knock down rebuild in Melbourne? Apollo Builders helps homeowners replace existing properties with new homes designed around their site and lifestyle."
+        description="Knock down rebuild in Melbourne with Apollo Builders. Fixed-price quotes for replacing an existing house with a new home on the same south-east site."
         path={canonical}
         jsonLd={jsonLd}
       />
 
       {/* HERO */}
-      <section className="w-full min-h-[calc(100vh-80px)] flex items-center">
-        <div className="mx-auto w-full max-w-[1600px] px-6 py-16 md:px-10 md:py-20 lg:px-14 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <section className="w-full">
+        <div className="mx-auto w-full max-w-[1600px] px-6 py-10 md:px-10 md:py-14 lg:px-14 lg:py-16">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <Reveal>
-                <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
-                  Rebuild Your Melbourne Home
-                </div>
-              </Reveal>
+              <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
+                Fixed-Price Quotes · Knock Down Rebuild
+              </div>
 
-              <h1 className="mt-6 max-w-[18ch] font-display text-[40px] leading-[0.98] tracking-[-0.03em] text-[color:var(--ink-black)] md:text-[64px] lg:text-[72px] xl:text-[82px]">
-                <MaskLines lines={["Knock Down Rebuild Melbourne"]} />
+              <h1 className="mt-5 max-w-[18ch] font-display text-[40px] leading-[0.98] tracking-[-0.03em] text-[color:var(--ink-black)] md:text-[64px] lg:text-[72px]">
+                Knock Down Rebuild Melbourne
               </h1>
 
-              <Reveal delay={0.05}>
-                <div className="max-w-3xl">
-                  <p className="mt-8 text-[16px] leading-[1.7] text-[color:var(--ink)] md:text-[18px]">
-                    Sometimes the best way to create the home you want
-                    isn&apos;t to renovate the existing property.
-                  </p>
+              <div className="max-w-3xl">
+                <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink)] md:text-[18px]">
+                  Fixed-price quotes for knock down rebuilds across
+                  Melbourne&apos;s south-east. Keep the location you love and
+                  build a new home designed around the site.
+                </p>
 
-                  <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink)] md:text-[18px]">
-                    If the existing house has significant structural
-                    limitations, an unsuitable layout or simply doesn&apos;t
-                    provide the space and functionality you need, a knock down
-                    rebuild can provide another path.
-                  </p>
-
-                  <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink)] md:text-[18px]">
-                    A knock down rebuild involves removing the existing dwelling
-                    and constructing a new home on the same site.
-                  </p>
-
-                  <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink)] md:text-[18px]">
-                    This allows you to retain the location while creating a
-                    completely new home.
-                  </p>
-
-                  <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink)] md:text-[18px]">
-                    Apollo Builders works with homeowners considering new
-                    residential construction across Melbourne&apos;s south and
-                    south-east.
-                  </p>
-
-                  <div className="mt-10">
-                    <Link to="/contact-us/" className="btn-navy">
-                      Discuss a Knock Down Rebuild
-                      <ArrowUpRight
-                        className="h-4 w-4"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
+                <div className="mt-5">
+                  <QuoteAnchor className="btn-navy">
+                    Get a fixed-price quote
+                    <ArrowUpRight
+                      className="h-4 w-4"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </QuoteAnchor>
                 </div>
-              </Reveal>
+
+                <div className="mt-5 overflow-hidden rounded-[2px] lg:hidden">
+                  <OptimizedImage
+                    src="/images/apollo/new-home-builders-berwick.jpg"
+                    alt="Berwick new home built by Apollo Builders after a knock down rebuild"
+                    className="h-[180px] w-full object-cover sm:h-[260px]"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
+              </div>
             </div>
 
-            <Reveal className="lg:col-span-5" delay={0.1}>
+            <div className="hidden lg:col-span-5 lg:block">
               <div className="overflow-hidden rounded-[2px]">
                 <OptimizedImage
                   src="/images/apollo/new-home-builders-berwick.jpg"
-                  alt="New home construction by Apollo Builders in Melbourne"
-                  className="h-[420px] w-full object-cover md:h-[560px] lg:h-[640px]"
+                  alt="Berwick new home built by Apollo Builders"
+                  className="h-[520px] w-full object-cover"
                   fetchPriority="high"
                   decoding="async"
                 />
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
+
+      <QuoteForm
+        formName="knock-down-rebuild-melbourne"
+        defaultProject="New Build"
+        inline
+      />
 
       {/* WHAT IS KDR */}
       <section className="bg-[color:var(--cream)] py-20 md:py-28">
@@ -376,14 +368,14 @@ export default function KnockDownRebuildMelbourne() {
               </h2>
 
               <p className="mt-6 text-[16px] leading-[1.7]">
-                Apollo&apos;s existing portfolio includes multiple new home
-                builds, including projects in Drouin, Clyde and Berwick.
+                Apollo&apos;s existing portfolio includes new home
+                builds in Clyde and Berwick, in Melbourne&apos;s south-east.
               </p>
 
               <p className="mt-6 text-[16px] leading-[1.7]">
                 The Berwick project is a two-storey new build designed for
-                modern family living, while the Drouin and Clyde projects
-                demonstrate Apollo&apos;s experience delivering new homes from
+                modern family living, while the Clyde project
+                shows Apollo&apos;s experience delivering new homes from
                 the ground up.
               </p>
 
@@ -508,13 +500,10 @@ export default function KnockDownRebuildMelbourne() {
             </h2>
 
             <div className="mt-10">
-              <Link
-                to="/contact-us/"
-                className="inline-flex items-center gap-2 border border-white px-6 py-4 text-white transition-colors hover:bg-white hover:text-black"
-              >
-                Discuss Your Project
+              <QuoteAnchor className="inline-flex items-center gap-2 border border-white px-6 py-4 text-white transition-colors hover:bg-white hover:text-black">
+                Get a fixed-price quote
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </QuoteAnchor>
             </div>
           </Reveal>
         </div>

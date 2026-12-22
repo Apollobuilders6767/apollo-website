@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 
 export default function BathroomCTA({ data }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#172A3A] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative isolate overflow-hidden bg-[#172A3A] py-12 text-white sm:py-14 lg:py-16">
       {/* Decorative background */}
       <div
         aria-hidden="true"
@@ -52,8 +52,8 @@ export default function BathroomCTA({ data }) {
           {/* Original CTA buttons */}
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             {/* Primary gold button */}
-            <Link
-              to="/contact-us/"
+            <a
+              href="#quote-form"
               data-testid={`service-final-cta-${data.slug}`}
               className="group inline-flex min-h-[50px] w-full items-center justify-center gap-3 rounded-lg border border-[#C8A75E] bg-[#C8A75E] px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#172A3A] shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E0BF7D] hover:bg-[#E0BF7D] hover:shadow-[0_14px_30px_rgba(0,0,0,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0BF7D] sm:w-auto sm:text-[13px]"
             >
@@ -64,7 +64,7 @@ export default function BathroomCTA({ data }) {
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
-            </Link>
+            </a>
 
             {/* Secondary outline button */}
             <Link

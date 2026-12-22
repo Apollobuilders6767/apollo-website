@@ -6,7 +6,7 @@ export default function BathroomServiceArea({ data }) {
   if (!data?.serviceArea) return null;
 
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-16 md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-10 sm:py-12 md:py-14 lg:py-16">
       <div className="relative mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8">
 
         {/* Section label */}

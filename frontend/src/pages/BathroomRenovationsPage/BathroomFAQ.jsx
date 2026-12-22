@@ -16,7 +16,7 @@ export default function BathroomFAQ({ data, faqs = [] }) {
   return (
     <section
       data-testid={`service-faqs-${data.slug}`}
-      className="relative overflow-hidden border-y border-[#E6D8C4] bg-[#F7F3EC] py-14 sm:py-16 md:py-20 lg:py-24"
+      className="relative overflow-hidden border-y border-[#E6D8C4] bg-[#F7F3EC] py-10 sm:py-12 md:py-14 lg:py-16"
     >
       <div className="relative mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8">
 

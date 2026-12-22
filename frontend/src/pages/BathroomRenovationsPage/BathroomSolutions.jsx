@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -396,15 +395,11 @@ function FocusGallery({ items }) {
 --------------------------------------------- */
 
 export default function BathroomSolutions({ data }) {
-  const [galleryIndex, setGalleryIndex] = useState(null);
-
-  const galleryImages = data.collage || [];
-
   return (
     <>
       {/* BEFORE & AFTER */}
       {data.beforeAfter && (
-        <section className="bg-[#F7F3EC] py-14 md:py-20 lg:py-24">
+        <section className="bg-[#F7F3EC] py-10 md:py-14 lg:py-16">
           <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-5 sm:px-6 md:px-10 lg:grid-cols-12 lg:gap-14 lg:px-12">
             <Reveal className="lg:col-span-5">
               <SectionHeading
@@ -434,49 +429,9 @@ export default function BathroomSolutions({ data }) {
         </section>
       )}
 
-      {/* IMAGE COLLAGE */}
-      {galleryImages.length > 0 && (
-        <section className="bg-[#FFFCF8] py-14 md:py-20 lg:py-24">
-          <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6 md:px-10 lg:px-12">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Bathroom Gallery"
-                heading="Explore Bathroom Renovation Details"
-              />
-            </Reveal>
-
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {galleryImages.map((img, index) => (
-                <Reveal key={index} delay={(index % 3) * 0.05}>
-                  <button
-                    type="button"
-                    onClick={() => setGalleryIndex(index)}
-                    aria-label={`View image: ${img.alt || `Bathroom ${index + 1}`}`}
-                    className="group relative block w-full overflow-hidden rounded-2xl border border-[#E6D8C4] bg-[#F0E7D9] text-left shadow-[0_4px_18px_rgba(20,25,30,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A05B] hover:shadow-[0_12px_30px_rgba(20,25,30,0.12)]"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <OptimizedImage
-                        src={img.src}
-                        alt={img.alt}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-                      />
-                    </div>
-
-                    <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFCF8]/95 text-[#172A3A] shadow-md transition-colors group-hover:bg-[#B78A3E] group-hover:text-white">
-                      <ZoomIn className="h-5 w-5" />
-                    </span>
-                  </button>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* BATHROOM DESIGN */}
       {data.designSection && (
-        <section className="bg-[#F7F3EC] py-14 md:py-20 lg:py-24">
+        <section className="bg-[#F7F3EC] py-10 md:py-14 lg:py-16">
           <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6 md:px-10 lg:px-12">
             <Reveal>
               <SectionHeading
@@ -509,13 +464,13 @@ export default function BathroomSolutions({ data }) {
                     />
 
                     <div className="mt-9">
-                      <Link
-                        to="/contact-us/"
+                      <a
+                        href="#quote-form"
                         className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#172A3A] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:bg-[#B78A3E]"
                       >
-                        Get A Free Quote
+                        Get a fixed-price quote
                         <ArrowUpRight className="h-4 w-4" />
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -539,7 +494,7 @@ export default function BathroomSolutions({ data }) {
       )}
 
       {/* BATHROOM SERVICES */}
-      <section className="bg-[#FFFCF8] py-14 md:py-20 lg:py-24">
+      <section className="bg-[#FFFCF8] py-10 md:py-14 lg:py-16">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6 md:px-10 lg:px-12">
           <Reveal>
             <SectionHeading
@@ -597,7 +552,7 @@ export default function BathroomSolutions({ data }) {
 
       {/* COMPLIANCE */}
       {data.complianceSection && (
-        <section className="bg-[#FFFCF8] py-14 md:py-20 lg:py-24">
+        <section className="bg-[#FFFCF8] py-10 md:py-14 lg:py-16">
           <div className="mx-auto w-full max-w-[1100px] px-5 sm:px-6 md:px-10">
             <Reveal>
               <div className="overflow-hidden rounded-2xl border border-[#263D50] bg-[#172A3A] shadow-[0_15px_45px_rgba(20,25,30,0.12)]">
@@ -647,14 +602,6 @@ export default function BathroomSolutions({ data }) {
           </div>
         </section>
       )}
-
-      {/* GALLERY LIGHTBOX */}
-      <ImageLightbox
-        images={galleryImages}
-        activeIndex={galleryIndex}
-        onClose={() => setGalleryIndex(null)}
-        onChange={setGalleryIndex}
-      />
     </>
   );
 }
