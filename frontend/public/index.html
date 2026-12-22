@@ -26,11 +26,11 @@
             left: 0;
             width: 100%;
             top: 87px;
-            height: 62vh;
-            min-height: 420px;
-            max-height: 640px;
+            height: 38vh;
+            min-height: 220px;
+            max-height: 320px;
             display: block;
-            background: #0A0F1A;
+            background: #EBE4D6;
             pointer-events: none;
           }
           #static-hero img {
@@ -39,14 +39,18 @@
             object-fit: cover;
             display: block;
           }
-          @media (min-width: 640px) {
-            #static-hero { height: 58vh; }
-          }
           @media (min-width: 768px) {
-            #static-hero { top: 101px; height: 60vh; }
+            #static-hero {
+              top: 101px;
+              left: 50%;
+              width: 50%;
+              height: 560px;
+              min-height: 560px;
+              max-height: none;
+            }
           }
           @media (min-width: 1024px) {
-            #static-hero { height: 62vh; }
+            #static-hero { height: 600px; min-height: 600px; }
           }
         </style>
         <script>
@@ -103,7 +107,7 @@
           })();
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0A192F" />
+        <meta name="theme-color" content="#F4F1EA" />
 
         <!-- Content Security Policy — allows only the third-parties this site actually uses.
              frame-ancestors is included for defence-in-depth (spec says it is ignored in <meta>;

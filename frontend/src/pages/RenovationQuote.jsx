@@ -85,7 +85,7 @@ export default function RenovationQuote() {
   };
 
   return (
-    <div data-testid="renovation-quote-page" className="bg-[color:var(--ink-black)] text-[color:var(--paper)] min-h-[92vh]">
+    <div data-testid="renovation-quote-page" className="bg-[color:var(--cream)] text-[color:var(--ink)] min-h-[92vh]">
       <SEO
         title="Renovation Quote — Apollo Builders | Fixed-Price Melbourne Renovations"
         description="Get a personalised renovation quote from Apollo Builders. Fixed pricing, licensed builders, and premium finishes across Melbourne's South-East."
@@ -110,15 +110,15 @@ export default function RenovationQuote() {
         }}
       />
       <section className="pt-16 md:pt-24 pb-8 md:pb-14 mx-auto max-w-[1200px] px-6 md:px-10 lg:px-14">
-        <div className="tracking-eyebrow text-[color:var(--gold)]">Quote Calculator</div>
+        <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Quote Calculator</div>
         <h1 className="font-display text-[40px] md:text-[60px] lg:text-[72px] leading-[0.98] tracking-[-0.03em] mt-6 max-w-[18ch]">
           <MaskLines lines={["Premium renovations in Melbourne."]} />
         </h1>
-        <p className="mt-8 max-w-xl text-[color:var(--paper)]/85 text-[16px] md:text-[17px] leading-[1.7]">
+        <p className="mt-8 max-w-xl text-[color:var(--ink-soft)] text-[16px] md:text-[17px] leading-[1.7]">
           Specialising in complete kitchen renovations, extensions and full-home
           renovations. Licensed, insured and finished on time.
         </p>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[12px] tracking-[0.22em] uppercase text-[color:var(--paper)]/80">
+        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[12px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)]">
           <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> Licensed Builder</li>
           <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> $20M Public Liability</li>
           <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[color:var(--gold)]" strokeWidth={2} /> Fixed Price Guarantee</li>
@@ -127,12 +127,12 @@ export default function RenovationQuote() {
 
       <section className="pb-24 md:pb-40 mx-auto max-w-[900px] px-6 md:px-10">
         <Reveal>
-          <div className="border-t border-[color:var(--paper)]/15 pt-8">
-            <div className="flex items-center justify-between text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/70">
+          <div className="border-t border-[color:var(--hair)] pt-8">
+            <div className="flex items-center justify-between text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)]">
               <span>Step {step} of {totalSteps}</span>
               <span className="text-[color:var(--gold)]">{progress}%</span>
             </div>
-            <div className="mt-3 h-[2px] w-full bg-[color:var(--paper)]/10 overflow-hidden">
+            <div className="mt-3 h-[2px] w-full bg-[color:var(--hair)] overflow-hidden">
               <div
                 className="h-full bg-[color:var(--gold)] transition-all duration-500"
                 style={{ width: `${progress}%` }}
@@ -150,7 +150,7 @@ export default function RenovationQuote() {
 
           {step === 1 && (
             <Reveal>
-              <div className="tracking-eyebrow text-[color:var(--gold)]">Project basics</div>
+              <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Project basics</div>
               <h2 className="font-display text-3xl md:text-[42px] tracking-[-0.02em] mt-4 mb-8">
                 What kind of renovation are you planning?
               </h2>
@@ -163,8 +163,8 @@ export default function RenovationQuote() {
                     data-testid={`quote-kind-${k.toLowerCase().replace(/\s+/g,"-")}`}
                     className={`text-left px-5 py-4 border transition-colors ${
                       form.kind === k
-                        ? "border-[color:var(--gold)] bg-[color:var(--paper)]/5 text-[color:var(--gold)]"
-                        : "border-[color:var(--paper)]/20 hover:border-[color:var(--paper)]/40"
+                        ? "border-[color:var(--gold)] bg-[color:var(--gold)]/10 text-[color:var(--gold)]"
+                        : "border-[color:var(--hair)] hover:border-[color:var(--gold)]"
                     }`}
                   >
                     {k}
@@ -173,10 +173,10 @@ export default function RenovationQuote() {
               </div>
 
               <label className="block mt-10">
-                <span className="tracking-eyebrow text-[color:var(--gold)] block mb-2">Suburb & postcode</span>
+                <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-2">Suburb & postcode</span>
                 <input
                   data-testid="quote-suburb"
-                  className="field-flush-dark"
+                  className="field-flush"
                   value={form.suburb}
                   onChange={(e) => set("suburb", e.target.value)}
                   placeholder="e.g. Brighton 3186"
@@ -187,21 +187,21 @@ export default function RenovationQuote() {
 
           {step === 2 && (
             <Reveal>
-              <div className="tracking-eyebrow text-[color:var(--gold)]">Intent & budget</div>
+              <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Intent & budget</div>
               <h2 className="font-display text-3xl md:text-[42px] tracking-[-0.02em] mt-4 mb-8">
                 A little more about your project.
               </h2>
 
               <div className="space-y-10">
                 <div>
-                  <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">Property type</div>
+                  <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">Property type</div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {STEP2.property.map((k) => (
                       <button key={k} type="button" onClick={() => set("property", k)}
                         className={`text-left px-5 py-4 border transition-colors ${
                           form.property === k
-                            ? "border-[color:var(--gold)] bg-[color:var(--paper)]/5 text-[color:var(--gold)]"
-                            : "border-[color:var(--paper)]/20 hover:border-[color:var(--paper)]/40"
+                            ? "border-[color:var(--gold)] bg-[color:var(--gold)]/10 text-[color:var(--gold)]"
+                            : "border-[color:var(--hair)] hover:border-[color:var(--gold)]"
                         }`}
                       >{k}</button>
                     ))}
@@ -209,14 +209,14 @@ export default function RenovationQuote() {
                 </div>
 
                 <div>
-                  <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">When are you hoping to start?</div>
+                  <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">When are you hoping to start?</div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {STEP2.timeline.map((k) => (
                       <button key={k} type="button" onClick={() => set("timeline", k)}
                         className={`text-left px-5 py-4 border transition-colors ${
                           form.timeline === k
-                            ? "border-[color:var(--gold)] bg-[color:var(--paper)]/5 text-[color:var(--gold)]"
-                            : "border-[color:var(--paper)]/20 hover:border-[color:var(--paper)]/40"
+                            ? "border-[color:var(--gold)] bg-[color:var(--gold)]/10 text-[color:var(--gold)]"
+                            : "border-[color:var(--hair)] hover:border-[color:var(--gold)]"
                         }`}
                       >{k}</button>
                     ))}
@@ -224,14 +224,14 @@ export default function RenovationQuote() {
                 </div>
 
                 <div>
-                  <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">Approximate budget</div>
+                  <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">Approximate budget</div>
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                     {STEP2.budget.map((k) => (
                       <button key={k} type="button" onClick={() => set("budget", k)}
                         className={`text-left px-4 py-3 border text-[14px] transition-colors ${
                           form.budget === k
-                            ? "border-[color:var(--gold)] bg-[color:var(--paper)]/5 text-[color:var(--gold)]"
-                            : "border-[color:var(--paper)]/20 hover:border-[color:var(--paper)]/40"
+                            ? "border-[color:var(--gold)] bg-[color:var(--gold)]/10 text-[color:var(--gold)]"
+                            : "border-[color:var(--hair)] hover:border-[color:var(--gold)]"
                         }`}
                       >{k}</button>
                     ))}
@@ -243,7 +243,7 @@ export default function RenovationQuote() {
 
           {step === 3 && (
             <Reveal>
-              <div className="tracking-eyebrow text-[color:var(--gold)]">You&rsquo;re almost done</div>
+              <div className="tracking-eyebrow text-[color:var(--gold-dark)]">You&rsquo;re almost done</div>
               <h2 className="font-display text-3xl md:text-[42px] tracking-[-0.02em] mt-4 mb-8">
                 Where should we send your quote?
               </h2>
@@ -254,11 +254,11 @@ export default function RenovationQuote() {
                   { k: "phone", label: "Phone number *", type: "tel" },
                 ].map((f) => (
                   <label key={f.k} className={`block pt-4 ${f.k === "phone" ? "md:col-span-2" : ""}`}>
-                    <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">{f.label}</span>
+                    <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">{f.label}</span>
                     <input
                       data-testid={`quote-${f.k}`}
                       type={f.type}
-                      className="field-flush-dark"
+                      className="field-flush"
                       value={form[f.k]}
                       onChange={(e) => set(f.k, e.target.value)}
                       required
@@ -266,10 +266,10 @@ export default function RenovationQuote() {
                   </label>
                 ))}
                 <label className="block pt-4 md:col-span-2">
-                  <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">Anything else we should know?</span>
+                  <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Anything else we should know?</span>
                   <textarea
                     data-testid="quote-message"
-                    className="field-flush-dark min-h-[120px]"
+                    className="field-flush min-h-[120px]"
                     value={form.message}
                     onChange={(e) => set("message", e.target.value)}
                     placeholder="Optional — share any specifics about your project."
@@ -281,7 +281,7 @@ export default function RenovationQuote() {
 
           <div className="mt-14 flex items-center justify-between">
             {step > 1 ? (
-              <button type="button" onClick={back} data-testid="quote-back" className="btn-ghost-light">
+              <button type="button" onClick={back} data-testid="quote-back" className="btn-ghost">
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.5} /> Previous
               </button>
             ) : <span />}
@@ -298,9 +298,9 @@ export default function RenovationQuote() {
           </div>
         </form>
 
-        <p className="mt-10 text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/50 max-w-md">
+        <p className="mt-10 text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)] max-w-md">
           Never submit sensitive information such as passwords. Or call us directly on {" "}
-          <a href={`tel:${brand.phoneRaw}`} className="link-under text-[color:var(--paper)]/80">{brand.phone}</a>.
+          <a href={`tel:${brand.phoneRaw}`} className="link-under text-[color:var(--ink-soft)]">{brand.phone}</a>.
         </p>
       </section>
     </div>

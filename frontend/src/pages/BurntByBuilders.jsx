@@ -148,10 +148,10 @@ export default function BurntByBuilders() {
       />
 
       {/* Hero */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] pt-16 md:pt-24 pb-20 md:pb-32">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] pt-16 md:pt-24 pb-20 md:pb-32">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 tracking-eyebrow text-[color:var(--gold)]">
+            <div className="inline-flex items-center gap-2 tracking-eyebrow text-[color:var(--gold-dark)]">
               <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
               Sound familiar?
             </div>
@@ -161,15 +161,15 @@ export default function BurntByBuilders() {
 
             <ul className="mt-12 space-y-3 max-w-xl">
               {painPoints.map((p) => (
-                <li key={p} className="flex items-start gap-3 text-[color:var(--paper)]/90 text-[16px] md:text-[17px]">
+                <li key={p} className="flex items-start gap-3 text-[color:var(--ink)] text-[16px] md:text-[17px]">
                   <X className="h-4 w-4 mt-1.5 text-[color:var(--gold)] shrink-0" strokeWidth={2} />
                   {p}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 max-w-xl text-[color:var(--paper)] font-display text-2xl md:text-3xl leading-[1.2]">
+            <p className="mt-8 max-w-xl text-[color:var(--ink)] font-display text-2xl md:text-3xl leading-[1.2]">
               You hired the wrong builder.<br />
-              <span className="text-[color:var(--paper)]/70 text-[16px] md:text-[17px] font-sans mt-2 block leading-relaxed">
+              <span className="text-[color:var(--ink-soft)] text-[16px] md:text-[17px] font-sans mt-2 block leading-relaxed">
                 Stop managing trades, chasing calls, and bleeding money on
                 surprise costs.
               </span>
@@ -178,12 +178,12 @@ export default function BurntByBuilders() {
 
           <div className="lg:col-span-5" id="consultationForm">
             <Reveal>
-              <div className="border border-[color:var(--paper)]/15 bg-[color:var(--paper)]/[0.03] p-8 md:p-10 backdrop-blur">
-                <div className="tracking-eyebrow text-[color:var(--gold)]">Free Consultation</div>
+              <div className="border border-[color:var(--hair)] bg-[color:var(--paper)] p-8 md:p-10 backdrop-blur">
+                <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Free Consultation</div>
                 <h2 className="font-display text-3xl md:text-[38px] tracking-[-0.02em] mt-3">
                   Get your fixed-price quote
                 </h2>
-                <p className="mt-3 text-[color:var(--paper)]/80 text-[15px]">
+                <p className="mt-3 text-[color:var(--ink-soft)] text-[15px]">
                   No obligation. Same-week quote with zero hidden costs.
                 </p>
                 <form onSubmit={submit} className="mt-8 space-y-4" data-testid="bbb-form" noValidate>
@@ -192,8 +192,8 @@ export default function BurntByBuilders() {
                     <input tabIndex={-1} autoComplete="off" name="website" value={form.website} onChange={onChange} />
                   </div>
                   <label className="block">
-                    <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">Project *</span>
-                    <select data-testid="bbb-project-type" name="project_type" value={form.project_type} onChange={onChange} className="field-flush-dark appearance-none">
+                    <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Project *</span>
+                    <select data-testid="bbb-project-type" name="project_type" value={form.project_type} onChange={onChange} className="field-flush appearance-none">
                       <option value="">— Please select —</option>
                       <option>Kitchen Renovation</option>
                       <option>Bathroom Renovation</option>
@@ -203,16 +203,16 @@ export default function BurntByBuilders() {
                     </select>
                   </label>
                   <label className="block">
-                    <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">First name *</span>
-                    <input data-testid="bbb-name" name="name" value={form.name} onChange={onChange} className="field-flush-dark" required />
+                    <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">First name *</span>
+                    <input data-testid="bbb-name" name="name" value={form.name} onChange={onChange} className="field-flush" required />
                   </label>
                   <label className="block">
-                    <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">Phone *</span>
-                    <input data-testid="bbb-phone" type="tel" name="phone" value={form.phone} onChange={onChange} className="field-flush-dark" required />
+                    <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Phone *</span>
+                    <input data-testid="bbb-phone" type="tel" name="phone" value={form.phone} onChange={onChange} className="field-flush" required />
                   </label>
                   <label className="block">
-                    <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">Email</span>
-                    <input data-testid="bbb-email" type="email" name="email" value={form.email} onChange={onChange} className="field-flush-dark" />
+                    <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">Email</span>
+                    <input data-testid="bbb-email" type="email" name="email" value={form.email} onChange={onChange} className="field-flush" />
                   </label>
                   <button type="submit" disabled={busy} data-testid="bbb-submit" className="btn-gold w-full mt-2 disabled:opacity-60">
                     {busy ? "Sending…" : "Request My Consultation"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
@@ -293,13 +293,13 @@ export default function BurntByBuilders() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-14 text-center">
           <Reveal>
             <h2 className="font-display text-[36px] md:text-[60px] leading-[1.02] tracking-[-0.03em] max-w-[18ch] mx-auto">
               Stop putting off your dream home.
             </h2>
-            <p className="mt-8 max-w-xl mx-auto text-[color:var(--paper)]/85 text-[16px] md:text-[17px] leading-[1.7]">
+            <p className="mt-8 max-w-xl mx-auto text-[color:var(--ink-soft)] text-[16px] md:text-[17px] leading-[1.7]">
               Same-week quotes. Fixed pricing. One point of contact. Stage
               updates. Apollo handles everything.
             </p>
@@ -307,7 +307,7 @@ export default function BurntByBuilders() {
               <a href="#consultationForm" className="btn-gold">
                 Book Your Consultation <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </a>
-              <a href={`tel:${brand.phoneRaw}`} className="btn-ghost-light">
+              <a href={`tel:${brand.phoneRaw}`} className="btn-ghost">
                 Call {brand.phone}
               </a>
             </div>

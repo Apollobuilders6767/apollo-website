@@ -107,14 +107,14 @@ function SolutionCard({
           {/* Card content */}
           <div className="flex w-full flex-1 flex-col justify-between p-4 lg:p-5">
             <div className="flex items-start justify-between gap-3">
-              <h3 className="min-w-0 font-display text-[21px] leading-[1.2] tracking-[-0.015em] text-[#172A3A] lg:text-[23px]">
+              <h3 className="min-w-0 font-display text-[21px] leading-[1.2] tracking-[-0.015em] text-[color:var(--ink-black)] lg:text-[23px]">
                 {solution.title}
               </h3>
 
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                   isActive
-                    ? "rotate-180 border-[#B78A3E] bg-[#B78A3E] text-white"
+                    ? "rotate-180 border-[#B78A3E] bg-[#B78A3E] text-[color:var(--ink-black)]"
                     : "border-[#E6D8C4] text-[#536170] group-hover:border-[#B78A3E]"
                 }`}
               >
@@ -170,7 +170,7 @@ function SolutionDetails({ solution, builderChecklist }) {
             <span className="h-px w-7 bg-[#B78A3E]" />
           </div>
 
-          <h3 className="mx-auto max-w-[850px] font-display text-[28px] leading-[1.12] tracking-[-0.025em] text-[#172A3A] sm:text-[34px] md:text-[40px]">
+          <h3 className="mx-auto max-w-[850px] font-display text-[28px] leading-[1.12] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[34px] md:text-[40px]">
             {solution.heading}
           </h3>
 
@@ -225,7 +225,7 @@ function SolutionDetails({ solution, builderChecklist }) {
               <div className="pt-4">
                 <Link
                   to={solution.link}
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#172A3A] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:bg-[#B78A3E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A3E]"
+                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[color:var(--gold)] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[color:var(--ink-black)] transition-all duration-300 hover:bg-[color:var(--gold-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A3E]"
                 >
                   View Our Projects
 
@@ -335,7 +335,7 @@ export default function NewHomeSolutions({
               <span className="h-px w-7 bg-[#B78A3E]" />
             </div>
 
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
               Explore Our New Home Building Solutions
             </h2>
 

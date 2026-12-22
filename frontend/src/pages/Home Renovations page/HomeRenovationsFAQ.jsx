@@ -29,7 +29,7 @@ export default function HomeRenovationsFAQ({ faqs = [] }) {
               />
             </div>
 
-            <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.025em] text-[#172A3A] sm:text-[38px] md:text-[44px] lg:text-[48px]">
+            <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[38px] md:text-[44px] lg:text-[48px]">
               Home Renovations Melbourne FAQs
             </h2>
           </div>
@@ -73,7 +73,7 @@ export default function HomeRenovationsFAQ({ faqs = [] }) {
                     </span>
 
                     {/* Original question */}
-                    <span className="flex-1 font-display text-[19px] leading-[1.25] text-[#172A3A] sm:text-[22px]">
+                    <span className="flex-1 font-display text-[19px] leading-[1.25] text-[color:var(--ink-black)] sm:text-[22px]">
                       {faq.q}
                     </span>
 
@@ -81,7 +81,7 @@ export default function HomeRenovationsFAQ({ faqs = [] }) {
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                         isOpen
-                          ? "border-[#B78A3E] bg-[#B78A3E] text-white"
+                          ? "border-[#B78A3E] bg-[#B78A3E] text-[color:var(--ink-black)]"
                           : "border-[#E0D0B9] bg-white text-[#A47B34] group-hover:border-[#B78A3E]"
                       }`}
                     >

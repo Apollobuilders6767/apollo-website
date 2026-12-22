@@ -84,7 +84,7 @@ export default function ServicesInteractive({ order }) {
   return (
     <section
       data-testid="services-tiles"
-      className="relative bg-[color:var(--ink-black)] text-[color:var(--paper)] py-24 md:py-32"
+      className="relative bg-[color:var(--cream)] text-[color:var(--ink)] py-24 md:py-32"
       aria-labelledby="services-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
@@ -102,13 +102,13 @@ export default function ServicesInteractive({ order }) {
             }}
             className="md:col-span-8"
           >
-            <div className="tracking-eyebrow text-[color:var(--gold)]">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               02 — Services
             </div>
 
             <h2
               id="services-heading"
-              className="font-display text-[30px] md:text-[42px] lg:text-[50px] leading-[1.05] tracking-[-0.02em] mt-5"
+              className="font-display text-[30px] md:text-[42px] lg:text-[50px] leading-[1.05] tracking-[-0.02em] mt-5 text-[color:var(--ink-black)]"
             >
               Renovations, extensions <br />
               and new builds.
@@ -127,7 +127,7 @@ export default function ServicesInteractive({ order }) {
               ease: [0.16, 1, 0.3, 1],
               delay: 0.06,
             }}
-            className="md:col-span-4 text-[color:var(--paper)]/75 max-w-sm md:pb-3"
+            className="md:col-span-4 text-[color:var(--ink-soft)] max-w-sm md:pb-3"
           >
             Choose a service to explore the work.
           </motion.p>
@@ -136,7 +136,7 @@ export default function ServicesInteractive({ order }) {
 
       {/* Desktop */}
       <div
-        className="relative border-t border-[color:var(--paper)]/12"
+        className="relative border-t border-[color:var(--hair)]"
         aria-label="Apollo Builders services"
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
@@ -151,7 +151,7 @@ export default function ServicesInteractive({ order }) {
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
                   tabIndex={0}
-                  className="relative overflow-hidden group text-left cursor-pointer transition-[flex] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] ring-inset"
+                  className="relative overflow-hidden group text-left cursor-pointer transition-[flex] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] ring-inset bg-[color:var(--sand)]"
                   style={{
                     flex: isActive
                       ? "6 1 0%"
@@ -163,21 +163,21 @@ export default function ServicesInteractive({ order }) {
                     alt={service.imageAlt}
                     className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                       isActive
-                        ? "opacity-70"
-                        : "opacity-30"
+                        ? "opacity-90"
+                        : "opacity-45"
                     }`}
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1A] via-[#0A0F1A]/70 to-[#0A0F1A]/40" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--cream)] via-[color:var(--cream)]/82 to-[color:var(--cream)]/35" />
 
                   <div className="relative z-10 h-full p-8 flex flex-col justify-between">
                     <div>
-                      <div className="tracking-eyebrow text-[color:var(--gold)]">
+                      <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
                         {service.number}
                       </div>
 
                       <h3
-                        className={`font-display leading-[1.02] tracking-[-0.02em] text-[color:var(--paper)] whitespace-nowrap transition-all duration-700 ${
+                        className={`font-display leading-[1.02] tracking-[-0.02em] text-[color:var(--ink-black)] whitespace-nowrap transition-all duration-700 ${
                           isActive
                             ? "mt-4 text-[42px] lg:text-[54px]"
                             : "absolute bottom-8 left-8 origin-bottom-left -rotate-90 translate-y-[-8px] translate-x-[8px] text-[22px] lg:text-[26px]"
@@ -209,7 +209,7 @@ export default function ServicesInteractive({ order }) {
                           }}
                           className="max-w-md"
                         >
-                          <p className="text-[color:var(--paper)]/85 text-base leading-relaxed">
+                          <p className="text-[color:var(--ink)] text-base leading-relaxed">
                             {service.tagline}
                           </p>
 
@@ -217,9 +217,9 @@ export default function ServicesInteractive({ order }) {
                             {service.scope.map((item) => (
                               <li
                                 key={item}
-                                className="text-[13px] text-[color:var(--paper)]/70 flex items-baseline gap-3"
+                                className="text-[13px] text-[color:var(--ink-soft)] flex items-baseline gap-3"
                               >
-                                <span className="text-[color:var(--gold)]">
+                                <span className="text-[color:var(--gold-dark)]">
                                   —
                                 </span>
 
@@ -230,7 +230,7 @@ export default function ServicesInteractive({ order }) {
 
                           <Link
                             to={`/${service.slug}/`}
-                            className="mt-7 inline-flex items-center gap-2 text-[color:var(--gold)] text-[12px] tracking-[0.22em] uppercase font-semibold link-under"
+                            className="mt-7 inline-flex items-center gap-2 text-[color:var(--gold-dark)] text-[12px] tracking-[0.22em] uppercase font-semibold link-under"
                           >
                             Discover
 
@@ -257,7 +257,7 @@ export default function ServicesInteractive({ order }) {
             return (
               <div
                 key={`${service.slug}-${index}`}
-                className="border-b border-[color:var(--paper)]/12"
+                className="border-b border-[color:var(--hair)]"
               >
                 <button
                   onClick={() =>
@@ -268,17 +268,17 @@ export default function ServicesInteractive({ order }) {
                   aria-expanded={open}
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="text-[color:var(--gold)] text-[13px] tracking-[0.2em]">
+                    <span className="text-[color:var(--gold-dark)] text-[13px] tracking-[0.2em]">
                       {service.number}
                     </span>
 
-                    <h3 className="font-display text-2xl tracking-[-0.02em]">
+                    <h3 className="font-display text-2xl tracking-[-0.02em] text-[color:var(--ink-black)]">
                       {service.title}
                     </h3>
                   </div>
 
                   <Plus
-                    className={`h-4 w-4 text-[color:var(--gold)] transition-transform duration-500 ${
+                    className={`h-4 w-4 text-[color:var(--gold-dark)] transition-transform duration-500 ${
                       open ? "rotate-45" : ""
                     }`}
                   />
@@ -313,7 +313,7 @@ export default function ServicesInteractive({ order }) {
                         />
                       </div>
 
-                      <p className="text-[color:var(--paper)]/85 text-[15px]">
+                      <p className="text-[color:var(--ink)] text-[15px]">
                         {service.tagline}
                       </p>
 
@@ -321,7 +321,7 @@ export default function ServicesInteractive({ order }) {
                         {service.scope.map((item) => (
                           <li
                             key={item}
-                            className="text-[13px] text-[color:var(--paper)]/70"
+                            className="text-[13px] text-[color:var(--ink-soft)]"
                           >
                             — {item}
                           </li>
@@ -330,7 +330,7 @@ export default function ServicesInteractive({ order }) {
 
                       <Link
                         to={`/${service.slug}/`}
-                        className="mt-5 inline-flex items-center gap-2 text-[color:var(--gold)] text-[12px] tracking-[0.22em] uppercase font-semibold"
+                        className="mt-5 inline-flex items-center gap-2 text-[color:var(--gold-dark)] text-[12px] tracking-[0.22em] uppercase font-semibold"
                       >
                         Discover
 

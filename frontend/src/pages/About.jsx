@@ -87,16 +87,16 @@ export default function About() {
       </section>
 
       {/* Mission — dark section */}
-      <section className="bg-[color:var(--ink-black)] text-[color:var(--paper)] py-28 md:py-40">
+      <section className="bg-[color:var(--cream)] text-[color:var(--ink)] py-28 md:py-40">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <Reveal className="md:col-span-4">
-            <div className="tracking-eyebrow text-[color:var(--gold)]">Our Mission</div>
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Our Mission</div>
           </Reveal>
           <Reveal className="md:col-span-8" delay={0.05}>
             <h2 className="font-display text-[36px] md:text-[58px] leading-[1.05] tracking-[-0.02em]">
               Communication is the cornerstone of every successful project.
             </h2>
-            <p className="mt-8 text-[color:var(--paper)]/85 text-[17px] md:text-[19px] leading-[1.65] max-w-2xl">
+            <p className="mt-8 text-[color:var(--ink-soft)] text-[17px] md:text-[19px] leading-[1.65] max-w-2xl">
               From the first conversation to the final walkthrough, we keep you
               in the loop — ensuring your vision comes to life exactly as you
               imagined. Our team tackles each job with an unmatched work ethic,

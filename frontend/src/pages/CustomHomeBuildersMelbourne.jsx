@@ -171,7 +171,7 @@ export default function CustomHomeBuildersMelbourne() {
       </section>
 
       {/* What is a custom home */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -248,7 +248,7 @@ export default function CustomHomeBuildersMelbourne() {
       </section>
 
       {/* Two Storey */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -316,7 +316,7 @@ export default function CustomHomeBuildersMelbourne() {
       </section>
 
       {/* Process */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
@@ -379,7 +379,7 @@ export default function CustomHomeBuildersMelbourne() {
       </section>
 
       {/* Internal links */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
@@ -453,18 +453,18 @@ export default function CustomHomeBuildersMelbourne() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[color:var(--ink-black)] py-20 text-white md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 text-[color:var(--ink)] md:py-28">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
-            <div className="tracking-eyebrow text-[color:var(--gold)]">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Start Your Project
             </div>
 
-            <h2 className="mt-5 max-w-4xl font-display text-[36px] leading-[1.02] text-white md:text-[54px]">
+            <h2 className="mt-5 max-w-4xl font-display text-[36px] leading-[1.02] text-[color:var(--ink-black)] md:text-[54px]">
               Discuss Your Custom Home
             </h2>
 
-            <p className="mt-8 max-w-3xl text-[17px] leading-[1.7] text-white/80">
+            <p className="mt-8 max-w-3xl text-[17px] leading-[1.7] text-[color:var(--ink-soft)]">
               If you&apos;re planning a custom home in Melbourne, talk with
               Apollo Builders about your property, your requirements and the
               type of home you want to create.
@@ -473,7 +473,7 @@ export default function CustomHomeBuildersMelbourne() {
             <div className="mt-10">
               <Link
                 to="/contact-us/"
-                className="inline-flex items-center gap-2 border border-white px-6 py-4 text-white transition-colors hover:bg-white hover:text-black"
+                className="inline-flex items-center gap-2 btn-ghost"
               >
                 Discuss Your Custom Home
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

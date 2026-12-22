@@ -101,7 +101,7 @@ export default function RelatedBuildingServices() {
               />
             </div>
 
-            <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.025em] text-[#172A3A] sm:text-[38px] md:text-[44px] lg:text-[48px]">
+            <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[38px] md:text-[44px] lg:text-[48px]">
               Explore Related Building Services
             </h2>
           </div>
@@ -127,7 +127,7 @@ export default function RelatedBuildingServices() {
 
                 {/* Card content */}
                 <div className="flex min-h-[145px] flex-1 flex-col justify-between gap-5 px-5 py-5">
-                  <h3 className="font-display text-[22px] leading-[1.15] tracking-[-0.015em] text-[#172A3A] sm:text-[23px]">
+                  <h3 className="font-display text-[22px] leading-[1.15] tracking-[-0.015em] text-[color:var(--ink-black)] sm:text-[23px]">
                     {item.title}
                   </h3>
 
@@ -136,7 +136,7 @@ export default function RelatedBuildingServices() {
                       {item.label}
                     </span>
 
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5D8C5] text-[#A47B34] transition-all duration-300 group-hover:border-[#B78A3E] group-hover:bg-[#B78A3E] group-hover:text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5D8C5] text-[#A47B34] transition-all duration-300 group-hover:border-[#B78A3E] group-hover:bg-[#B78A3E] group-hover:text-[color:var(--ink-black)]">
                       <ArrowUpRight
                         className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         strokeWidth={1.6}

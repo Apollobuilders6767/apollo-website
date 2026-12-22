@@ -35,7 +35,7 @@ export default function BathroomCost({ data }) {
                     Cost
                   </div>
 
-                  <h2 className="font-display text-[32px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[38px] md:text-[44px] lg:text-[48px]">
+                  <h2 className="font-display text-[32px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[38px] md:text-[44px] lg:text-[48px]">
                     {heading}
                   </h2>
                 </div>

@@ -29,7 +29,7 @@ export default function BathroomWhyApollo({ data }) {
             </div>
 
             {/* Original heading */}
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
               {data.whyChooseHeading}
             </h2>
 

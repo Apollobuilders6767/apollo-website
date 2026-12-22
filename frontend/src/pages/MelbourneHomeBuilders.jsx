@@ -181,7 +181,7 @@ export default function MelbourneHomeBuilders() {
                   />
                 </div>
 
-                <div className="absolute bottom-0 left-0 bg-[color:var(--ink-black)] px-6 py-4 text-white">
+                <div className="absolute bottom-0 left-0 bg-[color:var(--cream)] px-6 py-4 text-[color:var(--ink-black)]">
                   <span className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--gold)]">
                     Apollo Builders
                   </span>
@@ -249,7 +249,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* New Home Builders Melbourne */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -445,7 +445,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Knockdown Rebuild Melbourne */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -617,7 +617,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Home Extensions Melbourne */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -786,7 +786,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Outdoor Living & Alfresco Areas */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -989,7 +989,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Our Building Process */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -1180,7 +1180,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Areas We Service */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -1286,7 +1286,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Choosing a Home Builder */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -1418,7 +1418,7 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Timeframes */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -1521,36 +1521,36 @@ export default function MelbourneHomeBuilders() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[color:var(--ink-black)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <div className="max-w-4xl">
-              <div className="tracking-eyebrow text-[color:var(--gold)]">
+              <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
                 Start Your Project
               </div>
 
-              <h2 className="mt-6 font-display text-[36px] leading-[1.05] tracking-[-0.02em] text-white md:text-[52px]">
+              <h2 className="mt-6 font-display text-[36px] leading-[1.05] tracking-[-0.02em] text-[color:var(--ink-black)] md:text-[52px]">
                 Build Your Melbourne Home With Apollo Builders
               </h2>
 
-              <p className="mt-6 text-[16px] leading-[1.7] text-white/80 md:text-[17px]">
+              <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink-soft)] md:text-[17px]">
                 Choosing the right builder is an important decision.
               </p>
 
-              <p className="mt-6 text-[16px] leading-[1.7] text-white/80 md:text-[17px]">
+              <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink-soft)] md:text-[17px]">
                 Whether you are planning a new custom home, replacing an
                 existing property, renovating the home you already own or
                 creating additional space with an extension, the quality of the
                 planning and construction process matters.
               </p>
 
-              <p className="mt-6 text-[16px] leading-[1.7] text-white/80 md:text-[17px]">
+              <p className="mt-6 text-[16px] leading-[1.7] text-[color:var(--ink-soft)] md:text-[17px]">
                 Apollo Builders works with homeowners across Melbourne&apos;s
                 South and South-East to deliver residential building projects
                 around the way people actually live.
               </p>
 
-              <ul className="mt-8 grid grid-cols-1 gap-3 text-[16px] text-white/80 sm:grid-cols-2">
+              <ul className="mt-8 grid grid-cols-1 gap-3 text-[16px] text-[color:var(--ink-soft)] sm:grid-cols-2">
                 {[
                   "New home builds",
                   "Custom homes",
@@ -1569,21 +1569,21 @@ export default function MelbourneHomeBuilders() {
                 ))}
               </ul>
 
-              <h3 className="mt-12 font-display text-[28px] text-white">
+              <h3 className="mt-12 font-display text-[28px] text-[color:var(--ink-black)]">
                 Request a Free Quote
               </h3>
 
-              <p className="mt-5 text-[16px] leading-[1.7] text-white/80 md:text-[17px]">
+              <p className="mt-5 text-[16px] leading-[1.7] text-[color:var(--ink-soft)] md:text-[17px]">
                 Ready to discuss your project with an experienced Melbourne
                 home builder?
               </p>
 
-              <p className="mt-5 text-[16px] leading-[1.7] text-white/80 md:text-[17px]">
+              <p className="mt-5 text-[16px] leading-[1.7] text-[color:var(--ink-soft)] md:text-[17px]">
                 Contact Apollo Builders to arrange an initial consultation and
                 discuss your building requirements.
               </p>
 
-              <p className="mt-5 text-[16px] leading-[1.7] text-white/80 md:text-[17px]">
+              <p className="mt-5 text-[16px] leading-[1.7] text-[color:var(--ink-soft)] md:text-[17px]">
                 Whether you are planning a new home, custom build, knockdown
                 rebuild, renovation or extension, we can help you understand
                 the next steps.

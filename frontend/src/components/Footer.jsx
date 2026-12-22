@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <footer
       data-testid="site-footer"
-      className="bg-[color:var(--ink-black)] text-[color:var(--paper)] relative"
+      className="bg-[color:var(--sand)] text-[color:var(--ink)] relative border-t border-[color:var(--hair)]"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-24 md:py-32">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-14">
@@ -42,26 +42,26 @@ export default function Footer() {
               <br />
               custom homes,
               <br />
-              <span className="text-[color:var(--gold)]">
+              <span className="text-[color:var(--gold-dark)]">
                 Melbourne South-East.
               </span>
             </h3>
 
-            <p className="mt-8 max-w-md text-[color:var(--paper)]/85">
+            <p className="mt-8 max-w-md text-[color:var(--ink-soft)]">
               Get in touch for a personalised, no-obligation quote on your
               next project.
             </p>
 
             <SocialLinks
               className="mt-8"
-              linkClassName="text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
+              linkClassName="text-[color:var(--ink)] hover:text-[color:var(--gold-dark)] transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--gold)] focus-visible:outline-offset-4"
               iconClassName="h-5 w-5"
             />
           </div>
 
           {/* Main pages */}
           <div className="md:col-span-3">
-            <div className="tracking-eyebrow text-[color:var(--gold)]">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Pages
             </div>
 
@@ -81,7 +81,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="md:col-span-4">
-            <div className="tracking-eyebrow text-[color:var(--gold)]">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Contact
             </div>
 
@@ -108,33 +108,33 @@ export default function Footer() {
                 </a>
               </li>
 
-              <li className="text-[color:var(--paper)]/85 pt-2">
+              <li className="text-[color:var(--ink-soft)] pt-2">
                 {brand.streetAddress}
                 <br />
                 {brand.locality} {brand.regionCode} {brand.postalCode}
               </li>
 
-              <li className="text-[color:var(--paper)]/85">
+              <li className="text-[color:var(--ink-soft)]">
                 Serving Melbourne&rsquo;s South &amp; South-Eastern suburbs
               </li>
 
-              <li className="text-[color:var(--paper)]/85">
+              <li className="text-[color:var(--ink-soft)]">
                 Apollo Builders — ABN {brand.abn}
               </li>
 
-              <li className="text-[color:var(--paper)]/85">
+              <li className="text-[color:var(--ink-soft)]">
                 BPC Domestic Builder — {brand.domesticRegistration}
               </li>
 
-              <li className="text-[color:var(--paper)]/85">
+              <li className="text-[color:var(--ink-soft)]">
                 BPC Commercial Builder — {brand.commercialRegistration}
               </li>
 
-              <li className="text-[color:var(--paper)]/85">
+              <li className="text-[color:var(--ink-soft)]">
                 {brand.publicLiability}
               </li>
 
-              <li className="text-[color:var(--paper)]/85">
+              <li className="text-[color:var(--ink-soft)]">
                 {brand.domesticBuildingInsurance}
               </li>
             </ul>
@@ -142,7 +142,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-24 pt-8 border-t border-[color:var(--paper)]/12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/60">
+        <div className="mt-24 pt-8 border-t border-[color:var(--hair)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)]">
           <div>
             © {new Date().getFullYear()} Apollo Builders
           </div>

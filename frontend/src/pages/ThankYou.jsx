@@ -69,7 +69,7 @@ export default function ThankYou({ variant = "quote" }) {
       ];
 
   return (
-    <div data-testid={`thank-you-page-${variant}`} className="bg-[color:var(--ink-black)] text-[color:var(--paper)] min-h-[80vh]">
+    <div data-testid={`thank-you-page-${variant}`} className="bg-[color:var(--cream)] text-[color:var(--ink)] min-h-[80vh]">
       <SEO
         title={
           isConsult
@@ -83,7 +83,7 @@ export default function ThankYou({ variant = "quote" }) {
 
       <section className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-14 pt-24 md:pt-32 pb-16 md:pb-24">
         <Reveal>
-          <div className="inline-flex items-center gap-3 tracking-eyebrow text-[color:var(--gold)]">
+          <div className="inline-flex items-center gap-3 tracking-eyebrow text-[color:var(--gold-dark)]">
             <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
             {isConsult ? "Consultation Booked" : "Enquiry Sent"}
           </div>
@@ -91,28 +91,28 @@ export default function ThankYou({ variant = "quote" }) {
         <h1 className="font-display text-[40px] md:text-[64px] lg:text-[76px] leading-[0.98] tracking-[-0.03em] mt-6 max-w-[16ch]">
           <MaskLines lines={[heading]} />
         </h1>
-        <p className="mt-8 max-w-2xl text-[color:var(--paper)]/85 text-[16px] md:text-[18px] leading-[1.7]">
+        <p className="mt-8 max-w-2xl text-[color:var(--ink-soft)] text-[16px] md:text-[18px] leading-[1.7]">
           {sub}
         </p>
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-14 pb-24 md:pb-32">
-        <div className="border-t border-[color:var(--paper)]/15">
-          <div className="tracking-eyebrow text-[color:var(--gold)] pt-8">What happens next</div>
+        <div className="border-t border-[color:var(--hair)]">
+          <div className="tracking-eyebrow text-[color:var(--gold-dark)] pt-8">What happens next</div>
           <ol className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14">
             {steps.map((s) => (
               <Reveal key={s.n}>
-                <li className="border-t border-[color:var(--paper)]/15 pt-6">
+                <li className="border-t border-[color:var(--hair)] pt-6">
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-display text-[color:var(--gold)] text-4xl">{s.n}</span>
-                    <span className="text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/60">
+                    <span className="text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)]">
                       {s.when}
                     </span>
                   </div>
                   <h3 className="font-display text-2xl md:text-3xl tracking-[-0.02em] mt-4">
                     {s.title}
                   </h3>
-                  <p className="mt-3 text-[color:var(--paper)]/85 text-[15px] leading-[1.7]">
+                  <p className="mt-3 text-[color:var(--ink-soft)] text-[15px] leading-[1.7]">
                     {s.body}
                   </p>
                 </li>
@@ -123,8 +123,8 @@ export default function ThankYou({ variant = "quote" }) {
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-14 pb-24 md:pb-40">
-        <Reveal className="border-t border-[color:var(--paper)]/15 pt-12">
-          <div className="tracking-eyebrow text-[color:var(--gold)]">Need to talk sooner?</div>
+        <Reveal className="border-t border-[color:var(--hair)] pt-12">
+          <div className="tracking-eyebrow text-[color:var(--gold-dark)]">Need to talk sooner?</div>
           <h2 className="font-display text-3xl md:text-[40px] tracking-[-0.02em] mt-4 max-w-2xl">
             If you have urgent questions, don&rsquo;t wait for our call.
           </h2>
@@ -140,12 +140,12 @@ export default function ThankYou({ variant = "quote" }) {
             <a
               href={`sms:${brand.phoneRaw}`}
               data-testid="thankyou-sms"
-              className="btn-ghost-light"
+              className="btn-ghost"
             >
               <MessageSquareText className="h-4 w-4" strokeWidth={1.5} />
               Text {brand.phone}
             </a>
-            <Link to="/" className="btn-ghost-light">
+            <Link to="/" className="btn-ghost">
               Return home <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
           </div>

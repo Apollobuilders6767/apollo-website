@@ -208,7 +208,7 @@ export default function KnockDownRebuildMelbourne() {
       />
 
       {/* WHAT IS KDR */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -285,7 +285,7 @@ export default function KnockDownRebuildMelbourne() {
       </section>
 
       {/* LOCATION */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -353,7 +353,7 @@ export default function KnockDownRebuildMelbourne() {
       </section>
 
       {/* EXPERIENCE */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-4">
@@ -419,7 +419,7 @@ export default function KnockDownRebuildMelbourne() {
       </section>
 
       {/* RELATED */}
-      <section className="bg-[color:var(--cream)] py-20 md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 md:py-28 text-[color:var(--ink)]">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
@@ -492,15 +492,15 @@ export default function KnockDownRebuildMelbourne() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[color:var(--ink-black)] py-20 text-white md:py-28">
+      <section className="bg-[color:var(--cream)] py-20 text-[color:var(--ink)] md:py-28">
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <Reveal>
-            <h2 className="max-w-4xl font-display text-[36px] text-white md:text-[54px]">
+            <h2 className="max-w-4xl font-display text-[36px] text-[color:var(--ink-black)] md:text-[54px]">
               Discuss a Knock Down Rebuild
             </h2>
 
             <div className="mt-10">
-              <QuoteAnchor className="inline-flex items-center gap-2 border border-white px-6 py-4 text-white transition-colors hover:bg-white hover:text-black">
+              <QuoteAnchor className="btn-ghost">
                 Get a fixed-price quote
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </QuoteAnchor>

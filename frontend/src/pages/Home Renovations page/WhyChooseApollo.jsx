@@ -27,7 +27,7 @@ export default function WhyChooseApollo({ reasons = [] }) {
               </div>
 
               {/* Original heading */}
-              <h2 className="font-display text-[34px] leading-[1.1] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] lg:text-[44px]">
+              <h2 className="font-display text-[34px] leading-[1.1] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] lg:text-[44px]">
                 Why Renovate With Apollo Builders?
               </h2>
 
@@ -47,7 +47,7 @@ export default function WhyChooseApollo({ reasons = [] }) {
               <div className="mt-6 flex items-center gap-3">
                 <span className="h-px w-8 bg-[#B78A3E]" />
 
-                <p className="text-[14px] font-semibold text-[#172A3A] md:text-[15px]">
+                <p className="text-[14px] font-semibold text-[color:var(--ink-black)] md:text-[15px]">
                   Apollo Builders focuses on:
                 </p>
               </div>
@@ -70,7 +70,7 @@ export default function WhyChooseApollo({ reasons = [] }) {
                     </span>
 
                     {/* Original benefit */}
-                    <span className="flex-1 text-[16px] font-medium leading-[1.5] text-[#172A3A] transition-colors duration-300 group-hover:text-[#A47B34] md:text-[17px]">
+                    <span className="flex-1 text-[16px] font-medium leading-[1.5] text-[color:var(--ink-black)] transition-colors duration-300 group-hover:text-[#A47B34] md:text-[17px]">
                       {item}
                     </span>
 

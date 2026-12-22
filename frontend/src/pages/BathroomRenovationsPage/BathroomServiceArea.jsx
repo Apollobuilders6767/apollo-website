@@ -33,7 +33,7 @@ export default function BathroomServiceArea({ data }) {
 
           {/* Left: Navy visual card */}
           <Reveal className="lg:col-span-4">
-            <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl bg-[#172A3A] p-7 sm:p-9 lg:min-h-[350px]">
+            <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl border border-[color:var(--hair)] bg-[color:var(--sand)] p-7 sm:p-9 lg:min-h-[350px]">
 
               {/* Decorative circles */}
               <div
@@ -47,9 +47,9 @@ export default function BathroomServiceArea({ data }) {
               />
 
               {/* Location icon */}
-              <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-xl border border-[#C5A05B]/40 bg-white/[0.06]">
+              <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-xl border border-[#C5A05B]/40 bg-[color:var(--cream)]">
                 <MapPin
-                  className="h-7 w-7 text-[#E4BE7D]"
+                  className="h-7 w-7 text-[color:var(--gold-dark)]"
                   strokeWidth={1.6}
                   aria-hidden="true"
                 />
@@ -64,7 +64,7 @@ export default function BathroomServiceArea({ data }) {
                   <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#C5A05B]/30">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C5A05B]/15">
                       <MapPin
-                        className="h-6 w-6 text-[#E4BE7D]"
+                        className="h-6 w-6 text-[color:var(--gold-dark)]"
                         strokeWidth={1.5}
                       />
                     </div>
@@ -77,11 +77,11 @@ export default function BathroomServiceArea({ data }) {
               </div>
 
               {/* Original section label */}
-              <div className="relative z-10 border-t border-white/15 pt-5">
+              <div className="relative z-10 border-t border-[color:var(--hair)] pt-5">
                 <div className="flex items-center gap-3">
                   <span className="h-px w-6 bg-[#C5A05B]" />
 
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4BE7D]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--gold-dark)]">
                     Service Area
                   </span>
                 </div>
@@ -97,7 +97,7 @@ export default function BathroomServiceArea({ data }) {
               <div className="mb-6 h-[3px] w-12 rounded-full bg-[#B78A3E]" />
 
               {/* Original heading */}
-              <h2 className="max-w-[720px] font-display text-[32px] leading-[1.12] tracking-[-0.025em] text-[#172A3A] sm:text-[38px] md:text-[44px] lg:text-[48px]">
+              <h2 className="max-w-[720px] font-display text-[32px] leading-[1.12] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[38px] md:text-[44px] lg:text-[48px]">
                 {data.serviceArea.heading}
               </h2>
 

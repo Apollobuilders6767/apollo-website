@@ -368,7 +368,7 @@ function SolutionCard({
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                   isActive
-                    ? "rotate-180 border-[color:var(--gold)] bg-[color:var(--gold)] text-white"
+                    ? "rotate-180 border-[color:var(--gold)] bg-[color:var(--gold)] text-[color:var(--ink-black)]"
                     : "border-[color:var(--hair)] text-[color:var(--ink)] group-hover:border-[color:var(--gold)]"
                 }`}
               >

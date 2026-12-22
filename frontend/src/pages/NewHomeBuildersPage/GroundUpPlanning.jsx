@@ -58,7 +58,7 @@ export default function GroundUpPlanning({ planningItems = [] }) {
             </div>
 
             {/* Main heading */}
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[#172A3A] sm:text-[40px] md:text-[46px] lg:text-[50px]">
+            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-[color:var(--ink-black)] sm:text-[40px] md:text-[46px] lg:text-[50px]">
               Building a New Home From the Ground Up
             </h2>
 
@@ -94,7 +94,7 @@ export default function GroundUpPlanning({ planningItems = [] }) {
                   </div>
 
                   {/* Original planning item */}
-                  <h3 className="max-w-[170px] text-[13px] font-semibold leading-[1.45] text-[#172A3A] sm:text-[14px]">
+                  <h3 className="max-w-[170px] text-[13px] font-semibold leading-[1.45] text-[color:var(--ink-black)] sm:text-[14px]">
                     {item}
                   </h3>
 

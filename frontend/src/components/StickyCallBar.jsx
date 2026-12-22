@@ -10,10 +10,10 @@ export default function StickyCallBar() {
   const landing = isAdsLandingPath(pathname);
 
   return (
-    <div className="lg:hidden fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-[color:var(--paper)]/15">
+    <div className="lg:hidden fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-[color:var(--hair)]">
       <a
         href={`tel:${brand.phoneRaw}`}
-        className="flex items-center justify-center gap-2 min-h-[52px] bg-[color:var(--ink-black)] px-3 text-[11px] tracking-[0.14em] uppercase font-semibold text-[color:var(--paper)]"
+        className="flex items-center justify-center gap-2 min-h-[52px] bg-[color:var(--cream)] px-3 text-[11px] tracking-[0.14em] uppercase font-semibold text-[color:var(--ink-black)]"
       >
         <Phone className="h-4 w-4 shrink-0" strokeWidth={1.5} />
         {brand.phone}

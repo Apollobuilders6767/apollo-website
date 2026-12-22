@@ -81,7 +81,7 @@ export default function Contact() {
   return (
     <div
       data-testid="contact-page"
-      className="bg-[color:var(--ink-black)] text-[color:var(--paper)]"
+      className="bg-[color:var(--cream)] text-[color:var(--ink)]"
     >
       <SEO
         title="Contact Apollo Builders | Melbourne South-East Builders"
@@ -109,10 +109,10 @@ export default function Contact() {
           />
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0F1A]/60 via-[#0A0F1A]/40 to-[#0A0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--cream)]/70 via-[color:var(--cream)]/82 to-[color:var(--cream)]" />
 
         <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-          <div className="tracking-eyebrow text-[color:var(--gold)]">
+          <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
             Contact
           </div>
 
@@ -120,7 +120,7 @@ export default function Contact() {
             <MaskLines lines={["Contact Apollo Builders."]} />
           </h1>
 
-          <p className="mt-10 max-w-xl text-[color:var(--paper)]/85 text-[16px] md:text-[17px] leading-[1.7]">
+          <p className="mt-10 max-w-xl text-[color:var(--ink-soft)] text-[16px] md:text-[17px] leading-[1.7]">
             Apollo Builders provides new home builds, home renovations, kitchen
             renovations and bathroom renovations across Melbourne&rsquo;s
             South-East. Contact our team for a personalised quote and expert
@@ -136,7 +136,7 @@ export default function Contact() {
             onSubmit={submit}
             noValidate
             data-testid="enquiry-form"
-            className="border-t border-[color:var(--paper)]/15"
+            className="border-t border-[color:var(--hair)]"
           >
             <AttributionFields />
             {/* Honeypot */}
@@ -164,7 +164,7 @@ export default function Contact() {
               </label>
             </div>
 
-            <div className="tracking-eyebrow text-[color:var(--gold)] pt-8">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)] pt-8">
               Request a Quote
             </div>
 
@@ -201,7 +201,7 @@ export default function Contact() {
                 },
               ].map((f) => (
                 <label key={f.name} className="block pt-4">
-                  <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">
+                  <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">
                     {f.label}
                   </span>
 
@@ -211,7 +211,7 @@ export default function Contact() {
                     type={f.type || "text"}
                     value={form[f.name]}
                     onChange={onChange}
-                    className="field-flush-dark"
+                    className="field-flush"
                     placeholder={f.placeholder}
                     required={f.required}
                     aria-required={f.required ? "true" : undefined}
@@ -230,7 +230,7 @@ export default function Contact() {
               ))}
 
               <label className="block pt-4 md:col-span-2">
-                <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">
+                <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">
                   Project Type *
                 </span>
 
@@ -239,7 +239,7 @@ export default function Contact() {
                   name="project_type"
                   value={form.project_type}
                   onChange={onChange}
-                  className="field-flush-dark appearance-none bg-transparent"
+                  className="field-flush appearance-none bg-transparent"
                   required
                 >
                   <option value="" className="text-black">
@@ -255,7 +255,7 @@ export default function Contact() {
               </label>
 
               <label className="block pt-4 md:col-span-2">
-                <span className="tracking-eyebrow text-[color:var(--gold)] block mb-1">
+                <span className="tracking-eyebrow text-[color:var(--gold-dark)] block mb-1">
                   Message *
                 </span>
 
@@ -264,7 +264,7 @@ export default function Contact() {
                   name="message"
                   value={form.message}
                   onChange={onChange}
-                  className="field-flush-dark min-h-[140px]"
+                  className="field-flush min-h-[140px]"
                   placeholder="Tell us about your project, timing and budget range."
                   required
                 />
@@ -272,13 +272,13 @@ export default function Contact() {
             </div>
 
             {error ? (
-              <p className="mt-8 text-[15px] text-[#F0C7C7]" role="alert">
+              <p className="mt-8 text-[15px] text-[#8a2b2b]" role="alert">
                 {error}
               </p>
             ) : null}
 
             <div className="mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <p className="text-[11px] tracking-[0.22em] uppercase text-[color:var(--paper)]/60">
+              <p className="text-[11px] tracking-[0.22em] uppercase text-[color:var(--ink-soft)]">
                 We respond within one business day.
               </p>
 
@@ -300,8 +300,8 @@ export default function Contact() {
         </Reveal>
 
         <Reveal className="lg:col-span-5" delay={0.05}>
-          <div className="lg:pl-10 lg:border-l lg:border-[color:var(--paper)]/15 pt-8">
-            <div className="tracking-eyebrow text-[color:var(--gold)]">
+          <div className="lg:pl-10 lg:border-l lg:border-[color:var(--hair)] pt-8">
+            <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Direct
             </div>
 
@@ -311,7 +311,7 @@ export default function Contact() {
 
             <ul className="mt-12 space-y-10">
               <li>
-                <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
+                <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">
                   Call
                 </div>
 
@@ -329,7 +329,7 @@ export default function Contact() {
               </li>
 
               <li>
-                <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
+                <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">
                   Email
                 </div>
 
@@ -347,44 +347,44 @@ export default function Contact() {
               </li>
 
               <li>
-                <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
+                <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">
                   Registration
                 </div>
-                <p className="text-[color:var(--paper)]/95 text-lg">
+                <p className="text-[color:var(--ink)] text-lg">
                   {brand.legalName} trading as Apollo Builders
                 </p>
-                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                <p className="mt-2 text-[color:var(--ink)] text-lg">
                   ABN {brand.abn}
                 </p>
-                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                <p className="mt-2 text-[color:var(--ink)] text-lg">
                   BPC Domestic Builder — {brand.domesticRegistration}
                 </p>
-                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                <p className="mt-2 text-[color:var(--ink)] text-lg">
                   BPC Commercial Builder — {brand.commercialRegistration}
                 </p>
-                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                <p className="mt-2 text-[color:var(--ink)] text-lg">
                   {brand.publicLiability}
                 </p>
-                <p className="mt-2 text-[color:var(--paper)]/95 text-lg">
+                <p className="mt-2 text-[color:var(--ink)] text-lg">
                   {brand.domesticBuildingInsurance}
                 </p>
-                <p className="mt-3 text-[14px] text-[color:var(--paper)]/70">
+                <p className="mt-3 text-[14px] text-[color:var(--ink-soft)]">
                   Registered builder: {brand.registeredBuilder.name}, Domestic Builder — Unlimited {brand.registeredBuilder.registration}.
                 </p>
               </li>
 
               <li>
-                <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
+                <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">
                   Social
                 </div>
                 <SocialLinks
                   showLabels
-                  linkClassName="text-[color:var(--paper)] hover:text-[color:var(--gold)] transition-colors"
+                  linkClassName="text-[color:var(--ink)] hover:text-[color:var(--gold)] transition-colors"
                 />
               </li>
 
               <li>
-                <div className="tracking-eyebrow text-[color:var(--gold)] mb-3">
+                <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-3">
                   Serving
                 </div>
 
@@ -394,9 +394,9 @@ export default function Contact() {
                     strokeWidth={1.25}
                   />
 
-                  <span className="text-[color:var(--paper)]/95 text-lg">
+                  <span className="text-[color:var(--ink)] text-lg">
                     {brand.streetAddress}, {brand.locality} {brand.regionCode} {brand.postalCode}
-                    <span className="mt-2 block text-[15px] text-[color:var(--paper)]/75">
+                    <span className="mt-2 block text-[15px] text-[color:var(--ink-soft)]">
                       Serving Melbourne&rsquo;s South &amp; South-Eastern suburbs
                     </span>
                   </span>
@@ -415,11 +415,11 @@ export default function Contact() {
             </ul>
 
             <div className="mt-16">
-              <div className="tracking-eyebrow text-[color:var(--gold)] mb-4">
+              <div className="tracking-eyebrow text-[color:var(--gold-dark)] mb-4">
                 Service Areas
               </div>
 
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-[color:var(--paper)]/90 text-[15px]">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-[color:var(--ink)] text-[15px]">
                 {suburbs.map((s) => (
                   <li key={s}>— {s}</li>
                 ))}
