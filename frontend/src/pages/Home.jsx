@@ -23,15 +23,15 @@ const homeServices = [
   {
     title: "New Home Builds",
     to: "/new-home-builds/",
-    image: "/images/apollo/new-builds-homepage.jpeg",
-    imageAlt: "Custom new home build in Melbourne South-East by Apollo Builders",
+    image: "/images/apollo/Home.jpeg",
+    imageAlt: "Two-storey home at dusk with dark brick, light render and a timber garage door",
     body: "Custom family homes, knockdown-rebuilds and duplexes, managed from planning through handover.",
   },
   {
     title: "Full Home Renovations",
     to: "/home-renovations-melbourne/",
-    image: "/images/apollo/Home.jpeg",
-    imageAlt: "Full home renovation in Melbourne South-East by Apollo Builders",
+    image: "/images/apollo/new-builds-homepage.jpeg",
+    imageAlt: "Two-storey brick and render home with a double garage and newly laid front paths",
     body: "Open-plan reconfigurations, extensions and whole-home updates delivered on a fixed-price contract.",
   },
   {
