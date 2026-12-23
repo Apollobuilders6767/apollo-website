@@ -387,10 +387,10 @@ export const services = [
     title: "New Home Builds",
     tagline: "Custom-designed family homes, knockdown-rebuilds and duplexes.",
 
-    image: "/images/apollo/new-builds-homepage.jpeg",
+    image: "/images/apollo/Home.jpeg",
 
     imageAlt:
-      "Custom new home build in Melbourne South-East by Apollo Builders",
+      "Two-storey home at dusk with dark brick, light render and a timber garage door",
 
     body:
       "Dreaming of a home that's completely your own? We design and construct custom new builds that reflect your lifestyle, budget and vision. From planning and permits through to handover, we take care of every stage.",
@@ -426,8 +426,8 @@ export const services = [
     number: "02",
     title: "Home Renovations",
     tagline: "Full renovations, extensions and outdoor living spaces.",
-    image: "/images/apollo/Home.jpeg",
-    imageAlt: "Full home renovation and extension in Melbourne's south-east by Apollo Builders",
+    image: "/images/apollo/new-builds-homepage.jpeg",
+    imageAlt: "Two-storey brick and render home with a double garage and newly laid front paths",
     body:
       "Transform your existing home with our expert renovation team. Whether it's a full makeover or modernising key spaces, we deliver precision workmanship and reliable results.",
     scope: [

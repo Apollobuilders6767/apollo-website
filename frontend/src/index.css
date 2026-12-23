@@ -296,12 +296,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .hair { height: 1px; background: var(--hair); width: 100%; }
 
+/* Compact homepage hero actions on small screens so quote + call sit in one row. */
+@media (max-width: 767px) {
+    .hero-cta-row .btn-gold,
+    .hero-call-btn {
+        flex: 1 1 0;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.7rem 0.65rem;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        gap: 0.35rem;
+        white-space: nowrap;
+    }
+    .hero-cta-row .btn-gold svg {
+        width: 0.85rem;
+        height: 0.85rem;
+    }
+}
+
 /* Homepage trust strip: even 2×2 borders on mobile, 4-up on desktop.
    divide-x cannot be used here — it draws a leftover left edge on the
    first cell of the second row. */
 .trust-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+}
+.trust-grid-desktop {
+    display: none;
+}
+@media (min-width: 768px) {
+    .trust-grid-desktop {
+        display: grid;
+    }
 }
 .trust-grid > li {
     border-color: var(--hair);
