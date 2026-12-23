@@ -146,6 +146,13 @@
     "webp": "/images/apollo/new-builds-homepage.webp",
     "webpSrcSet": "/images/apollo/new-builds-homepage-640.webp 640w, /images/apollo/new-builds-homepage-960.webp 960w, /images/apollo/new-builds-homepage.webp 1280w"
   },
+  "/images/apollo/apollo-duplex-hero.jpg": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/apollo/apollo-duplex-hero.jpg",
+    "webp": "/images/apollo/apollo-duplex-hero.webp",
+    "webpSrcSet": "/images/apollo/apollo-duplex-hero-640.webp 640w, /images/apollo/apollo-duplex-hero-960.webp 960w, /images/apollo/apollo-duplex-hero.webp 1152w"
+  },
   "/images/apollo/kitchen-renovation-hero.png": {
     "width": 1600,
     "height": 900,
