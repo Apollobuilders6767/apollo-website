@@ -87,7 +87,7 @@ function Hero() {
       <div className="h-[38vh] min-h-[220px] max-h-[320px] md:hidden" aria-hidden="true" />
 
       <div className="relative z-10 md:grid md:grid-cols-2 md:min-h-[560px] lg:min-h-[600px]">
-        <div className="bg-[color:var(--cream)] px-6 md:px-10 lg:px-14 py-10 md:py-16 flex flex-col justify-center">
+        <div className="bg-[color:var(--cream)] px-6 md:px-10 lg:px-14 py-6 md:py-16 flex flex-col justify-center">
           <div
             className="tracking-eyebrow text-[color:var(--gold-dark)]"
             data-testid="hero-eyebrow"
@@ -104,7 +104,7 @@ function Hero() {
             <span className="block">in Melbourne South&#8209;East.</span>
           </h1>
 
-          <div className="mt-5 md:mt-6 flex flex-col gap-5 md:gap-8">
+          <div className="mt-4 md:mt-6 flex flex-col gap-4 md:gap-8">
             <p
               className="max-w-md text-[color:var(--ink-soft)] text-[14px] md:text-[16px] leading-[1.6]"
               data-testid="hero-sub"
@@ -114,7 +114,7 @@ function Hero() {
               communication.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 md:gap-4">
+            <div className="hero-cta-row flex flex-nowrap items-stretch gap-2 md:gap-4">
               <Link
                 to="/contact-us/"
                 data-testid="hero-cta"
@@ -129,7 +129,7 @@ function Hero() {
 
               <a
                 href={`tel:${brand.phoneRaw}`}
-                className="inline-flex items-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--ink-black)] border border-[color:var(--ink-black)]/35 hover:border-[color:var(--gold)] hover:text-[color:var(--gold-dark)] transition-colors"
+                className="hero-call-btn inline-flex items-center justify-center gap-2 min-h-[48px] px-4 text-[12px] tracking-[0.16em] uppercase font-semibold text-[color:var(--ink-black)] bg-[color:var(--paper)] border border-[color:var(--ink-black)] hover:border-[color:var(--gold)] hover:text-[color:var(--gold-dark)] transition-colors"
               >
                 {`Call ${brand.phone}`}
               </a>
@@ -154,17 +154,32 @@ function TrustBand() {
       className="bg-[color:var(--paper)] border-b border-[color:var(--hair)]"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <ul className="trust-grid">
+        <ul className="trust-pills grid grid-cols-2 gap-1.5 py-3 md:hidden">
           {trustPoints.map((t, i) => (
             <li
               key={t}
-              className="py-5 md:py-6 px-4 md:px-6 flex items-baseline gap-3"
+              className="flex items-center gap-1.5 min-w-0 border border-[color:var(--hair)] bg-[color:var(--ivory)] px-2 py-2"
+            >
+              <span className="tracking-eyebrow text-[color:var(--gold-dark)] shrink-0">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-[color:var(--ink)] text-[11px] font-medium leading-none whitespace-nowrap">
+                {t}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <ul className="trust-grid trust-grid-desktop">
+          {trustPoints.map((t, i) => (
+            <li
+              key={t}
+              className="py-6 px-6 flex items-baseline gap-3"
             >
               <span className="tracking-eyebrow text-[color:var(--gold-dark)] shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
 
-              <span className="text-[color:var(--ink)] text-[14px] md:text-[15px] font-medium leading-snug">
+              <span className="text-[color:var(--ink)] text-[15px] font-medium leading-snug">
                 {t}
               </span>
             </li>
@@ -182,25 +197,25 @@ function Services() {
   return (
     <section
       data-testid="services-tiles"
-      className="bg-[color:var(--ivory)] text-[color:var(--ink)] py-14 md:py-20 border-y border-[color:var(--hair)]"
+      className="bg-[color:var(--ivory)] text-[color:var(--ink)] py-8 md:py-20 border-y border-[color:var(--hair)]"
       aria-labelledby="services-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-10">
+        <div className="flex flex-row items-start md:items-end justify-between gap-3 mb-4 md:mb-10">
           <div>
             <div className="tracking-eyebrow text-[color:var(--gold-dark)]">
               Services
             </div>
             <h2
               id="services-heading"
-              className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] mt-3 max-w-[16ch] text-[color:var(--ink-black)]"
+              className="font-display text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.025em] mt-2 md:mt-3 max-w-[16ch] text-[color:var(--ink-black)]"
             >
               Four ways we build with you.
             </h2>
           </div>
           <Link
             to="/services/"
-            className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
+            className="inline-flex items-center gap-1.5 md:gap-2 shrink-0 mt-0.5 md:mt-0 text-[11px] md:text-[12px] tracking-[0.16em] md:tracking-[0.18em] uppercase font-semibold text-[color:var(--gold-dark)] link-under"
           >
             All services
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
