@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { indexablePaths } = require("./routes");
 
-const LASTMOD = "2026-12-06";
+const LASTMOD = "2026-12-28";
 const origin = "https://www.apollobuilders.com.au";
 
 const urls = indexablePaths();

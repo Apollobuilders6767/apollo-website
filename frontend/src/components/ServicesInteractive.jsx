@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { services } from "@/lib/data";
+import { services, servicePath } from "@/lib/data";
 import OptimizedImage from "@/components/OptimizedImage";
 
 /**
@@ -229,7 +229,7 @@ export default function ServicesInteractive({ order }) {
                           </ul>
 
                           <Link
-                            to={`/${service.slug}/`}
+                            to={servicePath(service.slug)}
                             className="mt-7 inline-flex items-center gap-2 text-[color:var(--gold-dark)] text-[12px] tracking-[0.22em] uppercase font-semibold link-under"
                           >
                             Discover
@@ -329,7 +329,7 @@ export default function ServicesInteractive({ order }) {
                       </ul>
 
                       <Link
-                        to={`/${service.slug}/`}
+                        to={servicePath(service.slug)}
                         className="mt-5 inline-flex items-center gap-2 text-[color:var(--gold-dark)] text-[12px] tracking-[0.22em] uppercase font-semibold"
                       >
                         Discover

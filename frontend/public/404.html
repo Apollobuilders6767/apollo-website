@@ -3,6 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Same GTM container as the main site, so a 404 tel: click can still
+         push phone_click for the existing Ads trigger. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.addEventListener("load", function () {
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-TR8L5JXX');
+      });
+      document.addEventListener("click", function (event) {
+        var anchor = event.target && event.target.closest && event.target.closest("a[href]");
+        if (!anchor) return;
+        var href = anchor.getAttribute("href") || "";
+        if (href.toLowerCase().indexOf("tel:") === 0) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "phone_click", link_url: href });
+        }
+      }, true);
+    </script>
     <title>Page Not Found · Apollo Builders</title>
     <meta name="robots" content="noindex, nofollow" />
     <meta name="googlebot" content="noindex, nofollow" />
@@ -192,20 +213,22 @@
       </p>
       <div class="cta-row">
         <a href="/" class="btn-navy">Return to homepage ↗</a>
-        <a href="/contact-us" class="btn-ghost">Contact Apollo Builders</a>
+        <a href="/contact-us/" class="btn-ghost">Contact Apollo Builders</a>
+        <a href="/renovation-quote/" class="btn-ghost">Get a free quote</a>
       </div>
 
       <div class="divider">
         <div class="eyebrow">Where to next</div>
         <div class="links-grid">
           <a href="/">Homepage</a>
-          <a href="/new-home-builds">New Home Builds</a>
-          <a href="/home-renovations">Home Renovations</a>
-          <a href="/kitchen-renovations">Kitchen Renovations</a>
-          <a href="/bathroom-renovations">Bathroom Renovations</a>
-          <a href="/our-projects">Our Projects</a>
-          <a href="/about-us">About Apollo Builders</a>
-          <a href="/contact-us">Contact Us</a>
+          <a href="/new-home-builds/">New Home Builds</a>
+          <a href="/home-renovations-melbourne/">Home Renovations</a>
+          <a href="/kitchen-renovations/">Kitchen Renovations</a>
+          <a href="/bathroom-renovations/">Bathroom Renovations</a>
+          <a href="/our-projects/">Our Projects</a>
+          <a href="/about-us/">About Apollo Builders</a>
+          <a href="/contact-us/">Contact Us</a>
+          <a href="/renovation-quote/">Get a free quote</a>
         </div>
       </div>
     </main>
