@@ -2,7 +2,13 @@
   "services": {
     "frontend": {
       "root": "frontend",
-      "framework": "create-react-app"
+      "installCommand": "yarn install --frozen-lockfile",
+      "buildCommand": "yarn build",
+      "outputDirectory": "build",
+      "routes": [
+        { "handle": "filesystem" },
+        { "src": "/(.*)", "status": 404, "dest": "/404.html" }
+      ]
     },
     "backend": {
       "root": "backend",
@@ -68,6 +74,16 @@
     {
       "source": "/contact",
       "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/services/home-renovations",
+      "destination": "/home-renovations-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/services/home-renovations/",
+      "destination": "/home-renovations-melbourne/",
       "permanent": true
     },
     {
@@ -407,13 +423,6 @@
       }
     },
     {
-      "source": "/home-renovations/",
-      "destination": {
-        "type": "service",
-        "service": "frontend"
-      }
-    },
-    {
       "source": "/bathroom-renovations/",
       "destination": {
         "type": "service",
@@ -632,13 +641,6 @@
     },
     {
       "source": "/our-building-process/",
-      "destination": {
-        "type": "service",
-        "service": "frontend"
-      }
-    },
-    {
-      "source": "/:path*",
       "destination": {
         "type": "service",
         "service": "frontend"

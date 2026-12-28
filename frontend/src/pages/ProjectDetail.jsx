@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Reveal, MaskLines } from "@/components/Reveal";
-import { projects, projectProcess, services as siteServices } from "@/lib/data";
+import { projects, projectProcess, services as siteServices, servicePath } from "@/lib/data";
 import SEO, { breadcrumbSchema } from "@/components/SEO";
 import OptimizedImage from "@/components/OptimizedImage";
 
@@ -437,7 +437,7 @@ export default function ProjectDetail() {
                   {relatedServiceObjects.map((svc) => (
                     <li key={svc.slug}>
                       <Link
-                        to={svc.slug === "home-renovations" ? "/home-renovations-melbourne/" : `/${svc.slug}/`}
+                        to={servicePath(svc.slug)}
                         data-testid={`project-service-link-${svc.slug}`}
                         className="group flex items-center justify-between border-b border-[color:var(--hair)] py-4 text-[color:var(--ink-black)] hover:text-[color:var(--gold-dark)] transition-colors"
                       >

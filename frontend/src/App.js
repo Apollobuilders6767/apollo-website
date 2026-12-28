@@ -78,6 +78,7 @@ const KnockDownRebuildMelbourne = lazyPage(() => import("@/pages/KnockDownRebuil
 const DesignBuildMelbourne = lazyPage(() => import("@/pages/DesignBuildMelbourne"));
 
 import TrailingSlashRedirect from "@/components/TrailingSlashRedirect";
+import { servicePath } from "@/lib/data";
 import Analytics from "@/components/Analytics";
 import StickyCallBar from "@/components/StickyCallBar";
 import { Toaster } from "sonner";
@@ -134,7 +135,7 @@ function SmoothScroll({ children }) {
 function ServiceSlugRedirect() {
   const { slug } = useParams();
 
-  return <Navigate to={`/${slug}/`} replace />;
+  return <Navigate to={servicePath(slug)} replace />;
 }
 
 function ResourceToBlog() {

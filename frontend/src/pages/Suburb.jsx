@@ -12,7 +12,7 @@ import SEO, {
 import NotFound from "@/pages/NotFound";
 import { suburbData } from "@/lib/seoContent";
 import { suburbAdditions } from "@/lib/suburbAdditions";
-import { services, faqs, brand } from "@/lib/data";
+import { services, faqs, brand, servicePath } from "@/lib/data";
 
 export default function Suburb() {
   const { slug } = useParams();
@@ -480,7 +480,7 @@ export default function Suburb() {
             {services.map((sv) => (
               <li key={sv.slug}>
                 <Link
-                  to={`/${sv.slug}/`}
+                  to={servicePath(sv.slug)}
                   className="group block border border-[color:var(--hair)] p-6 bg-white hover:border-[color:var(--gold)] transition-colors h-full"
                 >
                   <div className="tracking-eyebrow text-[color:var(--gold-dark)]">

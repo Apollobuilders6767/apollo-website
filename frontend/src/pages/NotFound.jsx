@@ -94,6 +94,13 @@ export default function NotFound() {
           >
             Contact Apollo Builders
           </Link>
+          <Link
+            to="/renovation-quote/"
+            data-testid="not-found-quote-cta"
+            className="btn-ghost"
+          >
+            Get a free quote
+          </Link>
         </Reveal>
       </section>
 

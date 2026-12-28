@@ -379,6 +379,13 @@ export const gallery = [
   },
 ];
 
+// Canonical public path for a service slug. Home renovations live at
+// /home-renovations-melbourne/; /home-renovations/ is only a 308 hop.
+export function servicePath(slug) {
+  if (slug === "home-renovations") return "/home-renovations-melbourne/";
+  return `/${slug}/`;
+}
+
 // Services — wording verbatim from apollobuilders.com.au/services/
 export const services = [
   {
